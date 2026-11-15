@@ -1,7 +1,7 @@
 # Media archive + original page assets live on bunny.net CDN
 # (https://kp2-website-pz.b-cdn.net/media/), not in git.
 Kharis Church*/
-CSS/
+/CSS/
 
 # Editor/tool local files
 *.~tmp

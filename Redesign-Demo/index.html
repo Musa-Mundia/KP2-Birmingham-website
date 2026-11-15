@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The bunny CDN blocks image requests that arrive with an unapproved Referer (e.g. a local
+     preview on 127.0.0.1). Sending no Referer keeps the media loading everywhere. -->
+<meta name="referrer" content="no-referrer">
+<title>KP2 Birmingham · Kharis Church (redesign demo)</title>
+<meta name="description" content="Kharis Phase 2 Birmingham — changing the world with a touch of His grace. Sundays 1 PM in Erdington, midweek Wednesdays 6:30 PM in Sutton Coldfield.">
+<meta name="theme-color" content="#2A0633">
+<link rel="icon" type="image/png" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kp2-website-pz.b-cdn.net">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   KP2 Birmingham — homepage redesign demo
+   Kharis purple stays the lead colour; the pink / orange accents are lifted
+   from the Sunday + fellowship posters, the gold from the Crossover page.
+   ========================================================================== */
+:root{
+  --purple:#750C83; --purple-600:#5A0A68; --plum:#2A0633; --night:#16031C;
+  --violet:#A93BC0; --lilac:#F6ECF8; --mist:#FBF7FC;
+  --pink:#FF3E8A; --orange:#FF8A1F; --gold:#FFC93C;
+  --ink:#1D1027; --body:#4B4257; --line:rgba(117,12,131,.14);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --r-lg:28px; --r-md:18px;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.2,1.4,.4,1);
+  --shadow:0 24px 60px -24px rgba(42,6,51,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{overflow-x:clip}   /* off-screen reveal offsets must never widen the page on phones */
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---- buttons ----------------------------------------------------------- */
+.btn{--bg:var(--purple);--fg:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:700 16px/1 var(--text);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .25s var(--spring),box-shadow .25s ease}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px color-mix(in srgb,var(--bg) 70%,transparent)}
+.btn:hover::before{transform:translateX(120%)}
+.btn svg{flex:none;transition:transform .25s var(--spring)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-gold{--bg:var(--gold);--fg:var(--ink)}
+.btn-pink{--bg:var(--pink)}
+.btn-white{--bg:#fff;--fg:var(--purple)}
+.btn-ghost{--bg:rgba(255,255,255,.1);--fg:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.btn-line{--bg:transparent;--fg:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
+.btn-line:hover{--bg:var(--purple);--fg:#fff}
+
+/* ---- section furniture -------------------------------------------------- */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--purple)}
+.eyebrow::before{content:'';width:28px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(38px,6vw,72px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;color:var(--purple)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:56ch}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.head>div{display:flex;flex-direction:column;gap:16px}
+.dark{background:var(--plum);color:#fff}
+.dark .eyebrow{color:var(--gold)}
+.dark .h2 em{color:var(--gold)}
+.dark .lead{color:rgba(255,255,255,.78)}
+
+/* ---- scroll reveal ------------------------------------------------------- */
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+[data-r="left"]{transform:translateX(-44px)}
+[data-r="right"]{transform:translateX(44px)}
+[data-r="zoom"]{transform:scale(.92)}
+[data-r].in{opacity:1;transform:none}
+
+/* ==========================================================================
+   IDEA 1 · announcement ribbon
+   ========================================================================== */
+.ribbon{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 48px 10px 16px;background:linear-gradient(90deg,var(--ink),#3A1257 45%,var(--pink) 130%);color:#fff;font:700 14px/1.3 var(--text);text-decoration:none;overflow:hidden}
+.ribbon::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 5s ease-in-out infinite}
+.ribbon b{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ribbon .rb-cd{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.ribbon .rb-go{display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ribbon-x{position:absolute;z-index:61;right:8px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ribbon-wrap{position:relative}
+@keyframes sweep{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (max-width:720px){.ribbon .rb-long{display:none}.ribbon{gap:10px;font-size:13px;padding-left:12px}}
+@media (max-width:480px){.ribbon .rb-go{font-size:0;gap:0}.ribbon b{font-size:11px;padding:5px 10px}}
+
+/* ==========================================================================
+   NAV
+   ========================================================================== */
+.nav{position:sticky;top:0;z-index:50;padding:14px 0;transition:padding .3s ease,background-color .3s ease,box-shadow .3s ease;background:transparent}
+.nav.menu-open{background:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.nav.stuck{padding:8px 0;background:rgba(42,6,51,.82);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px -20px #000}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:48px;height:48px;object-fit:contain;transition:transform .5s var(--spring)}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.brand span{display:flex;flex-direction:column;font:800 18px/1.05 var(--display);letter-spacing:-.02em}
+.brand small{font:500 12px/1.2 var(--text);letter-spacing:.04em;opacity:.75}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu a,.menu button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:none;color:#fff;font:500 15px/1 var(--text);text-decoration:none;cursor:pointer;transition:background-color .2s ease}
+.menu a:hover,.menu button:hover,.menu li:focus-within>button{background:rgba(255,255,255,.14)}
+.menu .sub{position:absolute;top:calc(100% + 8px);left:0;min-width:200px;margin:0;padding:8px;list-style:none;border-radius:18px;background:#fff;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .25s var(--ease)}
+.menu li:hover>.sub,.menu li:focus-within>.sub{opacity:1;visibility:visible;transform:none}
+.menu .sub a{display:flex;color:var(--ink);border-radius:12px}
+.menu .sub a:hover{background:var(--lilac);color:var(--purple)}
+/* IDEA 2 · glowing nav pill */
+.menu .nav-x{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;margin-left:8px;border-radius:999px;background:var(--gold);color:var(--ink)!important;font:800 14px/1 var(--display)!important;letter-spacing:-.01em;text-decoration:none;animation:glow 2.6s ease-in-out infinite}
+.menu .nav-x:hover{background:#fff}
+.nav-x i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 var(--pink);animation:ping 1.6s ease-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,.55)}50%{box-shadow:0 0 0 10px rgba(255,201,60,0)}}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(255,62,138,0)}}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);cursor:pointer;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:#fff;transition:transform .3s var(--ease),top .3s var(--ease),opacity .2s}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:28px}
+.burger[aria-expanded="true"] i:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){top:23px;transform:rotate(-45deg)}
+@media (max-width:960px){
+  .burger{display:block;z-index:2}
+  .menu{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:96px 28px 40px;background:linear-gradient(160deg,var(--plum),var(--purple));opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;overflow:auto}
+  .menu.open{opacity:1;visibility:visible}
+  .menu a,.menu button{font:800 30px/1.1 var(--display);min-height:56px;padding:0 6px;letter-spacing:-.02em}
+  .menu button svg{display:none}
+  .menu .sub{position:static;opacity:1;visibility:visible;transform:none;background:none;box-shadow:none;padding:0 0 6px 6px;display:flex;flex-wrap:wrap;gap:6px}
+  .menu .sub a{color:#fff;font:500 16px/1 var(--text);min-height:40px;padding:0 14px;background:rgba(255,255,255,.12)}
+  .nav-x{margin:14px 0 0;align-self:flex-start;font-size:18px!important;min-height:52px;padding:0 24px 0 18px}
+  .nav .wrap{position:relative}
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.top{position:relative;margin-top:-76px;padding-top:76px;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
+.top-bg{position:absolute;inset:-6% 0;z-index:-2;background:url('/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/15FDB6E0-F2CC-4B77-B7C4-E16822D92F4F.jpg') center 40%/cover;filter:saturate(1.15);will-change:transform}
+.top::before{content:'';position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(80% 60% at 85% 10%,rgba(255,62,138,.38),transparent 60%),
+  radial-gradient(70% 70% at 0% 100%,rgba(255,138,31,.28),transparent 60%),
+  linear-gradient(120deg,rgba(22,3,28,.96) 10%,rgba(90,10,104,.86) 55%,rgba(117,12,131,.62))}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.blob.a{width:420px;height:420px;background:var(--violet);top:-120px;left:-80px}
+.blob.b{width:360px;height:360px;background:var(--pink);bottom:-140px;right:8%;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);backdrop-filter:blur(8px);font:500 14px/1 var(--text)}
+.pill i{width:10px;height:10px;border-radius:50%;background:#49E3A6;box-shadow:0 0 0 0 #49E3A6;animation:ping2 1.8s ease-out infinite}
+@keyframes ping2{to{box-shadow:0 0 0 12px rgba(73,227,166,0)}}
+.hero h1{font-size:clamp(46px,7vw,98px);line-height:.9;letter-spacing:-.045em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .12s)}
+.hero h1 .city{background:linear-gradient(90deg,var(--gold),var(--orange) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+@keyframes rise{to{transform:none}}
+.hero .tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,32px);line-height:1.25;color:rgba(255,255,255,.92);max-width:22ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fade-up{animation:fadeUp .9s var(--ease) backwards;animation-delay:var(--t,.6s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* video card */
+.reel{position:relative;justify-self:center;width:100%;max-width:560px}
+.reel-frame{position:relative;aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;background:#000;transform:rotate(2.5deg);box-shadow:0 40px 90px -30px #000,0 0 0 6px rgba(255,255,255,.1);cursor:pointer;border:0;padding:0;width:100%;display:block;transition:transform .5s var(--spring)}
+.reel-frame:hover{transform:rotate(0) scale(1.02)}
+.reel-frame video{width:100%;height:100%;object-fit:cover}
+.reel-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,3,28,.8))}
+.reel-play{position:absolute;z-index:2;left:20px;bottom:18px;display:flex;align-items:center;gap:12px;color:#fff;font:700 15px/1.2 var(--text);text-align:left}
+.reel-play b{width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;flex:none;animation:glow 2.4s ease-in-out infinite}
+.sticker{position:absolute;z-index:3;display:grid;place-items:center;text-align:center;font:800 13px/1.05 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.sticker.one{top:-34px;right:-10px;width:112px;height:112px;color:var(--ink)}
+.sticker.one svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.sticker.one span{position:relative}
+.sticker.two{left:-26px;top:38%;padding:10px 16px;border-radius:14px;background:#fff;color:var(--purple);transform:rotate(-8deg);box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{translate:0 -10px}}
+
+/* service strip */
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:clamp(40px,6vw,72px)}
+.when a{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(12px);color:#fff;text-decoration:none;transition:transform .3s var(--spring),background-color .3s ease}
+.when a:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
+.when .day{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font:800 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--gold)}
+.when a:nth-child(2) .day{background:var(--pink);color:#fff}
+.when a:nth-child(3) .day{background:var(--orange)}
+.when strong{display:block;font:800 20px/1.1 var(--display);letter-spacing:-.02em}
+.when span{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.78)}
+@media (min-width:961px){.hero h1 .ln{white-space:nowrap}}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .reel{max-width:480px;margin-top:20px}
+  .when{grid-template-columns:1fr}
+  .sticker.two{left:-8px}
+  .sticker.one{right:-4px}
+}
+
+/* marquee */
+.marquee{overflow:hidden;white-space:nowrap;background:var(--gold);color:var(--ink);border-block:2px solid var(--ink)}
+.marquee div{display:inline-flex;animation:marquee 30s linear infinite}
+.marquee span{padding:14px 0;font:800 clamp(18px,2.4vw,26px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase}
+.marquee span::after{content:'✦';margin:0 26px;color:var(--purple)}
+.marquee:hover div{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ==========================================================================
+   IDEA 3 · Crossover spotlight
+   ========================================================================== */
+.xo{padding:clamp(56px,8vw,96px) 0}
+.xo-card{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px);border-radius:36px;background:#1B1035;color:#fff;overflow:hidden;isolation:isolate;text-decoration:none;box-shadow:0 40px 80px -40px rgba(27,16,53,.9);transition:opacity .9s var(--ease),transform .5s var(--ease)}
+.xo-card:hover{transform:translateY(-6px)}
+.xo-card::before{content:'';position:absolute;z-index:-1;left:50%;bottom:-62%;width:120%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,var(--pink),rgba(255,62,138,.35) 55%,transparent);opacity:.75;transition:transform 1.2s var(--ease)}
+.xo-card:hover::before{transform:scale(1.18)}
+.xo-stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.xo-stars i{position:absolute;width:var(--s,4px);height:var(--s,4px);background:#fff;border-radius:50%;animation:twinkle var(--t,3s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.xo-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.xo-kicker{font:700 13px/1 var(--text);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.xo-title{font-size:clamp(46px,7.4vw,104px);line-height:.86;letter-spacing:-.05em}
+.xo-years{display:flex;align-items:center;gap:14px;font:800 clamp(26px,3.6vw,44px)/1 var(--display);letter-spacing:-.03em}
+.xo-years s{opacity:.55;text-decoration-color:var(--pink);text-decoration-thickness:5px}
+.xo-years b{padding:4px 16px;border-radius:14px;background:var(--gold);color:#1B1035;transform:rotate(-3deg);box-shadow:5px 6px 0 var(--pink);animation:bob 3.4s ease-in-out infinite}
+.xo-meta{display:flex;flex-wrap:wrap;gap:8px}
+.xo-meta span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font:500 14px/1 var(--text)}
+.xo-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:440px}
+.xo-cd div{padding:14px 4px 12px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);text-align:center}
+.xo-cd b{display:block;font:800 clamp(28px,4vw,44px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.xo-cd small{font:700 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.xo-cd div.tick b{animation:tick .5s var(--spring)}
+@keyframes tick{40%{transform:scale(1.18);color:var(--gold)}}
+.xo-pics{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.xo-pics img{position:absolute;width:62%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 26px 50px -20px #000;transition:transform .7s var(--spring)}
+.xo-pics img:nth-child(1){left:0;top:6%;transform:rotate(-9deg)}
+.xo-pics img:nth-child(2){right:0;top:0;transform:rotate(7deg)}
+.xo-pics img:nth-child(3){left:19%;bottom:0;transform:rotate(-2deg);z-index:1}
+.xo-card:hover .xo-pics img:nth-child(1){transform:rotate(-14deg) translate(-14px,-8px)}
+.xo-card:hover .xo-pics img:nth-child(2){transform:rotate(12deg) translate(14px,-10px)}
+.xo-card:hover .xo-pics img:nth-child(3){transform:rotate(1deg) scale(1.05)}
+.xo-free{position:absolute;z-index:2;right:2%;bottom:8%;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1B1035;font:800 17px/1 var(--display);text-align:center;text-transform:uppercase;transform:rotate(12deg);box-shadow:0 12px 30px -8px #000;animation:bob 3s ease-in-out infinite}
+@media (max-width:860px){.xo-card{grid-template-columns:1fr}.xo-pics{max-width:340px;order:-1}}
+
+/* ==========================================================================
+   THIS WEEK (announcements)
+   ========================================================================== */
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.poster{position:relative;display:block;border:0;padding:0;background:none;cursor:zoom-in;border-radius:var(--r-lg);text-align:left;color:inherit;font:inherit;transform-style:preserve-3d;transition:transform .35s var(--ease)}
+.poster .img,.fcard .img{display:block}
+.poster[data-r]{transition:opacity .9s var(--ease),transform .35s var(--ease)}
+.poster .img{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,var(--purple),var(--plum));box-shadow:var(--shadow)}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.poster:hover img{transform:scale(1.05)}
+.poster .img::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s}
+.poster:hover .img::after{opacity:1}
+.poster figcaption,.poster .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 6px 0}
+.cap strong{font:800 24px/1.1 var(--display);letter-spacing:-.02em}
+.cap span{display:block;font-size:15px;color:var(--body)}
+.cap i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:var(--purple);font-style:normal;transition:all .3s var(--spring)}
+.poster:hover .cap i{background:var(--purple);color:#fff;transform:rotate(45deg)}
+@media (max-width:760px){.posters{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   FELLOWSHIPS rail
+   ========================================================================== */
+.fellow{background:linear-gradient(180deg,var(--mist),var(--lilac))}
+.head .rail-nav{display:flex;flex-direction:row;gap:10px}
+.rail-nav button{width:54px;height:54px;border-radius:50%;border:2px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;display:grid;place-items:center;transition:all .25s var(--spring)}
+.rail-nav button:hover{background:var(--purple);color:#fff;transform:scale(1.08)}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1200px)/2)) 34px;scroll-padding-inline:max(20px,calc((100vw - 1200px)/2));scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.rail.drag *{pointer-events:none}
+.fcard{flex:none;width:clamp(230px,24vw,290px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;color:inherit;font:inherit;cursor:zoom-in}
+.fcard .img{aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--purple),var(--plum));box-shadow:0 22px 44px -22px rgba(42,6,51,.6);transition:transform .45s var(--spring),box-shadow .3s}
+.fcard:nth-child(odd) .img{transform:rotate(-1.6deg)}
+.fcard:nth-child(even) .img{transform:rotate(1.6deg) translateY(12px)}
+.fcard:hover .img{transform:rotate(0) translateY(-10px) scale(1.02);box-shadow:0 34px 60px -24px rgba(117,12,131,.7)}
+.fcard img{width:100%;height:100%;object-fit:cover}
+.fcard strong{display:block;margin-top:22px;font:800 20px/1.1 var(--display);letter-spacing:-.02em}
+.fcard span{font-size:14px;color:var(--body)}
+
+/* ==========================================================================
+   HIGHLIGHTS
+   ========================================================================== */
+.hl{overflow:hidden}
+.hl-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hl-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(60px,7.2vw,96px);gap:12px}
+.mosaic a{position:relative;border-radius:20px;overflow:hidden;display:block}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .4s}
+.mosaic a:hover img{transform:scale(1.08)}
+.mosaic:hover a:not(:hover) img{filter:saturate(.4) brightness(.6)}
+.mosaic a:nth-child(1){grid-column:1/8;grid-row:1/4}
+.mosaic a:nth-child(2){grid-column:8/13;grid-row:1/3}
+.mosaic a:nth-child(3){grid-column:8/13;grid-row:3/6}
+.mosaic a:nth-child(4){grid-column:1/5;grid-row:4/6}
+.mosaic a:nth-child(5){grid-column:5/8;grid-row:4/6}
+@media (max-width:860px){.hl-grid{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   DEPARTMENTS + MESSAGES
+   ========================================================================== */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.split .copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.frame{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#000;box-shadow:var(--shadow);aspect-ratio:16/9}
+.frame video,.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.frame-deco{position:relative}
+.frame-deco::before{content:'';position:absolute;inset:18px -18px -18px 18px;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--pink),var(--orange));z-index:0}
+.frame-deco .frame{z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--lilac);color:var(--purple);font:700 14px/1 var(--text);transition:transform .25s var(--spring)}
+.chips span:hover{transform:translateY(-3px) rotate(-2deg)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.01em}
+.quote::before{content:'“';display:block;font-size:2.6em;line-height:.6;color:var(--gold)}
+.by{font:700 14px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split.flip .copy{order:2}}
+
+/* ==========================================================================
+   TESTIMONIES
+   ========================================================================== */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:36px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.story .pic{position:relative;min-height:340px;overflow:hidden}
+.story .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.story:hover .pic img{transform:scale(1.06)}
+.story .txt{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.story blockquote{margin:0;padding-left:20px;border-left:4px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.9vw,22px);line-height:1.45;color:var(--ink)}
+.story cite{display:block;margin-top:10px;font:700 13px/1 var(--text);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story .pic{min-height:240px}}
+
+/* ==========================================================================
+   CONNECT
+   ========================================================================== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.ccard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(28px,4vw,44px);border-radius:var(--r-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate;transition:opacity .9s var(--ease),transform .4s var(--spring),box-shadow .4s ease,color .4s ease}
+.ccard::before{content:'';position:absolute;z-index:-1;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));transition:transform .7s var(--ease)}
+.ccard:hover{transform:translateY(-8px);color:#fff;box-shadow:var(--shadow)}
+.ccard:hover::before{transform:scale(7)}
+.ccard .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--lilac);color:var(--purple);transition:all .4s var(--spring)}
+.ccard:hover .ico{background:#fff;transform:rotate(-8deg) scale(1.08)}
+.ccard h3{font-size:34px}
+.ccard p{color:var(--body);transition:color .4s}
+.ccard:hover p{color:rgba(255,255,255,.88)}
+.ccard .btn{margin-top:auto}
+.ccard:hover .btn{--bg:#fff;--fg:var(--purple);box-shadow:none}
+
+/* ==========================================================================
+   GIVING + APP
+   ========================================================================== */
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(30px,5vw,60px);border-radius:36px;overflow:hidden;isolation:isolate}
+.tile h2{font-size:clamp(34px,4.6vw,58px)}
+.give{background:linear-gradient(135deg,var(--purple),var(--plum));color:#fff}
+.give::after{content:'';position:absolute;z-index:-1;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.07);animation:spin 40s linear infinite}
+.give p{color:rgba(255,255,255,.82);max-width:54ch}
+.give .verse{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold)}
+.app{background:var(--gold);color:var(--ink)}
+.app .phone{position:absolute;z-index:-1;right:-30px;bottom:-70px;width:190px;height:330px;border-radius:38px;background:var(--ink);border:8px solid #fff;transform:rotate(14deg);display:grid;place-items:center;transition:transform .6s var(--spring)}
+.app:hover .phone{transform:rotate(6deg) translateY(-16px)}
+.app .phone img{width:90px}
+.app p{max-width:22ch;font-weight:500}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.app{min-height:340px}}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer{background:var(--night);color:rgba(255,255,255,.72);padding:clamp(56px,8vw,96px) 0 28px;font-size:15px}
+.f-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-top h2{font-size:clamp(32px,5vw,60px);color:#fff;max-width:14ch}
+.f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px 24px}
+.f-cols h3{font:700 13px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.f-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-cols a,.f-end a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.f-cols a:hover,.f-end a:hover{color:#fff;background-size:100% 1px}
+.f-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;transition:all .3s var(--spring)}
+.social a:hover{background:var(--gold);color:var(--ink);transform:translateY(-4px) rotate(-8deg)}
+
+/* ==========================================================================
+   IDEA 4 · floating countdown bubble
+   ========================================================================== */
+.bubble{position:fixed;z-index:70;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:#1B1035;color:#fff;text-decoration:none;box-shadow:0 18px 40px -12px rgba(27,16,53,.8),0 0 0 3px var(--gold);transform:translateY(140%);transition:transform .6s var(--spring)}
+.bubble.show{transform:none}
+.bubble:hover{transform:translateY(-4px) scale(1.03)}
+.bubble .yr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1B1035;font:800 15px/1 var(--display);animation:wobble 3s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.bubble strong{display:block;font:800 16px/1.1 var(--display);letter-spacing:-.01em}
+.bubble small{display:block;font:500 13px/1.2 var(--text);color:var(--gold);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.bubble{right:12px;bottom:12px}}
+
+/* ---- lightbox + video modal --------------------------------------------- */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:70px 16px 24px;background:rgba(22,3,28,.94);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb img,.lb video{max-width:min(1100px,100%);max-height:calc(100vh - 110px);border-radius:20px;box-shadow:0 40px 90px -20px #000;transform:scale(.94);transition:transform .45s var(--spring)}
+.lb.open img,.lb.open video{transform:none}
+.lb button,.lb .dl{position:absolute;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s var(--spring)}
+.lb button:hover,.lb .dl:hover{background:var(--gold);color:var(--ink);transform:scale(1.1)}
+.lb .x{top:14px;right:14px}.lb .dl{top:14px;right:74px}
+.lb .p{left:14px;top:50%;margin-top:-25px}.lb .n{right:14px;top:50%;margin-top:-25px}
+
+/* ---- demo switcher (not part of the design) ------------------------------ */
+.demo{position:fixed;z-index:80;left:14px;bottom:14px;width:268px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 50px -14px rgba(0,0,0,.5),0 0 0 1px var(--line);font:500 13px/1.4 var(--text);overflow:hidden}
+.demo summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;list-style:none}
+.demo summary::-webkit-details-marker{display:none}
+.demo summary span{padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.demo div{padding:12px 14px;display:grid;gap:8px}
+.demo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.demo input{margin:2px 0 0;accent-color:var(--purple);width:16px;height:16px;flex:none}
+.demo p{color:var(--body);font-size:12px}
+.demo:not([open]){width:auto}
+@media (max-width:520px){details.demo{bottom:86px}}
+body:not(.x1) .ribbon-wrap,body:not(.x2) .nav-x,body:not(.x3) .xo,body:not(.x4) .bubble{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-r]{opacity:1;transform:none}
+  .hero h1 .ln>span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="x1 x2 x3 x4">
+
+<!-- ░░ IDEA 1 · ANNOUNCEMENT RIBBON ░░ -->
+<div class="ribbon-wrap">
+  <a class="ribbon" href="/New Year's Page/index.html">
+    <b>✦ Crossover 2027</b>
+    <span class="rb-long">New Year's Eve at Erdington Methodist Church · free entry</span>
+    <span class="rb-cd" data-cd="short">31 Dec</span>
+    <span class="rb-go">Save your spot <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <button class="ribbon-x" type="button" aria-label="Hide this announcement" id="ribbonX">×</button>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../Index.html" rel="home">
+      <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt="Kharis Church" width="48" height="48">
+      <span>KP2 Birmingham<small>Kharis Church</small></span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="../Index.html">Home</a></li>
+      <li><a href="https://kharis.org/messages/">Messages</a></li>
+      <li>
+        <button type="button" aria-haspopup="true">About Us <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="sub">
+          <li><a href="https://kharis.org/about-us/">About Us</a></li>
+          <li><a href="https://kharis.org/governance/">Governance</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-haspopup="true">KP2 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="sub">
+          <li><a href="https://kharis.org/kp2/">KP2</a></li>
+          <li><a href="https://kharis.org/baptism/">Baptism</a></li>
+          <li><a href="https://kharis.org/fasting/">Fasting</a></li>
+          <li><a href="https://kharis.org/get-involved/">Departments</a></li>
+        </ul>
+      </li>
+      <li><a href="https://kharis.org/giving/">Giving</a></li>
+      <!-- ░░ IDEA 2 · NAV PILL ░░ -->
+      <li><a class="nav-x" href="/New Year's Page/index.html"><i aria-hidden="true"></i>Crossover 2027</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ░░ HERO ░░ -->
+<div class="top">
+  <div class="top-bg" data-parallax=".18"></div>
+  <span class="blob a"></span><span class="blob b"></span>
+
+  <section class="hero wrap" aria-label="Welcome">
+    <div class="hero-copy">
+      <span class="pill fade-up" style="--t:.1s"><i aria-hidden="true"></i>Kharis Phase 2 · Birmingham</span>
+      <h1>
+        <span class="ln"><span style="--i:0">Welcome to</span></span>
+        <span class="ln"><span style="--i:1">Kharis Phase 2</span></span>
+        <span class="ln"><span style="--i:2" class="city">Birmingham</span></span>
+      </h1>
+      <p class="tag fade-up" style="--t:.7s">Changing the world with a touch of His grace.</p>
+      <div class="cta fade-up" style="--t:.85s">
+        <a class="btn btn-gold" href="#this-week">Join us this week
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="../Gallery-Navigation.html">Service Highlights</a>
+      </div>
+    </div>
+
+    <div class="reel fade-up" style="--t:.5s">
+      <div class="sticker one" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path fill="#FFC93C" d="M50 0l9.5 12.6L74 6.7l2.6 15.5 15.6 2.3-5.5 14.8L99 50l-12.3 10.7 5.5 14.8-15.6 2.3L74 93.3l-14.5-5.9L50 100l-9.5-12.6L26 93.3l-2.6-15.5-15.6-2.3 5.5-14.8L1 50l12.3-10.7-5.5-14.8 15.6-2.3L26 6.7l14.5 5.9z"/></svg>
+        <span>You're<br>welcome<br>here</span>
+      </div>
+      <div class="sticker two" aria-hidden="true">Come as you are</div>
+      <button class="reel-frame" type="button" id="reelBtn" aria-label="Play the welcome video with sound">
+        <video id="reelVid" muted loop playsinline preload="metadata" src="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4"></video>
+        <span class="reel-play"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></b><span>Watch the welcome<br><small style="opacity:.75;font-weight:500">40 seconds · tap for sound</small></span></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="when wrap" id="when">
+    <a class="fade-up" style="--t:1s" href="https://maps.google.com/?q=Erdington+Methodist+Church,+Birmingham+B23+6TX" target="_blank" rel="noopener">
+      <span class="day">Sun</span><span><strong>Sunday Service · 1 PM</strong><span>Erdington Methodist Church, B23 6TX</span></span></a>
+    <a class="fade-up" style="--t:1.1s" href="https://maps.google.com/?q=Sutton+Coldfield+Grammar+School+for+Girls,+Jockey+Road,+B73+5PT" target="_blank" rel="noopener">
+      <span class="day">Wed</span><span><strong>Midweek Service · 6:30 PM</strong><span>Sutton Coldfield Grammar School for Girls, B73 5PT</span></span></a>
+    <a class="fade-up" style="--t:1.2s" href="#fellowships">
+      <span class="day">Tue</span><span><strong>Weekly Fellowships</strong><span>Six groups across the West Midlands</span></span></a>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Changing the world</span><span>With a touch of His grace</span><span>KP2 Birmingham</span><span>You belong here</span><span>We preach Christ</span>
+  <span>Changing the world</span><span>With a touch of His grace</span><span>KP2 Birmingham</span><span>You belong here</span><span>We preach Christ</span>
+</div></div>
+
+<!-- ░░ IDEA 3 · CROSSOVER SPOTLIGHT ░░ -->
+<section class="xo" aria-label="Crossover 2027">
+  <div class="wrap">
+    <a class="xo-card" href="/New Year's Page/index.html" data-r="zoom">
+      <span class="xo-stars" id="xoStars" aria-hidden="true"></span>
+      <div class="xo-copy">
+        <span class="xo-kicker">KP2 Birmingham presents</span>
+        <h2 class="xo-title">Crossing<br>over</h2>
+        <div class="xo-years"><s>2026</s>
+          <svg width="56" height="30" viewBox="0 0 90 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24C30 4 50 44 80 24"/><path d="M66 12l16 12-14 14"/></svg>
+          <b>2027</b></div>
+        <div class="xo-meta"><span>Thu 31 Dec</span><span>Service 9 PM</span><span>Erdington Methodist Church</span></div>
+        <div class="xo-cd" role="timer" aria-label="Countdown to Crossover">
+          <div><b data-cd="d">00</b><small>Days</small></div>
+          <div><b data-cd="h">00</b><small>Hours</small></div>
+          <div><b data-cd="m">00</b><small>Mins</small></div>
+          <div><b data-cd="s">00</b><small>Secs</small></div>
+        </div>
+        <span class="btn btn-pink">Save my free spot
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="xo-pics" aria-hidden="true">
+        <img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 19.49.47.jpeg" alt="">
+        <img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 19.50.08 (1).jpeg" alt="">
+        <img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 23.43.06.jpeg" alt="">
+        <span class="xo-free">Free<br>entry</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ ANNOUNCEMENTS ░░ -->
+<section class="sec" id="this-week" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="head">
+      <div data-r><span class="eyebrow">Announcements</span><h2 class="h2">This week <em>at KP2</em></h2></div>
+      <p class="lead" data-r style="--d:1">Two services, every week. Bring a friend and tap a poster for the details.</p>
+    </div>
+    <div class="posters" data-lb="week">
+      <button class="poster" type="button" data-tilt data-r data-src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg">
+        <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg" alt="Sunday Service with KP2 Birmingham, 1 PM at Erdington Methodist Church, B23 6TX"></span>
+        <span class="cap"><span><strong>Sunday Service</strong><span>Sundays · 1 PM · Erdington</span></span><i aria-hidden="true">↗</i></span>
+      </button>
+      <button class="poster" type="button" data-tilt data-r data-src="https://kp2-website-pz.b-cdn.net/media/Images/New_Midweek_promoS_2026.jpeg">
+        <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/New_Midweek_promoS_2026.jpeg" alt="Midweek Service, every Wednesday 6:30 PM at Sutton Coldfield Grammar School for Girls, B73 5PT"></span>
+        <span class="cap"><span><strong>Midweek Service</strong><span>Wednesdays · 6:30 PM · Sutton Coldfield</span></span><i aria-hidden="true">↗</i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FELLOWSHIPS ░░ -->
+<section class="sec fellow" id="fellowships">
+  <div class="wrap">
+    <div class="head">
+      <div data-r><span class="eyebrow">Weekly Fellowships</span><h2 class="h2">Find a fellowship <em>near you</em></h2></div>
+      <div class="rail-nav" data-r style="--d:1">
+        <button type="button" id="railPrev" aria-label="Previous fellowships"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="railNext" aria-label="More fellowships"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="rail" id="rail" data-lb="fellow">
+    <button class="fcard" type="button" data-r data-src="https://kp2-website-pz.b-cdn.net/media/Images/WhatsApp Image 2025-09-18 at 23.17.36.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/WhatsApp Image 2025-09-18 at 23.17.36.jpeg" alt="New Breed Fellowship Walsall, every Tuesday 5:30 PM, Methodist Church, 23 Corporation Street, WS1 4HH"></span>
+      <strong>Walsall</strong><span>New Breed · Tuesdays 5:30 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:1" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Wolverhampton Promo.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Wolverhampton Promo.jpeg" alt="New Breed Fellowship Wolverhampton, every Tuesday 6 PM, All Saints Community Centre, WV2 1EL"></span>
+      <strong>Wolverhampton</strong><span>New Breed · Tuesdays 6 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:2" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg" alt="Kharis on Campus Aston, Tuesday Fellowship 7 PM, Student Union Building, B4 7BX"></span>
+      <strong>Aston</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:3" data-src="https://kp2-website-pz.b-cdn.net/media/Images/BCU fellowship Promo.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/BCU fellowship Promo.jpeg" alt="Kharis on Campus BCU, Tuesday Fellowship 7 PM, Curzon Building"></span>
+      <strong>BCU</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:4" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Coventry Promo.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Coventry Promo.jpeg" alt="Kharis on Campus Coventry, Tuesday Fellowship 7 PM, The Hub, CV1 5FB"></span>
+      <strong>Coventry</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:5" data-src="https://kp2-website-pz.b-cdn.net/media/Town Fellowship Promo.jpeg">
+      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Town Fellowship Promo.jpeg" alt="Kharis on Campus Colleges Birmingham, Tuesday Fellowship 5:30 PM, The Bridge Church, B9 4HX"></span>
+      <strong>Birmingham Colleges</strong><span>Kharis on Campus · Tuesdays 5:30 PM</span></button>
+  </div>
+</section>
+
+<!-- ░░ SERVICE HIGHLIGHTS ░░ -->
+<section class="sec hl">
+  <div class="wrap hl-grid">
+    <div class="hl-copy" data-r="left">
+      <span class="eyebrow">Service Highlights</span>
+      <h2 class="h2">See what <em>God is doing</em></h2>
+      <p class="lead">Photos from every Sunday, midweek and special service. Find yourself, download your favourites and share them.</p>
+      <a class="btn" href="../Gallery-Navigation.html">Open the gallery
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="mosaic" data-r="right">
+      <a href="../Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/7BAB9678-D939-41ED-A7E0-2D7B7A8F85F0.jpg" alt="The congregation holding up their Bibles during a Sunday service"></a>
+      <a href="../Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/5E136202-9AD2-406D-A82A-A7A097D036DC.jpeg" alt="A member smiling and clapping at a midweek service"></a>
+      <a href="../Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/img26.jpeg" alt="The keyboard player smiling during worship"></a>
+      <a href="../Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/623AC66A-7F4B-4603-BDE4-FAA0E5FB7581.jpeg" alt="Members following the message with their Bibles open"></a>
+      <a href="../Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 19.50.20.jpeg" alt="A guitarist playing during the service"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ DEPARTMENTS ░░ -->
+<section class="sec" style="background:#fff">
+  <div class="wrap split">
+    <div class="frame-deco" data-r="left">
+      <div class="frame"><video id="deptVid" muted loop playsinline controls preload="none" data-autoplay src="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4"></video></div>
+    </div>
+    <div class="copy" data-r="right">
+      <span class="eyebrow">Departments</span>
+      <h2 class="h2">Find your place. <em>Serve.</em></h2>
+      <p class="lead">There are many ways to get involved in God's house. Sign up and get involved in His work.</p>
+      <a class="btn" href="https://forms.office.com/pages/responsepage.aspx?id=ktmX28Fl60WkrVF3jBeQn0ZnhOA_y65Ird2i5PXvhoBUNlFRMENaWFJOUUYyRDVGOFNFV1k2VlhOVy4u&route=shorturl" target="_blank" rel="noopener">Sign up
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ LATEST MESSAGES ░░ -->
+<section class="sec dark" style="overflow:hidden">
+  <span class="blob a" style="opacity:.3"></span>
+  <div class="wrap split flip">
+    <div class="copy" data-r="left">
+      <span class="eyebrow">Latest Messages</span>
+      <p class="quote">Good teaching is Christ centred, does not go silent on the power of God and points us to the second coming.</p>
+      <span class="by">David Antwi</span>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://kharis.org/kharis.org/messages/">Watch more messages</a>
+        <a class="btn btn-ghost" href="https://kharis.org/kharis.org/messages-audio/">Listen to messages</a>
+      </div>
+    </div>
+    <div class="frame" data-r="right">
+      <iframe loading="lazy" src="https://www.youtube.com/embed/tnArAL3zxRE?si=-7bbI-T1fcQ5opDz" title="Latest message from Kharis Church" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ TESTIMONIES ░░ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="story" data-r="zoom">
+      <div class="pic"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/notebook-written-with-text-what-s-your-story-2022-11-02-16-33-49-utc-scaled.jpg" alt="A notebook with the words: what's your story?"></div>
+      <div class="txt">
+        <span class="eyebrow">Testimonies</span>
+        <h2 class="h2" style="font-size:clamp(34px,4.6vw,56px)">Give <em>glory to God</em></h2>
+        <p class="lead">This is an opportunity for you to give glory to God.</p>
+        <blockquote>“Were there not ten cleansed? But where are the nine? Were there not any found who returned to give glory to God except this foreigner?”<cite>Luke 17:17-18 (NKJV)</cite></blockquote>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSflZZXnXuKK7Qv3jbqDysP4pDgUITxuMT6EchI5rgSrJlzMDg/viewform?usp=pp_url" target="_blank" rel="noopener">Share your testimony
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CONNECT ░░ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div data-r><span class="eyebrow">Connect With Us</span><h2 class="h2">Take your <em>next step</em></h2></div></div>
+    <div class="cards">
+      <article class="ccard" data-r>
+        <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
+        <h3>Baptism</h3>
+        <p>The Bible tells us in Romans 6:3-4: “Or do you not know that as many of us as were baptised into Christ Jesus were baptised into His death? Therefore we were buried with Him through baptism into death, that just as Christ was raised from the dead by the glory of the Father, even so we also should walk in newness of life.”</p>
+        <a class="btn" href="https://forms.office.com/e/5g74jC7KAQ" target="_blank" rel="noopener">Sign up for baptism</a>
+      </article>
+      <article class="ccard" data-r style="--d:1">
+        <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6.2 4.5 2.4 4.5 5"/></svg></span>
+        <h3>Membership</h3>
+        <p>If you’d like to make Kharis your local Church, we’d love to welcome you to the family. As part of your welcome, we’ve created some interactive sessions to help you get to know Kharis, our values and our beliefs.</p>
+        <a class="btn" href="https://ikharis.kharis.org/form/b2de3b41-53c8-4231-9ce0-19da0fb0e676" target="_blank" rel="noopener">Join our church</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ GIVING + APP ░░ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap duo">
+    <div class="tile give" data-r="left">
+      <span class="eyebrow" style="color:var(--gold)">Giving</span>
+      <h2>There are many ways to give</h2>
+      <p>Giving tithes and offerings are biblical principles and part of our worship. In most of our services, we give everyone the opportunity to give.</p>
+      <p class="verse">“He who sows sparingly will also reap sparingly, and he who sows bountifully will also reap bountifully” – 2 Corinthians 9:6</p>
+      <a class="btn btn-gold" href="https://kharis.org/giving/">Tithes &amp; offerings
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tile app" data-r="right">
+      <span class="eyebrow" style="color:var(--ink)">Kharis Church App</span>
+      <h2>The app is here</h2>
+      <p>Messages, giving and church life in your pocket.</p>
+      <a class="btn" style="--bg:var(--ink)" href="https://kharis.org/kharis.org/kc-app">Click here for more</a>
+      <span class="phone" aria-hidden="true"><img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt=""></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <h2>See you on Sunday.</h2>
+      <div class="social">
+        <a href="https://www.youtube.com/user/KharisMinistries" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.3V8.7l5.8 3.3z"/></svg></a>
+        <a href="https://www.facebook.com/KharisMinistries" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg></a>
+        <a href="https://twitter.com/KharisChurch" target="_blank" rel="noopener" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7.1L4.8 22H1.7l8-9.2L1.3 2h7.1l4.9 6.5L18.9 2zm-1.2 18h1.9L7.2 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="https://www.instagram.com/kharischurch/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <div class="f-cols">
+      <div><h3>About</h3><ul>
+        <li><a href="https://kharis.org/mission/">Mission</a></li><li><a href="https://kharis.org/vision/">Vision</a></li><li><a href="https://kharis.org/leadership/">Leadership</a></li><li><a href="https://kharis.org/governance/">Governance</a></li><li><a href="https://kharis.org/contact-us/">Contact Us</a></li></ul></div>
+      <div><h3>Get Involved</h3><ul>
+        <li><a href="https://kharis.org/k-life/">Become a member of Kharis</a></li><li><a href="https://kharis.org/get-involved/">Volunteer at Kharis</a></li><li><a href="https://kharis.org/testimonies/">Testimony Form</a></li><li><a href="https://kharis.org/kharis-evangelism/landing-page/">Evangelism Landing Page</a></li></ul></div>
+      <div><h3>Join Us</h3><ul>
+        <li><a href="https://kharis.org/locations/">Find a Location</a></li><li><a href="https://kharis.org/kp2/">Kharis Phase Two (KP2)</a></li><li><a href="https://kharis.org/kgroup/">KGroup</a></li><li><a href="https://kharis.org/k-events/">Events</a></li><li><a href="/New Year's Page/index.html">Crossover 2027</a></li></ul></div>
+      <div><h3>Finance</h3><ul>
+        <li><a href="https://kharis.org/giving/">Giving</a></li><li><a href="https://kharis.org/building-fund/">Building Fund</a></li></ul></div>
+      <div><h3>Personal</h3><ul>
+        <li><a href="https://login.microsoftonline.com/" target="_blank" rel="noopener">Webmail</a></li><li><a href="http://ikharis.kharis.org/" target="_blank" rel="noopener">iKharis</a></li><li><a href="https://kharisministries.sharepoint.com/sites/KharisInternalHub" target="_blank" rel="noopener">K-Hub</a></li></ul></div>
+    </div>
+    <div class="f-end">
+      <img src="https://kp2-website-pz.b-cdn.net/media/ea-members-logo-gc-small-transparent-rgb-300x68.png" alt="Evangelical Alliance member" width="150" height="34" loading="lazy" style="filter:brightness(0) invert(1);opacity:.7">
+      <span>© 2025 Kharis Ministries | All Rights Reserved | Charity Number 1139291 | <a href="https://kharis.org/disclaimer/">Disclaimer</a> | <a href="https://kharis.org/privacy-policy/">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ░░ IDEA 4 · FLOATING COUNTDOWN BUBBLE ░░ -->
+<a class="bubble" id="bubble" href="/New Year's Page/index.html" aria-label="Crossover 2027: save your spot">
+  <span class="yr" aria-hidden="true">2027</span>
+  <span><strong>Crossover is coming</strong><small data-cd="long">Thu 31 Dec · free entry</small></span>
+</a>
+
+<!-- lightbox for posters -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Poster viewer">
+  <a class="dl" id="lbDl" target="_blank" rel="noopener" aria-label="Open full size / download"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></a>
+  <button class="x" type="button" id="lbX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="p" type="button" id="lbP" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="n" type="button" id="lbN" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<!-- welcome video with sound -->
+<div class="lb" id="vm" role="dialog" aria-modal="true" aria-label="Welcome video">
+  <button class="x" type="button" id="vmX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <video id="vmVid" controls playsinline preload="none" src="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4"></video>
+</div>
+
+<!-- demo-only: switch the four Crossover link ideas on and off -->
+<details class="demo">
+  <summary>Crossover link ideas <span>demo</span></summary>
+  <div>
+    <label><input type="checkbox" data-x="x1" checked><span><b>1 · Ribbon</b> across the very top, with a live countdown</span></label>
+    <label><input type="checkbox" data-x="x2" checked><span><b>2 · Nav pill</b> glowing in the menu on every scroll position</span></label>
+    <label><input type="checkbox" data-x="x3" checked><span><b>3 · Spotlight</b> section under the hero with photos + countdown</span></label>
+    <label><input type="checkbox" data-x="x4" checked><span><b>4 · Floating bubble</b> that follows the visitor down the page</span></label>
+    <p>Untick to compare. This panel is only for the demo.</p>
+  </div>
+</details>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── nav: glass on scroll, mobile menu ─────────────────────────────── */
+  var nav = $('#nav'), burger = $('#burger'), menu = $('#menu'), bubble = $('#bubble');
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('stuck', y > 60);
+    bubble.classList.toggle('show', y > 500);
+    if (!calm) $$('[data-parallax]').forEach(function(el){ el.style.transform = 'translate3d(0,' + (y * Number(el.dataset.parallax)).toFixed(1) + 'px,0)'; });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  function setMenu(open){
+    menu.classList.toggle('open', open); nav.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  $('#ribbonX').addEventListener('click', function(){ document.body.classList.remove('x1'); sync(); });
+
+  /* ── scroll reveal ─────────────────────────────────────────────────── */
+  if ('IntersectionObserver' in window && !calm) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    $$('[data-r]').forEach(function(el){ io.observe(el); });
+    // videos marked data-autoplay only play while they are on screen
+    var vio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); });
+    }, { threshold: 0.4 });
+    $$('video[data-autoplay], #reelVid').forEach(function(v){ vio.observe(v); });
+  } else $$('[data-r]').forEach(function(el){ el.classList.add('in'); });
+
+  /* ── Crossover countdown (31 Dec 2026, 21:00 UK = UTC in winter) ───── */
+  var TARGET = Date.UTC(2026, 11, 31, 21, 0, 0);
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function tick(){
+    var t = Math.max(0, Math.floor((TARGET - Date.now()) / 1000));
+    var v = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+    $$('[data-cd]').forEach(function(el){
+      var k = el.dataset.cd, txt;
+      if (k === 'short') txt = t ? v.d + 'd ' + pad(v.h) + 'h ' + pad(v.m) + 'm ' + pad(v.s) + 's' : 'Tonight!';
+      else if (k === 'long') txt = t ? v.d + ' days ' + pad(v.h) + ':' + pad(v.m) + ':' + pad(v.s) + ' to go' : 'It’s tonight!';
+      else txt = k === 'd' ? String(v.d) : pad(v[k]);
+      if (el.textContent !== txt) {
+        el.textContent = txt;
+        if (k.length === 1) { var box = el.parentNode; box.classList.remove('tick'); void box.offsetWidth; box.classList.add('tick'); }
+      }
+    });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* stars for the spotlight card */
+  var stars = $('#xoStars');
+  for (var i = 0; i < 34; i++) {
+    var s = document.createElement('i');
+    s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 70).toFixed(1) + '%;--s:' + (2 + Math.random() * 3).toFixed(1) + 'px;--t:' + (2 + Math.random() * 3).toFixed(1) + 's;--dl:-' + (Math.random() * 4).toFixed(1) + 's';
+    stars.appendChild(s);
+  }
+
+  /* ── poster tilt + light follow ────────────────────────────────────── */
+  if (!calm && matchMedia('(hover:hover)').matches) {
+    $$('[data-tilt]').forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.transform = 'perspective(900px) rotateY(' + ((x - .5) * 8).toFixed(2) + 'deg) rotateX(' + ((.5 - y) * 8).toFixed(2) + 'deg) translateY(-6px)';
+        el.style.setProperty('--mx', (x * 100).toFixed(0) + '%'); el.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+      });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  /* ── fellowship rail: arrows + drag to scroll ──────────────────────── */
+  var rail = $('#rail'), dragged = false;
+  function step(dir){ rail.scrollBy({ left: dir * Math.min(rail.clientWidth * .8, 640), behavior: 'smooth' }); }
+  $('#railPrev').addEventListener('click', function(){ step(-1); });
+  $('#railNext').addEventListener('click', function(){ step(1); });
+  (function(){
+    var down = false, sx = 0, sl = 0;
+    rail.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; dragged = false; sx = e.clientX; sl = rail.scrollLeft; });
+    addEventListener('pointermove', function(e){
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) { dragged = true; rail.classList.add('drag'); }
+      if (dragged) rail.scrollLeft = sl - dx;
+    });
+    addEventListener('pointerup', function(){ if (!down) return; down = false; rail.classList.remove('drag'); setTimeout(function(){ dragged = false; }, 0); });
+  })();
+
+  /* ── lightbox (posters) ────────────────────────────────────────────── */
+  var lb = $('#lb'), lbImg = $('#lbImg'), group = [], at = 0, back = null;
+  function paint(){ var el = group[at]; lbImg.src = el.dataset.src; lbImg.alt = $('img', el).alt; $('#lbDl').href = el.dataset.src; }
+  function openLb(el){
+    if (dragged) return;
+    group = $$('[data-src]', el.closest('[data-lb]')); at = group.indexOf(el); back = el;
+    paint(); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('#lbX').focus();
+  }
+  function closeAll(){
+    lb.classList.remove('open'); vm.classList.remove('open'); vmVid.pause();
+    document.documentElement.style.overflow = '';
+    if (back) { back.focus(); back = null; }
+  }
+  function move(d){ at = (at + d + group.length) % group.length; paint(); }
+  $$('[data-lb] [data-src]').forEach(function(el){ el.addEventListener('click', function(){ openLb(el); }); });
+  $('#lbX').addEventListener('click', closeAll);
+  $('#lbP').addEventListener('click', function(){ move(-1); });
+  $('#lbN').addEventListener('click', function(){ move(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeAll(); });
+
+  /* ── welcome video with sound ──────────────────────────────────────── */
+  var vm = $('#vm'), vmVid = $('#vmVid');
+  $('#reelBtn').addEventListener('click', function(){
+    back = this; vm.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    vmVid.currentTime = 0; var p = vmVid.play(); if (p && p.catch) p.catch(function(){});
+    $('#vmX').focus();
+  });
+  $('#vmX').addEventListener('click', closeAll);
+  vm.addEventListener('click', function(e){ if (e.target === vm) closeAll(); });
+  addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { closeAll(); setMenu(false); }
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') move(-1); else if (e.key === 'ArrowRight') move(1);
+  });
+
+  /* ── demo switcher ─────────────────────────────────────────────────── */
+  function sync(){ $$('.demo input').forEach(function(c){ c.checked = document.body.classList.contains(c.dataset.x); }); }
+  $$('.demo input').forEach(function(c){ c.addEventListener('change', function(){ document.body.classList.toggle(c.dataset.x, c.checked); }); });
+})();
+</script>
+</body>
+</html>
