@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossover 2027 · KP2 Birmingham</title>
+<meta name="description" content="Cross over from 2026 into 2027 with KP2 Birmingham — New Year's Eve at Erdington Methodist Church, B23 6TX. Free entry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kp2-website-pz.b-cdn.net">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Fraunces:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="demoBar" class="demo-bar hidden" role="note"><b>Demo mode</b> · bookings &amp; emails are simulated — nothing is saved</div>
+
+<!-- ======================================================================
+     VIEW 1 · GATE — "slide to cross over" intro
+     ====================================================================== -->
+<div id="gate" class="hidden">
+  <div id="dawn" style="height:140px;width:140px;bottom:-70px;opacity:.18"></div>
+  <svg class="tw" aria-hidden="true" style="top:14%;left:12%;width:18px;height:18px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FFFFFF"/></svg>
+  <svg class="tw b" aria-hidden="true" style="top:24%;right:14%;width:24px;height:24px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FFC93C"/></svg>
+  <svg class="tw" aria-hidden="true" style="top:46%;left:7%;width:12px;height:12px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FF3E8A"/></svg>
+  <svg class="tw b" aria-hidden="true" style="top:8%;right:34%;width:14px;height:14px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FFFFFF"/></svg>
+
+  <div style="position:relative;width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div class="brand"><div class="logo" style="background:var(--yellow);color:var(--ink)">KP2</div><b style="font-size:18px" data-cfg="church">KP2 Birmingham</b></div>
+    <button type="button" class="ghost" id="skipBtn">Skip intro</button>
+  </div>
+
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+    <p style="margin:0;font-weight:600;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--yellow)"><span data-cfg="church">KP2 Birmingham</span> presents</p>
+    <div id="gateYear" aria-live="polite">2026</div>
+    <p id="gateLine" class="serif" style="margin:0;font-size:clamp(22px,3vw,32px)">Old things are passed away…</p>
+  </div>
+
+  <div style="position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div class="slider">
+      <div id="slideFill" style="width:70px"></div>
+      <div id="slideHint">Slide to cross over
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <input type="range" class="xslide" id="slide" min="0" max="100" step="1" value="0" aria-label="Slide to cross over from 2026 into 2027">
+    </div>
+    <span style="font-size:14px;color:rgba(255,255,255,.75)"><span data-cfg="dateShort">Thu 31 Dec</span> · Doors <span data-cfg="doors">8 PM</span> · <span data-cfg="venue">Erdington Methodist Church</span>, Birmingham</span>
+  </div>
+</div>
+
+<!-- ======================================================================
+     VIEW 2 · HOME
+     ====================================================================== -->
+<div id="home" class="hidden">
+  <nav class="top wrap" aria-label="Main">
+    <div class="brand"><div class="logo" style="background:var(--ink);color:var(--yellow)">KP2</div><div><b data-cfg="church">KP2 Birmingham</b><small>Part of <span data-cfg="parent">Kharis Church</span></small></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a href="#" data-go="signup" class="btn btn-pink" style="min-height:48px">Sign up free</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero wrap">
+    <svg class="deco spin" aria-hidden="true" style="top:10px;left:4%;width:90px;height:90px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FFC93C" stroke="#1B1035" stroke-width="3"/></svg>
+    <svg class="deco spin" aria-hidden="true" style="top:260px;right:5%;width:64px;height:64px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#2EC4A0" stroke="#1B1035" stroke-width="4"/><circle cx="50" cy="50" r="14" fill="#FFF8EC" stroke="#1B1035" stroke-width="4"/></svg>
+    <svg class="deco" aria-hidden="true" style="top:30px;right:12%;width:70px;height:70px" viewBox="0 0 100 100"><path d="M10 80 Q30 10 50 50 T90 20" fill="none" stroke="#3A5BFF" stroke-width="7" stroke-linecap="round"/></svg>
+
+    <p style="margin:0;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--yellow);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase">Welcome to 2027</p>
+    <h1>Crossing<br>over</h1>
+    <div class="years">
+      <span class="yr old">2026</span>
+      <svg aria-hidden="true" width="90" height="48" viewBox="0 0 90 48" fill="none" stroke="#1B1035" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 C30 4, 50 44, 80 24"/><path d="M66 12 L82 24 L68 38"/></svg>
+      <span class="yr new">2027</span>
+    </div>
+    <p class="serif" style="margin:8px 0 0;max-width:620px;font-size:clamp(20px,2.6vw,28px);line-height:1.35">Leave 2026 behind and step into 2027 the right way — with Christ, and with your church family in Birmingham.</p>
+    <div class="chips">
+      <span class="chip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A5BFF" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-cfg="dateLong">Thu 31 Dec 2026</span></span>
+      <span class="chip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3E8A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Doors <span data-cfg="doors">8 PM</span> · Service <span data-cfg="service">8:30 PM</span></span></span>
+      <a class="chip" data-cfg-href="mapsUrl" href="https://maps.google.com/?q=Erdington+Methodist+Church,+Birmingham+B23+6TX" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2EC4A0" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span data-cfg="venue">Erdington Methodist Church</span>, <span data-cfg="postcode">B23 6TX</span></span></a>
+    </div>
+    <a href="#" data-go="signup" class="btn btn-blue" style="margin-top:12px;min-height:64px;padding:0 34px;font-size:20px;border-width:3px">Save my spot
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div>
+    <span>CROSSING OVER ✦ 2026 → 2027 ✦ WITH CHRIST ✦ <span data-cfg="churchUpper">KP2 BIRMINGHAM</span> ✦ COME AS YOU ARE ✦</span>
+    <span>CROSSING OVER ✦ 2026 → 2027 ✦ WITH CHRIST ✦ <span data-cfg="churchUpper">KP2 BIRMINGHAM</span> ✦ COME AS YOU ARE ✦</span>
+    <span>CROSSING OVER ✦ 2026 → 2027 ✦ WITH CHRIST ✦ <span data-cfg="churchUpper">KP2 BIRMINGHAM</span> ✦ COME AS YOU ARE ✦</span>
+    <span>CROSSING OVER ✦ 2026 → 2027 ✦ WITH CHRIST ✦ <span data-cfg="churchUpper">KP2 BIRMINGHAM</span> ✦ COME AS YOU ARE ✦</span>
+  </div></div>
+
+  <!-- COUNTDOWN (counts to CONFIG.startUTC, then on to CONFIG.midnightUTC). Tip: add ?cdtest=15 to the URL to preview the last 15 seconds -->
+  <section aria-label="Countdown" class="wrap" style="max-width:900px;padding-top:80px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <h2 id="cdTitle" style="font-size:clamp(28px,4vw,40px);text-align:center">The countdown is on</h2>
+    <div class="count" id="count" role="timer" aria-label="Countdown to the service">
+      <div class="cd" aria-hidden="true" style="--bg:var(--pink);--fg:#fff;--r:-2deg;--k:0"><b id="cdD">00</b><span class="lbl">Days</span><i class="bar"><i id="cdDb"></i></i></div>
+      <div class="cd" aria-hidden="true" style="--bg:var(--yellow);--fg:var(--ink);--r:1.5deg;--k:1"><b id="cdH">00</b><span class="lbl">Hours</span><i class="bar"><i id="cdHb"></i></i></div>
+      <div class="cd" aria-hidden="true" style="--bg:var(--blue);--fg:#fff;--r:-1deg;--k:2"><b id="cdM">00</b><span class="lbl">Mins</span><i class="bar"><i id="cdMb"></i></i></div>
+      <div class="cd" aria-hidden="true" style="--bg:var(--mint);--fg:var(--ink);--r:2deg;--k:3"><b id="cdS">00</b><span class="lbl">Secs</span><i class="bar"><i id="cdSb"></i></i></div>
+    </div>
+    <p id="cdNote" class="cd-note">until the service starts</p>
+    <div class="yearbar">
+      <p><span><b id="ybYear">2026</b> is <b id="ybPct" class="mono">0%</b> done</span><span>Make the rest of it count.</span></p>
+      <div class="yb-track" aria-hidden="true"><i id="ybFill" style="width:0"></i></div>
+    </div>
+  </section>
+
+  <!-- OUR CHURCH + MAP -->
+  <section aria-label="Our church" class="wrap" style="max-width:1240px;padding-top:24px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:640px">
+        <span class="badge" style="align-self:flex-start;background:var(--mint)">Our church family</span>
+        <h2 style="font-size:clamp(36px,5.5vw,64px)">This is <span data-cfg="church">KP2 Birmingham</span></h2>
+      </div>
+      <p style="margin:0;font-size:18px;line-height:1.5;max-width:420px">Part of Kharis Church — changing the world with a touch of His grace. Come and celebrate with us.</p>
+    </div>
+    <figure class="photo" style="height:clamp(320px,48vw,600px);box-shadow:8px 10px 0 var(--yellow)"><img src="assets/media/15FDB6E0-F2CC-4B77-B7C4-E16822D92F4F.jpg" style="object-position:center 45%"></figure>
+
+    <div class="mapcard">
+      <div class="map">
+        <svg role="img" aria-label="Illustrated map of Birmingham and the surrounding area — Wolverhampton, Walsall, Dudley, West Bromwich, Stafford, Lichfield, Tamworth, Solihull and Coventry — with an arrow pointing to KP2 Birmingham at Erdington Methodist Church, north-east of Birmingham city centre" viewBox="0 0 800 640" style="width:100%;height:auto;display:block">
+          <rect x="0" y="0" width="800" height="640" fill="#E7EBFF"/>
+          <g stroke="#C9D0FA" stroke-width="2" fill="none"><path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800 M0 480 H800 M0 560 H800 M100 0 V640 M200 0 V640 M300 0 V640 M400 0 V640 M500 0 V640 M600 0 V640 M700 0 V640"/></g>
+          <!-- West Midlands county (dashed blob) -->
+          <path d="M110 330 C 180 290, 320 290, 400 340 C 470 380, 520 470, 640 540 C 690 575, 650 628, 560 622 C 470 616, 420 612, 360 602 C 260 590, 160 545, 110 485 C 70 435, 70 360, 110 330 Z" fill="#FFF8EC" stroke="#1B1035" stroke-width="3" stroke-dasharray="10 8"/>
+          <!-- M6 motorway -->
+          <path d="M800 505 C 720 520, 680 530, 640 524 C 560 512, 420 470, 325 459 C 270 452, 230 410, 210 370 C 195 330, 190 280, 185 240 C 175 180, 150 120, 120 60 C 110 35, 104 15, 100 0" fill="none" stroke="#3A5BFF" stroke-width="14" stroke-linecap="round"/>
+          <g font-family="Bricolage Grotesque, sans-serif" font-weight="800">
+            <rect x="660" y="500" width="48" height="28" rx="8" fill="#3A5BFF" stroke="#1B1035" stroke-width="3"/><text x="671" y="520" font-size="17" fill="#FFFFFF">M6</text>
+            <rect x="196" y="180" width="48" height="28" rx="8" fill="#3A5BFF" stroke="#1B1035" stroke-width="3"/><text x="207" y="200" font-size="17" fill="#FFFFFF">M6</text>
+          </g>
+          <!-- route: city centre → Erdington -->
+          <path d="M299 492 C 315 470, 325 455, 344 437" fill="none" stroke="#1B1035" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <g class="halo" font-family="Bricolage Grotesque, sans-serif" font-weight="800" fill="#1B1035">
+            <!-- cities -->
+            <circle cx="299" cy="492" r="12" fill="#FFFFFF" stroke="#1B1035" stroke-width="4"/><text x="200" y="532" font-size="22">Birmingham</text>
+            <circle cx="591" cy="581" r="12" fill="#FFFFFF" stroke="#1B1035" stroke-width="4"/><text x="612" y="589" font-size="22">Coventry</text>
+            <circle cx="129" cy="362" r="10" fill="#FFFFFF" stroke="#1B1035" stroke-width="3.5"/><text x="64" y="394" font-size="18">Wolverhampton</text>
+            <!-- towns -->
+            <g font-size="16" font-weight="600">
+              <circle cx="239" cy="336" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="226" y="318">Walsall</text>
+              <circle cx="228" cy="444" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="198" y="471">West Bromwich</text>
+              <circle cx="164" cy="453" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="118" y="480">Dudley</text>
+              <circle cx="378" cy="368" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="392" y="362">Sutton Coldfield</text>
+              <circle cx="390" cy="575" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="404" y="581">Solihull</text>
+              <circle cx="354" cy="245" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="368" y="251">Lichfield</text>
+              <circle cx="452" cy="304" r="8" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="438" y="296" text-anchor="end">Tamworth</text>
+              <circle cx="137" cy="91" r="9" fill="#FFFFFF" stroke="#1B1035" stroke-width="3"/><text x="156" y="86">Stafford</text>
+            </g>
+            <!-- areas -->
+            <text x="300" y="150" font-size="18" font-weight="600" fill="#4A4060" letter-spacing="1">STAFFORDSHIRE</text>
+            <text x="560" y="440" font-size="18" font-weight="600" fill="#4A4060" letter-spacing="1">WARWICKSHIRE</text>
+            <text x="40" y="612" font-size="18" font-weight="600" fill="#4A4060" letter-spacing="1">WEST MIDLANDS</text>
+          </g>
+          <!-- KP2 pin at Erdington -->
+          <circle cx="344" cy="437" r="44" fill="#FF3E8A" opacity="0.18"/><circle cx="344" cy="437" r="28" fill="#FF3E8A" opacity="0.28"/>
+          <path d="M344 437 C 328 417, 324 405, 324 397 A 20 20 0 1 1 364 397 C 364 405, 360 417, 344 437 Z" fill="#FFC93C" stroke="#1B1035" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="344" cy="397" r="7" fill="#1B1035"/>
+          <text x="372" y="440" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="800" fill="#1B1035">Erdington</text>
+          <!-- callout + arrow -->
+          <path d="M600 130 C 620 300, 480 400, 380 400" fill="none" stroke="#FF3E8A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M396 387 L378 400 L396 413" fill="none" stroke="#FF3E8A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="480" y="60" width="250" height="66" rx="16" fill="#1B1035"/>
+          <text x="498" y="89" font-family="Bricolage Grotesque, sans-serif" font-size="20" font-weight="800" fill="#FFC93C">KP2 BIRMINGHAM</text>
+          <text x="498" y="111" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">We're right here — Erdington!</text>
+          <!-- sparkles + compass -->
+          <path transform="translate(720 260)" d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill="#FFC93C" stroke="#1B1035" stroke-width="2"/>
+          <path transform="translate(60 210) scale(0.7)" d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill="#2EC4A0" stroke="#1B1035" stroke-width="2"/>
+          <path transform="translate(770 30) scale(0.8)" d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill="#FF3E8A" stroke="#1B1035" stroke-width="2"/>
+          <g transform="translate(760 612)" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#1B1035"><path d="M0 0 L0 -26 M0 -26 L-6 -16 M0 -26 L6 -16" stroke="#1B1035" stroke-width="3" fill="none" stroke-linecap="round"/><text x="-5" y="18">N</text></g>
+        </svg>
+      </div>
+      <div class="info">
+        <span class="badge" style="align-self:flex-start;background:var(--yellow)">Find us</span>
+        <h3 style="margin:0;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em">Crossover is in <span data-cfg="town">Erdington</span></h3>
+        <p style="margin:0;font-size:18px;line-height:1.55"><span data-cfg="venue">Erdington Methodist Church</span><br><span data-cfg="area">Erdington, Birmingham</span> <span data-cfg="postcode">B23 6TX</span></p>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:#3F3756">Doors <span data-cfg="doors">8 PM</span> · Service <span data-cfg="service">8:30 PM</span> · <span data-cfg="dateShort">Thu 31 Dec</span></p>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:#3F3756">Coming from Walsall, Wolverhampton, Coventry or Stafford? Erdington is just off the M6 in north-east Birmingham.</p>
+        <a data-cfg-href="mapsUrl" href="https://maps.google.com/?q=Erdington+Methodist+Church,+Birmingham+B23+6TX" target="_blank" rel="noopener" class="btn btn-ink" style="align-self:flex-start;margin-top:6px">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT TO EXPECT -->
+  <section aria-label="What to expect" style="background:var(--ink);color:#fff">
+    <div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+      <h2 style="font-size:clamp(32px,4.5vw,48px)">What to expect</h2>
+      <ol class="steps">
+        <li style="background:#fff;color:var(--ink)"><b style="color:var(--blue)">8 PM</b><strong>Doors open</strong></li>
+        <li style="background:var(--yellow);color:var(--ink)"><b>8:30 PM</b><strong>Service starts</strong><span style="font-size:15px;line-height:1.45">Praise, worship, testimonies, drama, spoken word — and most importantly, the Word of God.</span></li>
+        <li style="background:var(--pink);color:#fff"><b>11:55 PM</b><strong>Praying into the new year</strong></li>
+        <li style="background:var(--mint);color:var(--ink)"><b>12 AM</b><strong>We celebrate with Christ — we've crossed over!</strong></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SNAPSHOTS (photo keys map to CONFIG.photos) -->
+  <section id="snapshots" aria-label="Snapshots of the church" class="wrap" style="max-width:1240px;padding-top:96px;padding-bottom:88px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <span class="badge" style="align-self:flex-start;background:var(--pink);color:#fff">Crossover 2025 → 2026</span>
+      <h2 style="font-size:clamp(36px,5.5vw,64px)">Snapshots from last year</h2>
+      <p style="margin:0;font-size:18px;line-height:1.5">The worship, the Word and the people of KP2 Birmingham. Come and be part of the family.</p>
+    </div>
+    <div class="grid3">
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--blue)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.49.49 (1).jpeg" style="object-position:center 35%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--pink)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.49.47.jpeg" style="object-position:center 35%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--yellow)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.49.47 (1).jpeg"  style="object-position:center 30%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--mint)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.50.20.jpeg" style="object-position:center 25%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--yellow)"><img src="assets/media/WhatsApp Image 2026-01-01 at 23.43.06.jpeg" style="object-position:center 30%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--blue)"><img src="assets/media/WhatsApp Image 2026-01-01 at 23.43.12.jpeg" style="object-position:center 35%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--pink)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.50.08 (1).jpeg" style="object-position:center 40%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--mint)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.49.51 (1).jpeg" style="object-position:center 40%"></figure>
+      <figure class="photo" style="height:440px;box-shadow:8px 10px 0 var(--blue)"><img src="assets/media/WhatsApp Image 2026-01-01 at 19.50.37.jpeg"  style="object-position:center 30%"></figure>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE -->
+  <section aria-label="Scripture" style="background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+    <figure class="wrap" style="max-width:900px;margin:0 auto;padding-top:80px;padding-bottom:80px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
+      <span class="badge" style="background:var(--ink);color:var(--yellow);font-size:14px">Look forward to 2027 with Christ</span>
+      <blockquote class="serif" style="margin:0;font-weight:500;font-size:clamp(26px,4vw,44px);line-height:1.3">“Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.”</blockquote>
+      <figcaption style="font-weight:800;font-size:18px;letter-spacing:.08em">2 CORINTHIANS 5:17 · KJV</figcaption>
+    </figure>
+  </section>
+
+  <!-- THE 2027 WALL: visitors pin a prayer or hope and others tap "Amen".
+       Demo: saved in this browser only. Apps Script: needs getWall / postWall / amenWall (see apps-script/Wall.gs). -->
+  
+
+  <!-- CTA -->
+  <section aria-label="Sign up" class="wrap" style="max-width:1000px;padding-top:96px;padding-bottom:64px">
+    <div style="position:relative;padding:clamp(36px,6vw,64px) clamp(24px,5vw,56px);border-radius:32px;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:10px 12px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+      <svg class="deco spin" aria-hidden="true" style="top:-34px;right:28px;width:76px;height:76px" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FF3E8A" stroke="#1B1035" stroke-width="3"/></svg>
+      <h2 style="font-size:clamp(32px,5vw,56px)">Don't cross over alone.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.5;max-width:540px">Free entry. Sign up in under a minute so we can welcome you in style — and bring someone with you.</p>
+      <a href="#" data-go="signup" class="btn btn-yellow" style="min-height:60px;padding:0 30px;font-size:19px;border-width:3px">Sign me up</a>
+      <div class="sharebox on-dark" style="margin-top:10px">
+        <div class="share" data-share-slot="invite"></div>
+        <div class="share" data-cal-slot></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap" style="padding-top:24px;padding-bottom:72px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;font-weight:600;font-size:15px">
+    <span><span data-cfg="church">KP2 Birmingham</span> · Part of Kharis Church · Crossing over 2026 → 2027</span>
+    <button type="button" id="replayBtn" class="btn btn-white" style="min-height:44px;font-size:14px">Replay the crossover</button>
+  </footer>
+</div>
+
+<!-- ======================================================================
+     VIEW 3 · SIGN-UP + TICKETS
+     ====================================================================== -->
+<div id="signup" class="hidden">
+  <nav class="top wrap" aria-label="Main">
+    <a href="#" data-go="home" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-weight:800;font-size:18px">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1035" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Home</a>
+    <div class="logo" style="background:var(--ink);color:var(--yellow)">KP2</div>
+  </nav>
+
+  <section aria-label="When and where" class="wrap" style="padding-top:8px;padding-bottom:40px">
+    <div class="ticketbar">
+      <div class="head"><span style="font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)">Admit one · Crossover 2026 → 2027</span><span style="font-weight:600;font-size:15px"><span data-cfg="church">KP2 Birmingham</span> · Kharis Church</span></div>
+      <div class="cols">
+        <div><span class="lbl">Date</span><span class="big" data-cfg="dateShort">Thu 31 Dec</span><span style="font-weight:600;font-size:18px">New Year's Eve 2026</span></div>
+        <div><span class="lbl">Time</span><span class="big" data-cfg="doors">8 PM</span><span style="font-weight:600;font-size:18px">Doors open · service starts <span data-cfg="service">9:00 PM</span></span></div>
+        <div><span class="lbl">Venue</span><span class="big" style="font-size:clamp(28px,3.4vw,40px)" data-cfg="venue">Erdington Methodist Church</span><span style="font-weight:600;font-size:18px"><span data-cfg="area">Erdington, Birmingham</span> <span data-cfg="postcode">B23 6TX</span></span></div>
+      </div>
+      <div class="foot">
+        <span style="font-weight:800;font-size:18px">Free entry · come as you are</span>
+        <a data-cfg-href="mapsUrl" href="https://maps.google.com/?q=Erdington+Methodist+Church,+Birmingham+B23+6TX" target="_blank" rel="noopener" class="btn btn-ink" style="box-shadow:4px 5px 0 var(--pink)">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cols2 wrap">
+    <section class="panel" aria-label="Sign up">
+      <div id="formView" style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h1 style="margin:0;font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:-.03em;line-height:1">Save your spot</h1>
+          <p style="margin:0;font-size:18px;line-height:1.5">Free entry. All fields are required — and you can add up to 5 people to your booking.</p>
+        </div>
+        <form id="bookForm" novalidate>
+          <div class="step"><i style="background:var(--blue)">1</i><strong style="font-size:20px">Your details</strong></div>
+          <div class="row">
+            <div class="field"><label for="first">First name *</label><input id="first" autocomplete="given-name" placeholder="e.g. Grace" maxlength="60"><span class="err hidden" data-err="first">Please add your first name</span></div>
+            <div class="field"><label for="last">Last name *</label><input id="last" autocomplete="family-name" placeholder="e.g. Adeyemi" maxlength="60"><span class="err hidden" data-err="last">Please add your last name</span></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="phone">Phone number *</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07123 456789" maxlength="14"><span class="err hidden" data-err="phone">Phone number must be 11 digits, e.g. 07123 456789</span></div>
+            <div class="field"><label for="inviter">Who invited you? *</label><input id="inviter" placeholder="Their name" maxlength="60"><span class="err hidden" data-err="inviter">Let us know who invited you</span></div>
+          </div>
+          <label class="check"><input type="checkbox" id="firstTime"><span>Tick if it’s your first time at <span data-cfg="church">KP2 Birmingham</span></span></label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div class="step"><i style="background:var(--pink)">2</i><strong style="font-size:20px">Who's coming with you?</strong></div>
+            <span id="partyLabel" style="padding:6px 14px;border-radius:999px;background:#FFF1C9;border:2px solid var(--ink);font-weight:800;font-size:14px">Just me</span>
+          </div>
+          <div id="guests" style="display:flex;flex-direction:column;gap:14px"></div>
+          <button type="button" class="addguest" id="addGuest">+ Add a guest to my booking</button>
+
+          <button type="submit" class="btn btn-blue" id="submitBtn" style="margin-top:8px;min-height:62px;font-size:20px;border-width:3px">I'm crossing over
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p id="formError" role="alert" class="err hidden" style="margin:0;text-align:center"></p>
+        </form>
+      </div>
+
+      <div id="loadingView" class="hidden" style="padding:40px 0;text-align:center;font-weight:600;font-size:18px">Loading your tickets…</div>
+
+      <div id="ticketsView" class="hidden pop" style="display:flex;flex-direction:column;gap:26px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <svg aria-hidden="true" width="60" height="60" viewBox="0 0 100 100"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z" fill="#FFC93C" stroke="#1B1035" stroke-width="4"/></svg>
+          <h1 id="tkTitle" style="margin:0;font-weight:800;font-size:clamp(34px,5vw,48px);letter-spacing:-.03em;line-height:1.05"></h1>
+          <p id="tkLine" style="margin:0;font-size:18px;line-height:1.55"></p>
+        </div>
+
+        <div style="padding:22px;border-radius:20px;background:#E7EBFF;border:2px solid var(--ink)">
+          <form id="emailForm" novalidate style="gap:10px">
+            <label for="email" style="font-weight:800;font-size:18px">Email me my tickets <span style="font-weight:600;font-size:15px">(optional)</span></label>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <input id="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120" style="flex:1 1 220px;min-width:0;height:54px;padding:0 16px;font-size:17px;font-family:inherit;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink)">
+              <button type="submit" id="emailBtn" class="btn btn-ink" style="border-radius:14px;box-shadow:4px 5px 0 var(--blue)">Send confirmation</button>
+            </div>
+            <span id="emailErr" class="err hidden" role="alert"></span>
+          </form>
+          <div id="emailDone" class="hidden" role="status" style="display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.5">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B7A5F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+            <span id="emailDoneText"></span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <h2 style="font-size:26px">Your tickets</h2>
+          <div id="tickets" style="display:flex;flex-direction:column;gap:18px"></div>
+        </div>
+
+        <div class="sharebox">
+          <div class="share" data-share-slot="booked"></div>
+          <div class="share" data-cal-slot></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="font-size:24px">What to bring</h2>
+          <ul class="bring">
+            <li style="background:#FFF1C9">Your Bible</li>
+            <li style="background:#FFE3EE">A friend</li>
+            <li style="background:#DDF7EF">Your prayer points for 2027</li>
+            <li style="background:#E7EBFF">Your tickets (on your phone)</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <strong style="font-size:18px;color:var(--yellow)">Bookmark this page</strong>
+            <span style="font-size:16px;line-height:1.5">Save it now so your tickets are ready on the night. On a computer press Ctrl + D (⌘ + D on Mac). On your phone, tap Share, then Add to Home Screen — or take a screenshot of your QR codes.</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#" data-go="home" class="btn btn-pink">Back to home</a>
+          <button type="button" id="anotherBtn" class="btn btn-white">Make another booking</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="bio" aria-label="About KP2 Birmingham">
+      <figure class="photo" style="height:300px;box-shadow:8px 10px 0 var(--yellow)"><img data-photo="hall" alt="The congregation gathered in the brick hall facing the stage and wooden cross" style="object-position:center 50%"></figure>
+      <div class="card" style="box-shadow:8px 10px 0 var(--mint)">
+        <span class="badge" style="align-self:flex-start;background:var(--mint)">Who we are</span>
+        <h2 style="font-size:34px;letter-spacing:-.02em;line-height:1.05">About <span data-cfg="church">KP2 Birmingham</span></h2>
+        <p><span data-cfg="church">KP2 Birmingham</span> is part of Kharis Church, led by Pastor David Antwi, with churches across the UK and internationally in Accra and Freetown.</p>
+        <p>Our vision is establishing believers and strengthening churches — and we'd love for you to be part of the family in Birmingham.</p>
+        <p class="serif" style="font-size:21px;line-height:1.4;color:var(--blue)">Changing the world with a touch of His grace.</p>
+        <a href="https://kharis.org/" target="_blank" rel="noopener" style="align-self:flex-start;font-weight:800;font-size:16px;min-height:44px;display:inline-flex;align-items:center">Visit kharis.org</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX (opens from the snapshots grid) -->
+<div id="lightbox" class="lb hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close photo viewer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><b id="lbNum" style="flex:none"></b></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
