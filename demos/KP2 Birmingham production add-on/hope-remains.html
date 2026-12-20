@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     YET HOPE REMAINS — standalone production page
+     KP2 Birmingham · Christmas 2026
+
+     ➕ BEFORE PUBLISHING — the only things that must change:
+       1. The four absolute URLs below (canonical, og:url, og:image, twitter:image)
+          and the two in the JSON-LD block. They all start with the same base:
+            https://kharis-phase-2-birmingham.netlify.app
+          Find-and-replace that base + path with wherever this page really lands
+          (e.g. https://kharis.org/hope-remains.html). Social previews on
+          WhatsApp / Facebook / Instagram need ABSOLUTE urls — relative ones
+          are silently ignored, which is why they are spelled out in full.
+       2. EVERYTHING in assets/ is bundled locally so this demo works offline:
+          the two posters, assets/cast/ (20 headshots), assets/team/ (5) and the
+          two handwriting PNGs. NONE of them are on the bunny CDN yet. Before
+          this goes live, upload assets/ to the zone and repoint every src at
+          https://kp2-website-pz.b-cdn.net/media/... (site convention — the CDN
+          is the single source of truth for site images). og:image must stay a
+          full https:// address either way.
+          The headshots were cut out of the Canva cast/creative-team sheets, so
+          they are only ~116px square at source. They are sharp at the sizes
+          used here; if the leads ever need to be bigger, re-export the portraits
+          from Canva at full size rather than upscaling these.
+       3. EVENT_END below (in the script) assumes a 2-hour programme. It is
+          used for one thing only: deciding when the countdown stops saying
+          "happening now".
+       4. All five "Home"/"Back to home" links point at index.html, i.e. the
+          demo clone sitting beside this file. Moving this page to the site
+          root means changing those hrefs to /Index.html.
+
+     PAGE ORDER: hero → ticker → the letter → cast → music ensemble →
+                 creative team → themes → footer.
+
+     The letter's greeting ("Dear Reader,") and sign-off ("Thank You") are the
+     production team's REAL handwriting, lifted out of their letter and saved
+     as transparent ink PNGs. They are deliberately NOT a web font — do not
+     swap them for one. Everything else on the page uses the site's three
+     faces only: Bricolage Grotesque, DM Sans and Fraunces.
+
+     The page ages on its own: the countdown becomes "Happening now" at 1 PM on
+     20 Dec and "That's a wrap — thank you" once it is over, so it never sits
+     at 00:00:00. Nothing needs switching off by hand after the event.
+
+     NOTE: the site-wide /robots.txt currently blocks all crawlers, so the SEO
+     markup here only starts working if that changes. Social-media link previews
+     do NOT read robots.txt, so they work either way.
+
+     🎨 = safe to customise   ➕ = drop your own content in here
+══════════════════════════════════════════════════════════════════════════ -->
+
+<title>Yet Hope Remains — A Special Christmas Production | KP2 Birmingham</title>
+<meta name="description" content="Yet Hope Remains — a special Christmas production by KP2 Birmingham. Three strangers, three roads, one Light that makes them whole. Sunday 20 December 2026, 1 PM, Erdington Methodist Church, B23 6TX.">
+<meta name="author" content="KP2 Birmingham — Kharis Phase 2">
+<meta name="theme-color" content="#060f26">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://kharis-phase-2-birmingham.netlify.app/hope-remains.html">
+<link rel="icon" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="apple-touch-icon" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+
+<!-- Social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KP2 Birmingham">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://kharis-phase-2-birmingham.netlify.app/hope-remains.html">
+<meta property="og:title" content="Yet Hope Remains — A Special Christmas Production">
+<meta property="og:description" content="Three strangers. Three roads. One Light that makes them whole. Sun 20 Dec 2026 · 1 PM · Erdington Methodist Church.">
+<meta property="og:image" content="https://kharis-phase-2-birmingham.netlify.app/media/Images/Christmas-Production2026.jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Yet Hope Remains — a special Christmas production. Sunday 20 December 2026, 1 PM, Erdington Methodist Church, Birmingham B23 6TX.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yet Hope Remains — A Special Christmas Production">
+<meta name="twitter:description" content="Three strangers. Three roads. One Light that makes them whole. Sun 20 Dec 2026 · 1 PM · Erdington Methodist Church.">
+<meta name="twitter:image" content="https://kharis-phase-2-birmingham.netlify.app/media/Images/Christmas-Production2026.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/Xmas.prod.jpeg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════════════════════════════ */
+:root{
+  --night:#060f26;--navy:#0b1c3f;--navy-2:#102a57;--navy-3:#16356c;
+  --blue:#1f6fe0;--blue-2:#49a0ff;--ice:#bcd6ff;
+  --gold:#f5b02a;--gold-2:#ffd877;--cream:#eaf2ff;--muted:#9fb6dd;
+  --line:rgba(120,170,255,.16);--line-2:rgba(120,170,255,.28);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,1.4,.4,1);
+  --curtain-ease:cubic-bezier(.62,.03,.2,1);
+  --wrap:1160px;
+  --nav-h:66px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+body{margin:0;font-family:var(--text);color:var(--cream);line-height:1.65;
+  background:var(--night);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
+  background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;color:var(--ice)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:700 12px/1.45 var(--text);text-align:center;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);
+  padding:8px 15px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04)}
+.serif{font-family:var(--serif)}
+.gold{color:var(--gold-2)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* focus ring — visible for keyboards, quiet for mice */
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+
+.skip{position:absolute;left:50%;top:10px;translate:-50% -200%;z-index:200;
+  background:var(--gold);color:#2a1800;font:800 14px/1 var(--text);
+  padding:13px 22px;border-radius:999px;text-decoration:none;transition:translate .25s var(--ease)}
+.skip:focus-visible{translate:-50% 0}
+
+/* ── scroll progress ── */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--blue-2));
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .3s}
+.js .progress{opacity:1}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;
+  border-radius:999px;font:800 15.5px/1 var(--text);text-decoration:none;cursor:pointer;border:0;
+  font-family:var(--text);position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .25s var(--spring),box-shadow .3s var(--ease),background .25s,color .25s}
+.btn svg{flex:none;transition:transform .25s var(--spring)}
+.btn::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);
+  transform:translateX(-120%)}
+.btn:hover::after{transform:translateX(120%);transition:transform .75s var(--ease)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a1800;
+  box-shadow:0 18px 40px -16px rgba(245,176,42,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 26px 52px -18px rgba(245,176,42,.85)}
+.btn-gold:hover svg{transform:translateX(4px)}
+.btn-ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);border-color:var(--gold-2)}
+.btn:active{transform:translateY(0) scale(.985)}
+
+/* ══════════════════════════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════════════════════════ */
+.nav{position:sticky;top:0;z-index:100;
+  background:linear-gradient(180deg,rgba(6,15,38,.92),rgba(6,15,38,.68));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);transition:background .35s,border-color .35s,box-shadow .35s}
+.nav.stuck{background:rgba(5,12,32,.96);border-color:var(--line-2);box-shadow:0 14px 40px -24px rgba(0,0,0,.95)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:16px}
+.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.nav-brand img{width:38px;height:38px;object-fit:contain;transition:transform .4s var(--spring)}
+.nav-brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.nav-brand .nb b{display:block;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em;color:#fff;text-transform:none}
+.nav-brand .nb span{display:block;font:600 10px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{position:relative;text-decoration:none;color:var(--ice);font:600 14px/1 var(--text);
+  padding:10px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-links a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:50%;
+  transition:transform .35s var(--ease)}
+.nav-links a.active{color:#fff}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--line-2);color:#fff;cursor:pointer;padding:0}
+.nav-toggle i{display:block;position:relative;width:19px;height:2px;border-radius:2px;background:currentColor;
+  transition:background .2s}
+.nav-toggle i::before,.nav-toggle i::after{content:'';position:absolute;left:0;width:19px;height:2px;border-radius:2px;
+  background:currentColor;transition:transform .3s var(--ease)}
+.nav-toggle i::before{top:-6px}.nav-toggle i::after{top:6px}
+.nav-toggle[aria-expanded="true"] i{background:transparent}
+.nav-toggle[aria-expanded="true"] i::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:860px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{position:absolute;top:calc(100% + 1px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;
+    padding:14px clamp(18px,4vw,36px) 20px;background:rgba(5,12,32,.985);
+    border-bottom:1px solid var(--line-2);box-shadow:0 26px 50px -24px rgba(0,0,0,.9);
+    opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:14px 16px;font-size:16px;border-radius:14px;background:rgba(255,255,255,.03)}
+  .nav-links a::after{display:none}
+  .no-js .nav-links{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;box-shadow:none;padding:10px 0 0}
+  .no-js .nav .wrap{height:auto;flex-direction:column;align-items:stretch;padding-top:12px;padding-bottom:12px}
+  .no-js .nav-toggle{display:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════════ */
+.hero{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(130% 92% at 50% -14%,#17417f 0%,var(--navy) 38%,var(--night) 100%);
+  padding:clamp(40px,7vw,90px) 0 clamp(50px,7vw,96px)}
+
+/* the curtains that actually open (JS only, one shot) */
+.stage-open{display:none;position:absolute;top:0;bottom:0;width:52vw;z-index:9;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#05183f 0,#2b7ae6 24px,#05183f 48px)}
+.stage-open::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(2,6,20,.85),rgba(2,6,20,0) 55%,rgba(2,6,20,.55))}
+.js .stage-open{display:block}
+.stage-open.l{left:0;transform-origin:left center}
+.stage-open.r{right:0;transform-origin:right center}
+.js.lit .stage-open{animation:curtain-open 1.75s var(--curtain-ease) .1s forwards}
+@keyframes curtain-open{0%{transform:scaleX(1)}99%{z-index:9}100%{transform:scaleX(0);z-index:-1}}
+
+/* resting decorative curtains at the edges */
+.curtain{position:absolute;top:0;bottom:0;width:min(17vw,180px);z-index:1;pointer-events:none;overflow:hidden}
+.curtain i{position:absolute;inset:0;display:block;
+  background:repeating-linear-gradient(90deg,#072a7c 0,#2f84f0 17px,#072a7c 34px);opacity:.5}
+.curtain i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,6,20,.6),transparent)}
+.curtain.l{left:0}
+.curtain.r{right:0}
+.curtain.r i{transform:scaleX(-1)}
+
+/* string lights, with a slow twinkle */
+.lights{position:absolute;top:0;left:0;right:0;height:30px;z-index:2;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,216,120,.95) 0 2.6px,transparent 3.2px) 8px 11px/40px 40px repeat-x;
+  filter:drop-shadow(0 0 5px rgba(255,201,90,.9));opacity:.9;animation:twinkle-a 4.2s ease-in-out infinite}
+.lights.b{background:radial-gradient(circle,rgba(170,214,255,.9) 0 2.2px,transparent 2.8px) 28px 19px/40px 40px repeat-x;
+  filter:drop-shadow(0 0 6px rgba(120,190,255,.85));animation:twinkle-b 5.6s ease-in-out .7s infinite}
+@keyframes twinkle-a{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes twinkle-b{0%,100%{opacity:.85}50%{opacity:.35}}
+
+/* snow */
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-14px;width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:#fff;opacity:0;filter:blur(.2px);animation:fall var(--t,10s) linear var(--dl,0s) infinite;will-change:transform}
+.snow i.far{background:rgba(220,235,255,.75);filter:blur(1.2px)}
+
+/* the cross-shaped beam */
+.hero-beam{position:absolute;left:50%;top:-6%;width:min(520px,60vw);height:88%;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(60% 40% at 50% 100%,rgba(255,216,120,.35),transparent 70%),
+    linear-gradient(180deg,rgba(255,224,150,0),rgba(255,224,150,.22) 55%,rgba(255,224,150,.42) 100%);
+  clip-path:polygon(44% 0,56% 0,76% 100%,24% 100%);filter:blur(6px);mix-blend-mode:screen;
+  transform:translateX(-50%);opacity:.75;animation:breathe 8s ease-in-out infinite}
+/* --py is the scroll parallax offset. It lives inside the keyframe because a
+   running animation outranks an inline transform — a custom property does not. */
+@keyframes breathe{0%,100%{opacity:.6;transform:translateX(-50%) translateY(var(--py,0px)) scaleX(1)}
+  50%{opacity:.92;transform:translateX(-50%) translateY(var(--py,0px)) scaleX(1.07)}}
+
+/* a soft "house lights up" wash that clears after the curtains open */
+.stage-dim{display:none;position:absolute;inset:0;z-index:8;pointer-events:none;background:#02060f}
+.js .stage-dim{display:block}
+.js.lit .stage-dim{animation:lights-up 1.5s var(--ease) .95s forwards}
+@keyframes lights-up{to{opacity:0;visibility:hidden}}
+
+.hero .wrap{position:relative;z-index:4;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(26px,5vw,60px);align-items:center}
+.hero-copy{max-width:600px}
+.hero-sub{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;
+  font:700 12.5px/1.45 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);text-align:center}
+.hero-sub .flake{color:var(--ice);opacity:.9;display:inline-block;animation:spin-slow 11s linear infinite}
+.hero h1{text-transform:uppercase;font-size:clamp(52px,9vw,112px);line-height:.86;letter-spacing:-.025em}
+.hero h1 span{display:block}
+.hero h1 .g{background:linear-gradient(180deg,#ffe49a,#f5a623);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 18px rgba(245,176,42,.35));animation:glow 6.5s ease-in-out 2.4s infinite}
+.hero h1 .w{color:#fff;text-shadow:0 3px 30px rgba(120,180,255,.5)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 3px 18px rgba(245,176,42,.3))}
+  50%{filter:drop-shadow(0 4px 30px rgba(245,176,42,.6))}}
+.hero-tag{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,26px);color:var(--ice);
+  margin:22px 0 0;line-height:1.35;max-width:26ch}
+.hero-first{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(245,176,42,.45);background:rgba(245,176,42,.1);color:var(--gold-2);
+  font:800 12.5px/1.45 var(--text);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 2px}
+.hero-meta span{display:inline-flex;align-items:center;font:600 13.5px/1 var(--text);color:var(--cream);
+  padding:10px 15px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.045)}
+
+/* countdown */
+.cd{display:flex;gap:11px;margin:26px 0;flex-wrap:wrap}
+.cd .u{min-width:68px;text-align:center;padding:12px 8px;border-radius:16px;
+  background:rgba(8,26,62,.6);border:1px solid var(--line-2);overflow:hidden;
+  transition:border-color .3s,transform .3s var(--ease)}
+.cd .u:hover{border-color:var(--gold-2);transform:translateY(-2px)}
+.cd b{display:block;font:800 30px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.cd b.tick{animation:roll .45s var(--ease)}
+@keyframes roll{0%{transform:translateY(-62%);opacity:0;filter:blur(2px)}
+  55%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+.cd small{display:block;margin-top:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);opacity:.82}
+.cd-live{display:none;align-items:center;gap:11px;margin:26px 0;padding:14px 20px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(245,176,42,.16),rgba(31,111,224,.14));border:1px solid var(--gold-2)}
+.cd-live .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold-2);
+  box-shadow:0 0 0 0 rgba(255,216,119,.7);animation:pulse 1.9s ease-out infinite}
+.cd-live strong{font-family:var(--display);font-size:17px;color:#fff;display:block}
+.cd-live span{display:block;font-size:13.5px;color:var(--ice)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,216,119,.65)}70%{box-shadow:0 0 0 14px rgba(255,216,119,0)}100%{box-shadow:0 0 0 0 rgba(255,216,119,0)}}
+[data-state="live"] .cd,[data-state="past"] .cd{display:none}
+[data-state="live"] .cd-live,[data-state="past"] .cd-live{display:flex}
+[data-state="past"] .cd-live .dot{animation:none;background:var(--ice)}
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-poster{position:relative;justify-self:center;margin:0}
+.hero-poster img{width:min(420px,84vw);height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 50px 100px -40px rgba(0,0,0,.9);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.hero-poster:hover img{transform:translateY(-6px) rotate(.5deg);box-shadow:0 62px 120px -44px rgba(0,0,0,.95)}
+.hero-poster::after{content:'';position:absolute;inset:-3px;border-radius:25px;pointer-events:none;
+  box-shadow:0 0 70px 2px rgba(245,176,42,.2) inset}
+.hero-poster figcaption{margin-top:12px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* hero entrance (staggered, after the curtains part) */
+.js .hero-copy > *,.js .hero-poster{opacity:0;transform:translateY(26px)}
+.js.lit .hero-copy > *,.js.lit .hero-poster{animation:rise .9s var(--ease) forwards}
+.js.lit .hero-poster{animation-delay:1.05s;transform:translateY(34px)}
+.js.lit .hero-copy > *:nth-child(1){animation-delay:1.15s}
+.js.lit .hero-copy > *:nth-child(2){animation-delay:1.25s}
+.js.lit .hero-copy > *:nth-child(3){animation-delay:1.38s}
+.js.lit .hero-copy > *:nth-child(4){animation-delay:1.48s}
+.js.lit .hero-copy > *:nth-child(5){animation-delay:1.56s}
+.js.lit .hero-copy > *:nth-child(6){animation-delay:1.64s}
+.js.lit .hero-copy > *:nth-child(7){animation-delay:1.72s}
+.js.lit .hero-copy > *:nth-child(8){animation-delay:1.8s}
+@keyframes rise{to{opacity:1;transform:translateY(var(--py,0px))}}
+
+/* scroll hint */
+.scroll-hint{position:relative;z-index:4;display:flex;justify-content:center;margin-top:clamp(26px,4vw,44px)}
+.scroll-hint span{display:inline-flex;flex-direction:column;align-items:center;gap:7px;
+  font:700 10.5px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.scroll-hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
+
+@media(max-width:880px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero-copy{max-width:none;margin:0 auto}
+  .hero-tag{margin-left:auto;margin-right:auto}
+  .hero-sub,.hero-meta,.cd,.cd-live,.hero-cta{justify-content:center}
+  .cd-live{text-align:left}
+  .hero-poster{order:-1}
+  .hero-poster img{width:min(300px,62vw)}
+  .hero-poster figcaption{margin-top:8px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   TICKER
+══════════════════════════════════════════════════════════════════ */
+.ticker{position:relative;overflow:hidden;background:#071634;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,#071634,rgba(7,22,52,0))}
+.ticker::after{right:0;background:linear-gradient(270deg,#071634,rgba(7,22,52,0))}
+.ticker-track{display:flex;width:max-content;animation:slide 34s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;gap:18px;padding-right:18px;white-space:nowrap;
+  font:800 13px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--ice)}
+.ticker-track span i{color:var(--gold-2);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════════════════════════════════ */
+.sec{padding:clamp(54px,8vw,104px) 0;position:relative}
+.sec-head{max-width:720px;margin:0 auto clamp(34px,5vw,56px);text-align:center}
+.sec-head h2{font-size:clamp(32px,5vw,56px);margin:16px 0 0}
+.sec-head h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold-2)}
+.sec-head p{color:var(--muted);font-size:clamp(16px,2vw,19px);margin-top:16px}
+/* Section backgrounds chain top-to-bottom so there is never a seam between
+   them: ticker #071634 → letter → cast → music → team → themes → footer.
+   If you reorder the sections, reorder these classes with them. */
+.band-a{background:linear-gradient(180deg,#071634,#0b1c3f)}
+.band-b{background:linear-gradient(180deg,#0b1c3f,#071634)}
+.band-c{background:linear-gradient(180deg,#071634,#04080f)}
+.band-d{background:linear-gradient(180deg,#04080f,#0a1a3c)}
+.band-e{background:linear-gradient(180deg,#0a1a3c,var(--night))}
+.mini{font-family:var(--text);text-align:center;margin:clamp(34px,5vw,52px) 0 0;
+  font-size:12px;font-weight:700;line-height:1;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2)}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE LETTER
+   A sheet of cream paper on the navy. The greeting and the sign-off are
+   the REAL handwriting, lifted straight out of the production team's
+   letter and turned into transparent ink PNGs — never a web font. A pen
+   rides the edge of the reveal so it looks written, not wiped. The body
+   is live text that lands word by word.
+══════════════════════════════════════════════════════════════════ */
+/* The two sheets underneath live on the WRAPPER, not on .letter. A child at
+   z-index:-1 paints above its own parent's background, so putting them on
+   .letter covered the cream paper up. */
+.letter-stack{position:relative;max-width:820px;margin:0 auto}
+.letter-stack::before,.letter-stack::after{content:'';position:absolute;inset:0;border-radius:7px;background:#ece4d3}
+.letter-stack::before{transform:rotate(1.25deg) translateY(7px);box-shadow:0 26px 54px -30px rgba(0,0,0,.75)}
+.letter-stack::after{transform:rotate(-1.9deg) translateY(12px);background:#e2d9c4;box-shadow:0 30px 60px -32px rgba(0,0,0,.7)}
+.letter{position:relative;z-index:1;transform:rotate(-.35deg);
+  padding:clamp(34px,5.4vw,62px) clamp(26px,5vw,66px) clamp(40px,5.4vw,58px);
+  border-radius:7px;color:#23262e;cursor:default;
+  background-color:#f7f2e7;
+  background-image:
+    radial-gradient(120% 90% at 12% -6%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%),
+    radial-gradient(74% 52% at 92% 104%,rgba(186,28,44,.055),rgba(186,28,44,0) 62%),
+    repeating-linear-gradient(103deg,rgba(60,42,18,.016) 0 2px,rgba(60,42,18,0) 2px 6px);
+  box-shadow:0 40px 90px -38px rgba(0,0,0,.92),0 0 0 1px rgba(40,30,10,.07)}
+/* the fold a posted letter would have */
+.lt-fold{position:absolute;left:0;right:0;top:47%;height:22px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(70,52,20,0),rgba(70,52,20,.055) 46%,rgba(255,255,255,.75) 54%,rgba(70,52,20,0))}
+
+/* 🎨 CUSTOMIZE: the two ornaments echo the berries and bauble on the original
+   letter. They are inline SVG, so they stay crisp at any size — swap or drop
+   either one without touching anything else. */
+.lt-orn{position:absolute;z-index:2;pointer-events:none;display:block;
+  filter:drop-shadow(0 10px 16px rgba(80,20,25,.22))}
+.lt-berries{top:-20px;right:-14px;width:clamp(104px,16vw,166px)}
+.lt-bauble{right:clamp(10px,3vw,30px);bottom:-30px;width:clamp(62px,9vw,98px)}
+
+/* ── the handwriting ── */
+.hw{position:relative;display:block;margin:0;line-height:0}
+.hw-in{position:relative;display:inline-block;max-width:100%}
+.hw-lg .hw-in{width:min(430px,80%)}
+.hw-sm .hw-in{width:min(228px,48%)}
+.hw-ink{width:100%;height:auto}
+.js .hw-ink{clip-path:inset(0 100% 0 0)}
+.hw.write .hw-ink{animation:ink-in var(--dur,1.45s) cubic-bezier(.42,0,.3,1) var(--dly,0s) forwards}
+@keyframes ink-in{to{clip-path:inset(0 0% 0 0)}}
+/* the nib of the pen sits at 0,72% of its own box — that is why the pen is
+   nudged by -15.6%/-90.6%: it puts the nib exactly on the writing line. */
+.hw-pen{position:absolute;left:0;top:72%;width:58px;height:58px;z-index:3;opacity:0;pointer-events:none;
+  transform:translate(-15.6%,-90.6%)}
+.hw-sm .hw-pen{width:46px;height:46px}
+.hw.write .hw-pen{animation:pen-run var(--dur,1.45s) cubic-bezier(.42,0,.3,1) var(--dly,0s) forwards}
+@keyframes pen-run{0%{opacity:0;left:0}7%{opacity:1}90%{opacity:1}100%{opacity:0;left:100%}}
+.hw-pen .nib{animation:pen-bob .34s ease-in-out infinite;transform-origin:14px 48px}
+@keyframes pen-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.6px) rotate(-1.6deg)}}
+
+/* ── the typed body ── */
+.lt-body{margin-top:clamp(20px,3vw,30px);position:relative;z-index:2}
+.lt-body p{font-family:var(--serif);font-weight:400;font-size:clamp(16.5px,1.9vw,19.5px);
+  line-height:1.72;color:#2b2f3a;margin-top:clamp(14px,2vw,20px)}
+.lt-body p:first-child{margin-top:0}
+.lt-body em{font-style:italic;color:#8a1420}
+.lt-body .w{display:inline-block;will-change:opacity,transform}
+.js .lt-body .w{opacity:0;filter:blur(2.4px);transform:translateY(.24em)}
+.js .lt-body.typing .w{animation:word-in .44s var(--ease) var(--d,0ms) forwards}
+@keyframes word-in{to{opacity:1;filter:blur(0);transform:none}}
+
+.lt-sign{position:relative;z-index:2;margin-top:clamp(22px,3vw,30px);
+  font-family:var(--serif);font-size:clamp(16px,1.8vw,18.5px);line-height:1.6;color:#2b2f3a}
+.lt-sign b{display:block;font-weight:600;color:#1c2335}
+.js .lt-sign{opacity:0;transform:translateY(10px);
+  transition:opacity .6s var(--ease) var(--dly,0s),transform .6s var(--ease) var(--dly,0s)}
+.js .lt-sign.in{opacity:1;transform:none}
+.lt-thanks{margin-top:6px}
+
+/* click or tap the letter to land it all at once */
+.letter.done .hw-ink{clip-path:none;animation:none}
+.letter.done .hw-pen{display:none}
+.letter.done .lt-body .w{opacity:1;filter:none;transform:none;animation:none}
+.letter.done .lt-sign{opacity:1;transform:none}
+
+@media(max-width:560px){
+  .lt-berries{width:96px;top:-14px;right:-8px}
+  .lt-bauble{width:58px;bottom:-22px}
+  .hw-lg .hw-in{width:min(300px,92%)}
+  .hw-sm .hw-in{width:min(190px,62%)}
+  .hw-pen{width:46px;height:46px}
+}
+
+/* ── Cast ── */
+.leads{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,34px);max-width:960px;margin:0 auto}
+.cast-card{text-align:center}
+.cast-photo{position:relative;width:clamp(140px,22vw,190px);aspect-ratio:4/5;margin:0 auto 18px;
+  border-radius:50%;box-shadow:0 22px 46px -20px rgba(0,0,0,.75);
+  transition:transform .45s var(--ease)}
+.cast-card:hover .cast-photo{transform:translateY(-6px)}
+/* The portraits are ovals, not circles, so the ring must NOT be rotated as an
+   element — that would swing it out of shape. Turn the gradient's angle instead.
+   Browsers without @property simply show the ring still, which is the fallback. */
+@property --ring-ang{syntax:'<angle>';inherits:false;initial-value:215deg}
+.cast-photo .ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from var(--ring-ang,215deg),var(--gold),var(--blue-2),var(--gold-2),var(--blue),var(--gold));
+  animation:ring-turn 26s linear infinite}
+.cast-card:hover .ring{animation-duration:7s}
+@keyframes ring-turn{to{--ring-ang:575deg}}
+.cast-photo .inner{position:absolute;inset:6px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(180deg,var(--navy-2),var(--night))}
+.cast-photo .inner img{width:100%;height:100%;object-fit:cover}
+.cast-photo .inner::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.2) 50%,transparent 64%);
+  transform:translateX(-130%)}
+.cast-card:hover .inner::after{transform:translateX(130%);transition:transform .95s var(--ease)}
+.cast-photo::before{content:'\2744';position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#2a1800;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 6px 14px -4px rgba(0,0,0,.6);
+  transition:transform .45s var(--spring)}
+.cast-card:hover .cast-photo::before{transform:translateX(-50%) rotate(180deg) scale(1.12)}
+.cast-card h3{font-size:19px;color:#fff}
+.cast-role{color:var(--gold-2);font:700 12px/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.cast-bio{color:var(--muted);font-size:14px;margin-top:10px;max-width:24ch;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.leads{grid-template-columns:1fr;max-width:340px}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+
+.ensemble{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:22px 16px;
+  max-width:1000px;margin:clamp(34px,5vw,56px) auto 0}
+.ens-card{text-align:center}
+.ens-photo{position:relative;width:clamp(96px,14vw,128px);aspect-ratio:4/5;margin:0 auto 12px;border-radius:50%;padding:4px;
+  background:conic-gradient(from 200deg,var(--blue),var(--gold-2),var(--blue-2),var(--gold),var(--blue));
+  transition:transform .4s var(--spring),filter .4s}
+.ens-card:hover .ens-photo{transform:translateY(-4px) scale(1.05);filter:saturate(1.25)}
+.ens-photo .inner{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(180deg,var(--navy-2),var(--night))}
+.ens-photo .inner img{width:100%;height:100%;object-fit:cover}
+.ens-card h4{margin:0;font:800 15px/1.2 var(--display);color:#fff}
+.ens-card .r{color:var(--muted);font-size:12.5px;margin-top:3px}
+.cast-note{max-width:620px;margin:clamp(30px,4vw,44px) auto 0;text-align:center;color:var(--muted);font-size:14px;
+  padding:16px 20px;border:1px dashed var(--line-2);border-radius:16px;background:rgba(255,255,255,.025)}
+.cast-note b{color:var(--ice)}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE MUSIC ENSEMBLE — a proscenium stage
+   Gold arch, pleated drapes tied back with tassels, a scalloped valance,
+   two swaying spotlights, raked boards and footlights. Everything is
+   CSS; the only content inside is the two song placards.
+══════════════════════════════════════════════════════════════════ */
+.stage-frame{position:relative;max-width:980px;margin:0 auto;padding:11px;
+  border-radius:46% 46% 20px 20px/30% 30% 20px 20px;
+  background:linear-gradient(155deg,#6b4a0e,#ffe9a8 19%,#c08f1e 41%,#ffd877 67%,#6b4a0e);
+  box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 70px -28px rgba(245,176,42,.4)}
+.stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/10;
+  border-radius:45% 45% 12px 12px/29% 29% 12px 12px;
+  background:radial-gradient(118% 96% at 50% 120%,#3a1a08 0%,#190c1c 44%,#06060d 100%)}
+
+/* valance: a pleated band with a scalloped hem */
+.valance{position:absolute;top:0;left:-2%;right:-2%;height:17%;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#061b4a 0,#1d55b8 11px,#2f7ae8 18px,#1d55b8 25px,#061b4a 34px)}
+.valance::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;
+  background:radial-gradient(ellipse 28px 30px at 50% 0,#15409a 0 99%,rgba(21,64,154,0) 100%) 0 0/56px 30px repeat-x}
+.valance::before{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;z-index:2;
+  background:linear-gradient(90deg,#8a5f12,#ffd877,#8a5f12)}
+
+/* drapes, pinched at the tie-back */
+.drape{position:absolute;top:0;bottom:0;width:26%;z-index:4;pointer-events:none}
+.drape.l{left:0}
+.drape.r{right:0}
+.drape i{position:absolute;inset:0;display:block;
+  background:repeating-linear-gradient(90deg,#061b4a 0,#1d55b8 11px,#2f7ae8 18px,#1d55b8 25px,#061b4a 34px)}
+.drape i::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(2,5,18,.8),rgba(2,5,18,0) 58%,rgba(2,5,18,.55))}
+.drape.l i{clip-path:polygon(0 0,100% 0,70% 24%,46% 50%,84% 76%,100% 100%,0 100%)}
+.drape.r i{clip-path:polygon(100% 0,0 0,30% 24%,54% 50%,16% 76%,0 100%,100% 100%)}
+/* gold tassel at the pinch */
+.drape b{position:absolute;top:46%;width:34px;height:19px;border-radius:50%;z-index:6;
+  background:linear-gradient(180deg,#ffe9a8,#c08f1e);
+  box-shadow:0 7px 0 -3px #d9a62b,0 15px 14px -8px rgba(0,0,0,.75)}
+.drape b::after{content:'';position:absolute;left:50%;top:96%;width:15px;height:26px;transform:translateX(-50%);
+  border-radius:0 0 7px 7px;background:repeating-linear-gradient(90deg,#ffd877 0 2px,#9a6f16 2px 4px)}
+.drape.l b{left:26%}
+.drape.r b{right:26%}
+
+/* Two cones that lean INWARD so the light lands centre stage, plus a soft
+   wash behind the set list — without the wash the two cones leave a dark
+   wedge exactly where the songs sit. */
+.spot{position:absolute;top:-10%;width:52%;height:112%;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  transform-origin:50% 0;filter:blur(26px);
+  background:linear-gradient(180deg,rgba(255,226,160,.34),rgba(255,226,160,.07) 62%,rgba(255,226,160,0) 88%);
+  animation:spot-sway 9s ease-in-out infinite}
+.spot.a{left:0;clip-path:polygon(30% 0,46% 0,100% 100%,24% 100%);animation-delay:-2.4s}
+.spot.b{right:0;clip-path:polygon(54% 0,70% 0,76% 100%,0 100%);animation-direction:reverse}
+.wash{position:absolute;left:50%;top:4%;width:74%;height:86%;z-index:3;pointer-events:none;
+  transform:translateX(-50%);mix-blend-mode:screen;
+  background:radial-gradient(66% 58% at 50% 34%,rgba(255,226,170,.34),rgba(255,208,138,.12) 52%,rgba(255,200,120,0) 80%)}
+@keyframes spot-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+
+.boards{position:absolute;left:-12%;right:-12%;bottom:0;height:30%;z-index:2;pointer-events:none;
+  transform:perspective(420px) rotateX(58deg);transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.08)),
+    repeating-linear-gradient(90deg,#3a2412 0 38px,#2a1a0c 38px 40px);
+  box-shadow:0 -22px 50px -14px rgba(0,0,0,.85)}
+.foots{position:absolute;left:7%;right:7%;bottom:15%;height:24px;z-index:5;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%,rgba(255,214,130,.95) 0 3px,rgba(255,214,130,0) 4px) 0 0/46px 24px repeat-x;
+  filter:drop-shadow(0 -7px 15px rgba(255,186,86,.8))}
+
+/* the two songs, centre stage */
+.setlist{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:7;margin:0;
+  padding:0 clamp(92px,24%,210px);list-style:none;
+  display:flex;gap:clamp(14px,3vw,30px);align-items:stretch;justify-content:center}
+.song{position:relative;flex:1 1 0;min-width:0;text-align:center;padding:22px 18px 20px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(10,22,48,.88),rgba(4,10,26,.92));
+  border:1px solid rgba(245,176,42,.45);
+  box-shadow:0 26px 60px -26px #000,inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .4s var(--ease),box-shadow .4s,border-color .4s}
+.song:hover{transform:translateY(-8px);border-color:var(--gold-2);
+  box-shadow:0 38px 72px -26px #000,0 0 46px -14px rgba(245,176,42,.6)}
+.song .no{display:block;font:800 11px/1 var(--text);letter-spacing:.3em;color:var(--gold-2);margin-bottom:11px}
+.song h3{font-size:clamp(21px,3.1vw,31px);color:#fff;line-height:1.05}
+.song .by{margin-top:9px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ice)}
+.bar{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:22px;margin-top:15px}
+.bar i{width:3px;height:22px;border-radius:2px;transform:scaleY(.22);transform-origin:50% 100%;
+  background:linear-gradient(180deg,var(--gold-2),var(--blue-2));animation:eq 1.15s ease-in-out infinite}
+.bar i:nth-child(2){animation-delay:-.19s}
+.bar i:nth-child(3){animation-delay:-.41s}
+.bar i:nth-child(4){animation-delay:-.08s}
+.bar i:nth-child(5){animation-delay:-.56s}
+.bar i:nth-child(6){animation-delay:-.27s}
+.bar i:nth-child(7){animation-delay:-.48s}
+@keyframes eq{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+
+/* the band and the voices, below the stage */
+.vlist{list-style:none;margin:22px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px}
+.vlist li{position:relative;padding:11px 14px 11px 34px;border-radius:12px;
+  font:600 14.5px/1.3 var(--text);color:#dbe8ff;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.vlist li::before{content:'\266A';position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--gold-2);font-size:13px}
+.vlist li:hover{background:rgba(245,176,42,.08);border-color:var(--gold-2);transform:translateX(4px)}
+.vlist.rigs-n li::before{content:'\266B'}
+
+@media(max-width:700px){
+  .stage-frame,.stage{border-radius:42% 42% 16px 16px/13% 13% 16px 16px}
+  .stage{aspect-ratio:auto}
+  /* position:relative, NOT static — a static element ignores z-index, which
+     would let the valance paint over the first song card. The top padding
+     clears the valance; the valance is capped so it cannot grow with the
+     content-driven stage height. */
+  .setlist{position:relative;top:auto;transform:none;flex-direction:column;padding:128px 17% 84px}
+  .valance{height:84px}
+  .drape{width:16%}
+  .boards{height:20%}
+  .song:hover{transform:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE CREATIVE TEAM
+══════════════════════════════════════════════════════════════════ */
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2.4vw,24px);max-width:900px;margin:0 auto}
+.crew-card{text-align:center}
+.crew-card h3{font-size:16.5px;color:#fff;margin-top:2px}
+.crew-role{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:5px}
+@media(max-width:860px){.crew{grid-template-columns:repeat(3,1fr);max-width:540px}}
+@media(max-width:520px){.crew{grid-template-columns:repeat(2,1fr);max-width:330px}}
+.wlist{list-style:none;margin:18px auto 0;padding:0;max-width:760px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.wlist li{padding:9px 17px;border-radius:999px;border:1px dashed var(--line-2);
+  background:rgba(255,255,255,.03);font:600 14px/1 var(--text);color:#dbe8ff;
+  transition:border-color .3s,color .3s,transform .3s var(--spring)}
+.wlist li:hover{border-style:solid;border-color:var(--gold-2);color:#fff;transform:translateY(-3px)}
+
+/* ── Themes ── */
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.theme{position:relative;overflow:hidden;isolation:isolate;padding:28px 24px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(16,42,87,.55),rgba(7,22,52,.55));
+  border:1px solid var(--line);transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+  --mx:50%;--my:0%}
+.theme::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx) var(--my),rgba(245,176,42,.18),transparent 72%);
+  transition:opacity .4s}
+.theme:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 34px 60px -34px rgba(0,0,0,.9)}
+.theme:hover::before{opacity:1}
+.theme .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;
+  background:rgba(245,176,42,.12);color:var(--gold-2);transition:transform .45s var(--spring),background .35s}
+.theme:hover .ico{transform:rotate(-7deg) scale(1.08);background:rgba(245,176,42,.2)}
+.theme h3{font-size:20px;color:#fff;margin-bottom:8px}
+.theme p{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.themes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.themes{grid-template-columns:1fr}}
+
+/* ── Footer ── */
+.foot{background:var(--night);border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0 36px}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.foot-brand img{width:44px;height:44px;object-fit:contain}
+.foot-brand .nb b{display:block;font-family:var(--display);font-size:16px;color:#fff;text-transform:none}
+.foot-brand .nb span{display:block;font:600 10px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.foot p{color:var(--muted);font-size:14px;margin-top:14px;max-width:34ch}
+.foot h5{margin:0 0 14px;font:700 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.foot a.link{display:block;text-decoration:none;color:var(--muted);font-size:14.5px;padding:5px 0;
+  transition:color .2s,transform .25s var(--ease)}
+.foot a.link:hover{color:#fff;transform:translateX(4px)}
+.foot-socials{display:flex;gap:10px;margin-top:10px}
+.foot-socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ice);
+  border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+  transition:background .25s,color .25s,transform .3s var(--spring)}
+.foot-socials a:hover{background:var(--gold);color:#2a1800;transform:translateY(-3px)}
+.foot-base{max-width:var(--wrap);margin:34px auto 0;padding:22px clamp(18px,4vw,36px) 0;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:13px}
+.foot-base a{color:var(--ice);text-decoration:none}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+
+/* ── back to top ── */
+.totop{position:fixed;right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,28px);z-index:110;
+  width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);cursor:pointer;
+  background:rgba(8,26,62,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--gold-2);
+  display:grid;place-items:center;padding:0;
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+  transition:opacity .35s var(--ease),transform .35s var(--spring),visibility .35s,background .25s,color .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--gold);color:#2a1800}
+
+/* ══════════════════════════════════════════════════════════════════
+   REVEAL ON SCROLL
+══════════════════════════════════════════════════════════════════ */
+.js [data-r]{opacity:0;transform:translateY(26px);
+  transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
+.js [data-r="left"]{transform:translateX(-30px)}
+.js [data-r="right"]{transform:translateX(30px)}
+.js [data-r="zoom"]{transform:scale(.94)}
+.js [data-r].in{opacity:1;transform:none}
+.js [data-stagger] > *{opacity:0;transform:translateY(24px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:calc(var(--i,0) * 85ms)}
+.js [data-stagger].in > *{opacity:1;transform:none}
+
+@keyframes fall{0%{transform:translateY(-14px) translateX(0);opacity:0}
+  10%{opacity:.9}90%{opacity:.5}100%{transform:translateY(112%) translateX(var(--dx,0));opacity:0}}
+
+/* ══════════════════════════════════════════════════════════════════
+   REDUCED MOTION — everything above degrades to a still, readable page
+══════════════════════════════════════════════════════════════════ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+  .stage-open,.stage-dim,.snow{display:none!important}
+  .js .hero-copy > *,.js .hero-poster,.js [data-r],.js [data-stagger] > *{opacity:1!important;transform:none!important}
+  .progress{display:none}
+  /* the letter must land fully written, never half-revealed */
+  .hw-ink{clip-path:none!important}
+  .hw-pen{display:none!important}
+  .js .lt-body .w{opacity:1!important;filter:none!important;transform:none!important}
+  .js .lt-sign{opacity:1!important;transform:none!important}
+  .letter{transform:none!important}
+  .bar i{transform:scaleY(.45)!important}
+  .bar i:nth-child(2){transform:scaleY(.85)!important}
+  .bar i:nth-child(3){transform:scaleY(.3)!important}
+  .bar i:nth-child(4){transform:scaleY(1)!important}
+  .bar i:nth-child(5){transform:scaleY(.55)!important}
+  .bar i:nth-child(6){transform:scaleY(.78)!important}
+  .bar i:nth-child(7){transform:scaleY(.38)!important}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PRINT — a clean one-page handout of the essentials
+══════════════════════════════════════════════════════════════════ */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#111}
+  /* the handout is the hero and the letter — the rosters and the stage
+     are screen pieces and would waste paper */
+  .nav,.ticker,.snow,.stage-open,.stage-dim,.lights,.curtain,.hero-beam,
+  .totop,.progress,.skip,.scroll-hint,.foot-socials,.cd,.cd-live,.hero-cta,
+  .cast-note,#cast,#music,#team,.themes,.lt-orn,.lt-fold{display:none!important}
+  .hero,.sec,.band-a,.band-b,.band-c,.band-d,.band-e,.foot{background:#fff!important;padding:0 0 10mm!important}
+  .hero .wrap{grid-template-columns:1fr!important;gap:8mm!important}
+  .letter{transform:none!important;box-shadow:none!important;background:#fff!important;padding:0!important}
+  .letter-stack::before,.letter-stack::after{display:none!important}
+  .lt-body p,.lt-sign{color:#222!important}
+  .js .lt-body .w,.js .lt-sign{opacity:1!important;transform:none!important;filter:none!important}
+  .hw-ink{clip-path:none!important}
+  h1,h2,h3{color:#111!important;-webkit-text-fill-color:#111!important}
+  .hero h1 .g{background:none!important;color:#111!important;-webkit-text-fill-color:#111!important;filter:none!important}
+  p,.sec-head p{color:#333!important}
+  .hero-poster img{width:70mm!important;box-shadow:none!important}
+  .js [data-r],.js [data-stagger] > *,.js .hero-copy > *,.js .hero-poster{opacity:1!important;transform:none!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#666}
+}
+</style>
+
+<!-- Structured data so search engines and calendars understand the event -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TheaterEvent",
+  "name":"Yet Hope Remains — A Special Christmas Production",
+  "description":"Three strangers. Three roads. One Light that makes them whole. A special Christmas production by KP2 Birmingham.",
+  "startDate":"2026-12-20T13:00:00+00:00",
+  "endDate":"2026-12-20T15:00:00+00:00",
+  "eventStatus":"https://schema.org/EventScheduled",
+  "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+  "url":"https://kharis-phase-2-birmingham.netlify.app/hope-remains.html",
+  "image":"https://kharis-phase-2-birmingham.netlify.app/media/Images/Christmas-Production2026.jpeg",
+  "location":{
+    "@type":"Place",
+    "name":"Erdington Methodist Church",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"Wesley Road, Erdington",
+      "addressLocality":"Birmingham",
+      "postalCode":"B23 6TX",
+      "addressCountry":"GB"
+    }
+  },
+  "organizer":{
+    "@type":"Organization",
+    "name":"KP2 Birmingham — Kharis Phase 2",
+    "url":"https://kharis.org/KP2"
+  },
+  "performer":{"@type":"PerformingGroup","name":"KP2 Birmingham"},
+  "eventStatus":"https://schema.org/EventScheduled"
+}
+</script>
+</head>
+<body class="no-js">
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="index.html">
+      <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt="" width="38" height="38">
+      <span class="nb"><b>KP2 Birmingham</b><span>Kharis Phase 2</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><i aria-hidden="true"></i></button>
+    <nav class="nav-links" id="navLinks" aria-label="Production">
+      <a href="index.html">Home</a>
+      <a href="#letter">The Letter</a>
+      <a href="#cast">Cast</a>
+      <a href="#music">Music</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <span class="stage-open l" aria-hidden="true"></span>
+  <span class="stage-open r" aria-hidden="true"></span>
+  <span class="stage-dim" aria-hidden="true"></span>
+  <span class="curtain l" aria-hidden="true"><i></i></span>
+  <span class="curtain r" aria-hidden="true"><i></i></span>
+  <span class="lights" aria-hidden="true"></span>
+  <span class="lights b" aria-hidden="true"></span>
+  <span class="hero-beam" id="heroBeam" aria-hidden="true"></span>
+  <span class="snow" id="snow" aria-hidden="true"></span>
+
+  <div class="wrap">
+    <div class="hero-copy" id="heroCopy">
+      <span class="hero-sub"><span class="flake">&#10052;</span> A Special Christmas Production <span class="flake">&#10052;</span></span>
+      <h1 id="heroTitle"><span class="g">Yet Hope</span><span class="w">Remains</span></h1>
+      <p class="hero-tag">Three strangers. Three roads. One Light that makes them whole.</p>
+      <p class="hero-first">&#10022; The first-ever KP2 Birmingham production</p>
+      <div class="hero-meta">
+        <span>Sunday 20 December 2026</span>
+        <span>1 PM</span>
+        <span>Erdington Methodist Church</span>
+      </div>
+
+      <!-- Countdown · swaps to a "happening now" and then a "thank you" state on its own -->
+      <div id="cdWrap" data-state="before">
+        <p class="sr-only" id="cdText" role="status" aria-live="polite">Counting down to Yet Hope Remains.</p>
+        <div class="cd" aria-hidden="true">
+          <div class="u"><b data-cd="d">00</b><small>Days</small></div>
+          <div class="u"><b data-cd="h">00</b><small>Hours</small></div>
+          <div class="u"><b data-cd="m">00</b><small>Mins</small></div>
+          <div class="u"><b data-cd="s">00</b><small>Secs</small></div>
+        </div>
+        <div class="cd-live">
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong id="liveTitle">Happening now</strong><span id="liveSub">The doors are open at Erdington Methodist Church — come on in.</span></span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#cast">Meet the cast
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#letter">Read the letter</a>
+      </div>
+    </div>
+
+    <figure class="hero-poster">
+      <!-- 🎨 CUSTOMIZE: this is the official poster — swap if the artwork updates -->
+      <img src="assets/Xmas.prod.jpeg" width="900" height="1600" fetchpriority="high" decoding="async"
+           alt="Yet Hope Remains poster — three young people seen from behind, looking up toward a cross of light on a midnight-blue stage framed by curtains and Christmas lights.">
+      <figcaption>kharis.org/KP2 &middot; @KharisPhaseTwo</figcaption>
+    </figure>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </span>
+  </div>
+</section>
+
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Yet Hope Remains <i>&#10022;</i> Sunday 20 December 2026 <i>&#10022;</i> 1 PM <i>&#10022;</i> Erdington Methodist Church <i>&#10022;</i> Everyone welcome <i>&#10022;</i></span>
+    <span>Yet Hope Remains <i>&#10022;</i> Sunday 20 December 2026 <i>&#10022;</i> 1 PM <i>&#10022;</i> Erdington Methodist Church <i>&#10022;</i> Everyone welcome <i>&#10022;</i></span>
+  </div>
+</div>
+
+<!-- ══════════ THE LETTER ══════════
+     The greeting and the sign-off are the production team's OWN handwriting,
+     cut out of their letter and saved as transparent ink PNGs. Do not replace
+     them with a web font — the handwriting is the point. The body underneath
+     is live text so it can be read, searched, selected and printed. -->
+<section class="sec band-a" id="letter" aria-labelledby="letterTitle">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow">&#10052; From the Production Team</span>
+      <h2 id="letterTitle">A letter <em>before the curtain</em></h2>
+      <p>Before the first scene, a word from the people who made it.</p>
+    </div>
+
+    <div class="letter-stack" data-r>
+      <article class="letter" id="letterCard">
+        <span class="lt-fold" aria-hidden="true"></span>
+
+        <!-- 🎨 CUSTOMIZE: ornaments — the berries and bauble from the original letter -->
+        <svg class="lt-orn lt-berries" viewBox="0 0 120 104" aria-hidden="true">
+          <defs>
+            <radialGradient id="lbry" cx="34%" cy="26%" r="78%">
+              <stop offset="0" stop-color="#ff8d80"/><stop offset=".42" stop-color="#e02234"/><stop offset="1" stop-color="#830b19"/>
+            </radialGradient>
+          </defs>
+          <g fill="none" stroke="#9b7745" stroke-width="2.1" stroke-linecap="round" opacity=".85">
+            <path d="M119 7c-14 5-26 13-33 23M119 7c-20 2-37 10-49 22M119 7c-9 14-13 28-13 41M119 7c-16 11-27 24-33 38"/>
+          </g>
+          <g fill="url(#lbry)">
+            <circle cx="85" cy="33" r="13.5"/><circle cx="69" cy="56" r="11"/>
+            <circle cx="97" cy="61" r="9.5"/><circle cx="105" cy="38" r="7.5"/><circle cx="78" cy="78" r="6.5"/>
+          </g>
+          <g fill="rgba(255,255,255,.72)">
+            <ellipse cx="79.5" cy="26.5" rx="4.4" ry="2.9" transform="rotate(-26 79.5 26.5)"/>
+            <ellipse cx="64.5" cy="51" rx="3.5" ry="2.3" transform="rotate(-26 64.5 51)"/>
+            <ellipse cx="93" cy="56.5" rx="3" ry="2" transform="rotate(-26 93 56.5)"/>
+          </g>
+        </svg>
+
+        <svg class="lt-orn lt-bauble" viewBox="0 0 90 124" aria-hidden="true">
+          <defs>
+            <radialGradient id="lbal" cx="33%" cy="27%" r="80%">
+              <stop offset="0" stop-color="#ff8f84"/><stop offset=".4" stop-color="#cf1c2e"/><stop offset="1" stop-color="#6d0a16"/>
+            </radialGradient>
+            <linearGradient id="lcap" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#c08f1e"/><stop offset="1" stop-color="#ffd877"/>
+            </linearGradient>
+          </defs>
+          <path d="M38 10a7 7 0 0 1 14 0" fill="none" stroke="#d9a93c" stroke-width="3.4"/>
+          <rect x="36" y="16" width="18" height="13" rx="3" fill="url(#lcap)"/>
+          <circle cx="45" cy="74" r="40" fill="url(#lbal)"/>
+          <ellipse cx="30" cy="56" rx="11" ry="6.5" fill="rgba(255,255,255,.5)" transform="rotate(-30 30 56)"/>
+        </svg>
+        <p class="hw hw-lg" id="hwDear">
+          <span class="hw-in">
+            <img class="hw-ink" src="assets/letter-dear-reader.png" width="1048" height="240"
+                 alt="Dear Reader," decoding="async" loading="lazy">
+            <svg class="hw-pen" viewBox="0 0 64 64" aria-hidden="true">
+              <g class="nib">
+                <path d="M54.5 6.2 44 16.7l3.1 3.1L57.6 9.3a2.2 2.2 0 0 0 0-3.1 2.2 2.2 0 0 0-3.1 0Z" fill="#c08f1e"/>
+                <path d="M43.2 17.5 20.4 40.3l3.2 3.2L46.4 20.7Z" fill="#1f3a6e"/>
+                <path d="M46.4 20.7 23.6 43.5l1.6 1.6L48 22.3Z" fill="#2f5fa8"/>
+                <path d="M19.6 41.1 14 52.4l11.3-5.6Z" fill="#f0e6cf"/>
+                <path d="M14 52.4l4.6-2.3-2.3-2.3Z" fill="#1c2335"/>
+                <rect x="24.6" y="33.4" width="5.4" height="4.4" rx="1" transform="rotate(-45 24.6 33.4)" fill="#ffd877"/>
+              </g>
+            </svg>
+          </span>
+        </p>
+
+        <div class="lt-body" id="letterBody">
+          <p>Welcome to <em>Yet Hope Remains</em>.</p>
+          <p>Christmas is more than a season of celebration, beautiful lights and familiar traditions. It is a time to come together, reflect and celebrate the greatest gift of all.</p>
+          <p><em>Yet Hope Remains</em> is a celebration of the Christmas story, bringing together creativity, talent and a shared love for the message at the heart of this season.</p>
+          <p>Through every scene, performance and moment, we hope to bring this story to life in a way that inspires, uplifts and reminds us of the true meaning of Christmas.</p>
+          <p>Thank you for joining us and sharing in this special occasion. We hope you enjoy the production!</p>
+        </div>
+
+        <p class="lt-sign" id="letterSign">With love,<b>The Yet Hope Remains Production Team</b></p>
+
+        <p class="hw hw-sm lt-thanks" id="hwThanks">
+          <span class="hw-in">
+            <img class="hw-ink" src="assets/letter-thank-you.png" width="550" height="168"
+                 alt="Thank you" decoding="async" loading="lazy">
+            <svg class="hw-pen" viewBox="0 0 64 64" aria-hidden="true">
+              <g class="nib">
+                <path d="M54.5 6.2 44 16.7l3.1 3.1L57.6 9.3a2.2 2.2 0 0 0 0-3.1 2.2 2.2 0 0 0-3.1 0Z" fill="#c08f1e"/>
+                <path d="M43.2 17.5 20.4 40.3l3.2 3.2L46.4 20.7Z" fill="#1f3a6e"/>
+                <path d="M46.4 20.7 23.6 43.5l1.6 1.6L48 22.3Z" fill="#2f5fa8"/>
+                <path d="M19.6 41.1 14 52.4l11.3-5.6Z" fill="#f0e6cf"/>
+                <path d="M14 52.4l4.6-2.3-2.3-2.3Z" fill="#1c2335"/>
+                <rect x="24.6" y="33.4" width="5.4" height="4.4" rx="1" transform="rotate(-45 24.6 33.4)" fill="#ffd877"/>
+              </g>
+            </svg>
+          </span>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MEET THE CAST ══════════ -->
+<section class="sec band-b" id="cast" aria-labelledby="castTitle">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow">&#10052; Meet the Cast</span>
+      <h2 id="castTitle">The faces behind <em>the story</em></h2>
+      <p>Twenty on stage. Every heading is the character; the name underneath is who plays them.</p>
+    </div>
+
+    <!-- ➕ LEADS — the three families the story follows -->
+    <div class="leads" data-stagger>
+      <div class="cast-card">
+        <div class="cast-photo">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="inner">
+            <img src="assets/cast/cordell-amafao.jpg" width="320" height="320" loading="lazy" decoding="async"
+                 alt="Cordell Amafao, who plays Oliver Jackson">
+          </div>
+        </div>
+        <h3>Oliver Jackson</h3>
+        <div class="cast-role">Played by Cordell Amafao</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-photo">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="inner">
+            <img src="assets/cast/jordine-kazadi.jpg" width="320" height="320" loading="lazy" decoding="async"
+                 alt="Jordine Kazadi, who plays Joanna Smith">
+          </div>
+        </div>
+        <h3>Joanna Smith</h3>
+        <div class="cast-role">Played by Jordine Kazadi</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-photo">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="inner">
+            <img src="assets/cast/bradley-maturo.jpg" width="320" height="320" loading="lazy" decoding="async"
+                 alt="Bradley Maturo, who plays Daniel Parker">
+          </div>
+        </div>
+        <h3>Daniel Parker</h3>
+        <div class="cast-role">Played by Bradley Maturo</div>
+      </div>
+    </div>
+
+    <!-- ➕ THE REST OF THE CAST — add or remove .ens-card blocks to match the roster -->
+    <div class="ensemble" data-stagger>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/tadiwa-chikomo.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Tadiwa Chikomo, who plays Narrator 1"></div></div><h4>Narrator 1</h4><div class="r">Tadiwa Chikomo</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/atalyia-hylton.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Atalyia Hylton, who plays Narrator 2"></div></div><h4>Narrator 2</h4><div class="r">Atalyia Hylton</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/comfort-akinyede.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Comfort Akinyede, who plays Speaker 1"></div></div><h4>Speaker 1</h4><div class="r">Comfort Akinyede</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/vuyelwa-mutemeri.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Vuyelwa Mutemeri, who plays Speaker 2"></div></div><h4>Speaker 2</h4><div class="r">Vuyelwa Mutemeri</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/timi-adelegun.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Timi Adelegun, who plays Big Dog"></div></div><h4>Big Dog</h4><div class="r">Timi Adelegun</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/omari-sinclair.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Omari Sinclair, who plays Kayden"></div></div><h4>Kayden</h4><div class="r">Omari Sinclair</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/shanique-brown-webber.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Shanique Brown-Webber, who plays Mrs Jackson"></div></div><h4>Mrs Jackson</h4><div class="r">Shanique Brown-Webber</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/agatha-okomah.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Agatha Okomah, who plays Mrs Smith"></div></div><h4>Mrs Smith</h4><div class="r">Agatha Okomah</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/oshaun-henry.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Oshaun Henry, who plays Mr Smith"></div></div><h4>Mr Smith</h4><div class="r">Oshaun Henry</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/darell-robson.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Darell Robson, who plays Oscar"></div></div><h4>Oscar</h4><div class="r">Darell Robson</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/xavier-campbell.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Xavier Campbell, who plays PK"></div></div><h4>PK</h4><div class="r">Xavier Campbell</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/samuel-odufowa.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Samuel Odufowa, who plays Sidemen"></div></div><h4>Sidemen</h4><div class="r">Samuel Odufowa</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/goncalo-santo.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Goncalo Santo, who plays Sidemen"></div></div><h4>Sidemen</h4><div class="r">Goncalo Santo</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/jayden-baynham.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Jayden Baynham, who plays Mysterios Doctor"></div></div><h4>Mysterios Doctor</h4><div class="r">Jayden Baynham</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/freda-johsom.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Freda Johsom, who plays Nurse"></div></div><h4>Nurse</h4><div class="r">Freda Johsom</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/tammy-eugene.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Tammy Eugene, who plays In House Nurse / Friend"></div></div><h4>In House Nurse / Friend</h4><div class="r">Tammy Eugene</div></div>
+      <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/zianna-morris.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Zianna Morris, who plays Vanessa"></div></div><h4>Vanessa</h4><div class="r">Zianna Morris</div></div>
+    </div>
+
+    <p class="cast-note" data-r><b>Twenty on stage</b>, one story &mdash; narrated, played out and sung by the young people of KP2 Birmingham.</p>
+  </div>
+</section>
+
+<!-- ══════════ THE MUSIC ENSEMBLE ══════════
+     The proscenium, drapes, tassels, spotlights, boards and footlights are
+     all CSS — there is no image here. 🎨 CUSTOMIZE: the two <li class="song">
+     blocks are the set list; add a third and they share the stage evenly. -->
+<section class="sec band-c" id="music" aria-labelledby="musicTitle">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow">&#10052; Live on the night</span>
+      <h2 id="musicTitle">The <em>music</em> ensemble</h2>
+      <p>Two songs, one full band, and a room full of voices.</p>
+    </div>
+
+    <div class="stage-frame" data-r="zoom">
+      <div class="stage">
+        <span class="wash" aria-hidden="true"></span>
+        <span class="spot a" aria-hidden="true"></span>
+        <span class="spot b" aria-hidden="true"></span>
+        <span class="boards" aria-hidden="true"></span>
+        <span class="foots" aria-hidden="true"></span>
+        <span class="drape l" aria-hidden="true"><i></i><b></b></span>
+        <span class="drape r" aria-hidden="true"><i></i><b></b></span>
+        <span class="valance" aria-hidden="true"></span>
+
+        <ol class="setlist">
+          <li class="song">
+            <span class="no">SONG ONE</span>
+            <h3>John 1</h3>
+            <p class="by">Indiana Bible College</p>
+            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+          <li class="song">
+            <span class="no">SONG TWO</span>
+            <h3>Mary Did You Know</h3>
+            <p class="by">Tribl</p>
+            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="mini">On the bandstand</h3>
+    <!-- 🎨 CUSTOMIZE: the instrumentalists — one <li> per musician. -->
+    <ul class="vlist rigs-n" data-stagger>
+        <li>Musa Mundia</li>
+        <li>Michael Odeyini</li>
+        <li>Favour Olajugba</li>
+        <li>Taponeswa Mutasa</li>
+        <li>Joshua Wachepa</li>
+    </ul>
+
+    <h3 class="mini">The voices</h3>
+    <ul class="vlist" data-stagger>
+        <li>Shaniqua Mudzingwa</li>
+        <li>Oshaun Henry</li>
+        <li>Brianna Anderson</li>
+        <li>Sasha Eugene</li>
+        <li>Tammy Eugene</li>
+        <li>Tife Arutu</li>
+        <li>Olivia Omoregie</li>
+        <li>Holy-Angel Biayenda</li>
+        <li>Sharon Wahab</li>
+    </ul>
+
+    <p class="cast-note" data-r>Both songs are played <b>full band</b> and sung by the
+      ensemble choir &mdash; live, in the room, on the day.</p>
+  </div>
+</section>
+
+<!-- ══════════ THE CREATIVE TEAM ══════════ -->
+<section class="sec band-d" id="team" aria-labelledby="teamTitle">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow">&#10052; Behind the curtain</span>
+      <h2 id="teamTitle">The <em>creative</em> team</h2>
+      <p>The people who wrote it, staged it, rehearsed it and put it on.</p>
+    </div>
+
+    <div class="crew" data-stagger>
+      <div class="crew-card"><div class="ens-photo"><div class="inner"><img src="assets/team/abigail-mensah.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Abigail Mensah"></div></div><h3>Abigail Mensah</h3><div class="crew-role">Script &amp; Drama Development &middot; Production Coordinator</div></div>
+      <div class="crew-card"><div class="ens-photo"><div class="inner"><img src="assets/team/temiyah-hinds.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Temiyah Hinds"></div></div><h3>Temiyah Hinds</h3><div class="crew-role">Creative Direction &amp; Production Coordinator</div></div>
+      <div class="crew-card"><div class="ens-photo"><div class="inner"><img src="assets/team/erica-mensah.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Erica Mensah"></div></div><h3>Erica Mensah</h3><div class="crew-role">Cast, Rehearsal &amp; Performance Coordinator</div></div>
+      <div class="crew-card"><div class="ens-photo"><div class="inner"><img src="assets/team/taiwo-adewale.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Taiwo Adewale"></div></div><h3>Taiwo Adewale</h3><div class="crew-role">Stage Management &amp; Production Logistics Coordinator</div></div>
+      <div class="crew-card"><div class="ens-photo"><div class="inner"><img src="assets/team/atalyia.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Atalyia"></div></div><h3>Atalyia</h3><div class="crew-role">Visual Production &amp; Presentation Coordinator</div></div>
+    </div>
+
+    <h3 class="mini">Script writers</h3>
+    <ul class="wlist" data-stagger>
+        <li>Yosola Adebeso</li>
+        <li>Esosa Iyanu</li>
+        <li>Temiyah Hinds</li>
+        <li>Munashe Tagarira</li>
+        <li>Timi Adeleugun</li>
+        <li>Abigail Mensah</li>
+        <li>Zianna Morrison</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ THEMES ══════════ -->
+<section class="sec band-e" aria-labelledby="themeTitle">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow">&#10052; What it's really about</span>
+      <h2 id="themeTitle">The <em>heart</em> of the night</h2>
+      <p>Underneath the story, four threads run all the way to the manger.</p>
+    </div>
+    <div class="themes" data-stagger>
+      <div class="theme">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+        <h3>Hope in the dark</h3>
+        <p>However long the night, the Light still comes &mdash; and it is stronger than the dark.</p>
+      </div>
+      <div class="theme">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div>
+        <h3>Belonging</h3>
+        <p>Three strangers discover they were always meant for the same family.</p>
+      </div>
+      <div class="theme">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M5 9l7-5 7 5M5 9v8a7 7 0 0 0 14 0V9"/></svg></div>
+        <h3>Redemption</h3>
+        <p>No story is too broken to be rewritten by the One who was born to save.</p>
+      </div>
+      <div class="theme">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4 3.8 1.1 5.6L12 19.8 6.9 22l1.1-5.6-4-3.8 5.6-.6Z"/></svg></div>
+        <h3>The true gift</h3>
+        <p>Beneath every Christmas light is the first and best gift: Jesus, given for us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="foot-brand" href="index.html">
+        <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt="" width="44" height="44">
+        <span class="nb"><b>KP2 Birmingham</b><span>Kharis Phase 2</span></span>
+      </a>
+      <p>Changing the world with a touch of His grace. Join us this Christmas for <em>Yet Hope Remains</em>.</p>
+    </div>
+    <div>
+      <h5>The Production</h5>
+      <a class="link" href="#letter">The Letter</a>
+      <a class="link" href="#cast">Meet the Cast</a>
+      <a class="link" href="#music">The Music</a>
+      <a class="link" href="#team">Creative Team</a>
+    </div>
+    <div>
+      <h5>KP2 Birmingham</h5>
+      <a class="link" href="index.html">Home</a>
+      <a class="link" href="https://kharis.org/KP2" target="_blank" rel="noopener">kharis.org/KP2</a>
+      <div class="foot-socials">
+        <a href="https://www.instagram.com/KharisPhaseTwo" target="_blank" rel="noopener" aria-label="KP2 Birmingham on Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.tiktok.com/@KharisPhaseTwo" target="_blank" rel="noopener" aria-label="KP2 Birmingham on TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.3 1.8 4 4 4.3v3c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>&copy; 2026 Kharis Phase 2 Birmingham. <span style="opacity:.7">Demo page.</span></span>
+    <span>@KharisPhaseTwo &middot; <a href="index.html">Back to home</a></span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  var html=document.documentElement, body=document.body;
+  body.classList.remove('no-js');
+  body.classList.add('js');
+
+  var mqReduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce=mqReduce.matches;
+
+  /* Raise the curtain. The timeout is a safety net: if anything above throws,
+     the page still lights up rather than staying dark. */
+  function lightUp(){ body.classList.add('lit'); }
+  if(reduce){ lightUp(); }
+  else{
+    requestAnimationFrame(function(){ requestAnimationFrame(lightUp); });
+    setTimeout(lightUp,1500);
+  }
+
+  /* ─────────────────────────────────────────────
+     EVENT CONSTANTS — Sunday 20 December 2026, 1 PM UK (GMT in winter)
+     🎨 CUSTOMIZE: EVENT_END does one job — it decides when the countdown
+                   stops saying "happening now".
+  ───────────────────────────────────────────── */
+  var EVENT_START = Date.UTC(2026,11,20,13,0,0);
+  var EVENT_END   = Date.UTC(2026,11,20,15,0,0);
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return [].slice.call((c||document).querySelectorAll(s));}
+
+  /* ═════ Countdown, with live / finished states ═════ */
+  var cdWrap=$('#cdWrap'), cdText=$('#cdText'),
+      liveTitle=$('#liveTitle'), liveSub=$('#liveSub'),
+      cdEls=$$('[data-cd]');
+
+  function pad(n){return String(n).padStart(2,'0');}
+
+  var lastSpoken='';
+  function tick(){
+    var now=Date.now();
+
+    if(now>=EVENT_END){
+      if(cdWrap.getAttribute('data-state')!=='past'){
+        cdWrap.setAttribute('data-state','past');
+        liveTitle.textContent='That\u2019s a wrap \u2014 thank you';
+        liveSub.textContent='Yet Hope Remains has been and gone. Thank you to everyone who came.';
+        cdText.textContent='Yet Hope Remains has finished.';
+      }
+      return;
+    }
+    if(now>=EVENT_START){
+      if(cdWrap.getAttribute('data-state')!=='live'){
+        cdWrap.setAttribute('data-state','live');
+        cdText.textContent='Yet Hope Remains is happening now.';
+      }
+      return;
+    }
+    if(cdWrap.getAttribute('data-state')!=='before') cdWrap.setAttribute('data-state','before');
+
+    var t=Math.max(0,Math.floor((EVENT_START-now)/1000));
+    var map={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
+
+    cdEls.forEach(function(el){
+      var k=el.getAttribute('data-cd');
+      var txt=(k==='d')?String(map.d):pad(map[k]);
+      if(el.textContent!==txt){
+        el.textContent=txt;
+        if(!reduce){
+          el.classList.remove('tick');
+          void el.offsetWidth;          /* restart the animation */
+          el.classList.add('tick');
+        }
+      }
+    });
+
+    /* Announce once a minute instead of once a second, so screen readers
+       are told what is happening without being flooded. */
+    var spoken=map.d+'d'+map.h+'h'+map.m+'m';
+    if(spoken!==lastSpoken){
+      lastSpoken=spoken;
+      var plural=function(n,word){return n+' '+word+(n===1?'':'s');};
+      cdText.textContent=plural(map.d,'day')+', '+plural(map.h,'hour')+' and '+plural(map.m,'minute')+' until Yet Hope Remains.';
+    }
+  }
+  if(cdWrap&&cdText){ tick(); setInterval(tick,1000); }
+
+  /* ═════ Snowfall — two layers, so it has depth ═════ */
+  var snow=$('#snow');
+  if(snow&&!reduce){
+    var flakes=document.createDocumentFragment();
+    var count=window.innerWidth<720?22:40;
+    for(var i=0;i<count;i++){
+      var f=document.createElement('i');
+      var far=i%3===0;
+      if(far) f.className='far';
+      f.style.left=(Math.random()*100).toFixed(1)+'%';
+      f.style.setProperty('--s',(far?1.6+Math.random()*2:2.4+Math.random()*3.6).toFixed(1)+'px');
+      f.style.setProperty('--t',(far?14+Math.random()*10:8+Math.random()*8).toFixed(1)+'s');
+      f.style.setProperty('--dl','-'+(Math.random()*16).toFixed(1)+'s');
+      f.style.setProperty('--dx',(Math.random()*80-40).toFixed(0)+'px');
+      flakes.appendChild(f);
+    }
+    snow.appendChild(flakes);
+  }
+
+  /* ═════ Reveal on scroll (+ stagger) ═════ */
+  $$('[data-stagger]').forEach(function(g){
+    [].forEach.call(g.children,function(child,i){ child.style.setProperty('--i',i); });
+  });
+
+  var revealItems=$$('[data-r],[data-stagger]');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    revealItems.forEach(function(el){ io.observe(el); });
+  }else{
+    revealItems.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ═════ Mobile menu ═════ */
+  var nav=$('#nav'), navToggle=$('#navToggle'), navLinks=$('#navLinks');
+  function closeNav(){
+    if(!nav||!navToggle) return;
+    nav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.setAttribute('aria-label','Open menu');
+  }
+  if(nav&&navToggle&&navLinks){
+    navToggle.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',String(open));
+      navToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    navLinks.addEventListener('click',function(e){ if(e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&nav.classList.contains('open')){ closeNav(); navToggle.focus(); }
+    });
+    document.addEventListener('click',function(e){
+      if(nav.classList.contains('open')&&!nav.contains(e.target)) closeNav();
+    });
+  }
+
+  /* ═════ Scroll: progress bar, sticky nav, back-to-top, scrollspy, parallax ═════ */
+  var progress=$('#progress'), toTop=$('#toTop'), beam=$('#heroBeam'), poster=$('.hero-poster');
+  var spySections=$$('#letter,#cast,#music,#team');
+  var spyLinks={};
+  $$('.nav-links a[href^="#"]').forEach(function(a){ spyLinks[a.getAttribute('href').slice(1)]=a; });
+  var canParallax=!reduce&&window.matchMedia('(min-width:881px)').matches;
+  var ticking=false;
+
+  function clearParallax(){
+    if(beam) beam.style.removeProperty('--py');
+    if(poster) poster.style.removeProperty('--py');
+  }
+
+  function onScroll(){
+    var y=window.pageYOffset||html.scrollTop||0;
+
+    if(progress){
+      var max=(html.scrollHeight-window.innerHeight)||1;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,y/max))+')';
+    }
+    if(nav) nav.classList.toggle('stuck',y>12);
+    if(toTop) toTop.classList.toggle('show',y>700);
+
+    if(canParallax&&y<window.innerHeight*1.2){
+      if(beam)   beam.style.setProperty('--py',(y*0.16).toFixed(1)+'px');
+      if(poster) poster.style.setProperty('--py',(y*-0.06).toFixed(1)+'px');
+    }
+
+    /* scrollspy */
+    var active=null, mark=y+(window.innerHeight*0.32);
+    spySections.forEach(function(s){ if(s.offsetTop<=mark) active=s.id; });
+    for(var id in spyLinks) spyLinks[id].classList.toggle('active',id===active);
+
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  window.addEventListener('resize',function(){
+    canParallax=!reduce&&window.matchMedia('(min-width:881px)').matches;
+    if(!canParallax) clearParallax();
+  },{passive:true});
+  onScroll();
+
+  if(toTop){
+    toTop.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    });
+  }
+
+  /* ═════════════════════════════════════════════════════════════
+     THE LETTER — written, then typed
+     The pen writes the greeting, the body lands word by word behind it,
+     then the sign-off and "Thank You" close it out. The whole thing is
+     budgeted to finish in about five seconds; clicking the letter lands
+     it instantly, and reduced motion skips straight to the end.
+     🎨 CUSTOMIZE: WORD_MS is the pace of the typing. Raise it to slow the
+                   letter down, lower it to speed it up.
+  ═════════════════════════════════════════════════════════════ */
+  var WORD_MS   = 26;     /* ms between words        */
+  var BODY_FROM = 1450;   /* ms before the body starts (the greeting takes 1.45s) */
+
+  var letterCard=$('#letterCard'), letterBody=$('#letterBody'), letterSign=$('#letterSign'),
+      hwDear=$('#hwDear'), hwThanks=$('#hwThanks');
+
+  function letterDone(){
+    if(!letterCard) return;
+    letterCard.classList.add('done');
+    if(hwDear)   hwDear.classList.remove('write');
+    if(hwThanks) hwThanks.classList.remove('write');
+    if(letterBody) letterBody.classList.remove('typing');
+    if(letterSign) letterSign.classList.add('in');
+  }
+
+  /* Wrap every word in its own span WITHOUT flattening <em>: walk the text
+     nodes only, so the italics in the letter survive. */
+  function wrapWords(root,state){
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),
+        nodes=[],n;
+    while((n=walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(tn){
+      var parts=tn.nodeValue.split(/(\s+)/), frag=document.createDocumentFragment();
+      parts.forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+        var sp=document.createElement('span');
+        sp.className='w';
+        sp.style.setProperty('--d',(BODY_FROM+state.i*WORD_MS)+'ms');
+        sp.textContent=part;
+        state.i++;
+        frag.appendChild(sp);
+      });
+      tn.parentNode.replaceChild(frag,tn);
+    });
+  }
+
+  function writeLetter(){
+    if(!letterCard) return;
+    if(hwDear) hwDear.classList.add('write');
+
+    var state={i:0};
+    if(letterBody){
+      wrapWords(letterBody,state);
+      /* force a reflow so the spans exist before the animation class lands */
+      void letterBody.offsetWidth;
+      letterBody.classList.add('typing');
+    }
+
+    var bodyEnds=BODY_FROM+state.i*WORD_MS+440;
+    if(letterSign){
+      letterSign.style.setProperty('--dly',bodyEnds+'ms');
+      letterSign.classList.add('in');
+    }
+    if(hwThanks){
+      hwThanks.style.setProperty('--dly',(bodyEnds+420)+'ms');
+      hwThanks.style.setProperty('--dur','1.1s');
+      hwThanks.classList.add('write');
+    }
+  }
+
+  if(letterCard){
+    if(reduce){
+      letterDone();
+    }else if('IntersectionObserver' in window){
+      var lio=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ lio.unobserve(e.target); writeLetter(); }
+        });
+      },{threshold:.18});
+      lio.observe(letterCard);
+    }else{
+      writeLetter();
+    }
+    /* a tap lands the whole letter for anyone who does not want to wait */
+    letterCard.addEventListener('click',letterDone);
+  }
+
+  /* ═════ Cursor glow on the theme cards (pointer devices only) ═════ */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    $$('.theme').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+        card.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+      });
+    });
+  }
+
+  /* ═════ Smooth anchor scrolling that respects the sticky nav ═════ */
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id.length<2) return;
+      var target=document.getElementById(id.slice(1));
+      if(!target) return;
+      e.preventDefault();
+      var top=target.getBoundingClientRect().top+window.pageYOffset-(nav?nav.offsetHeight+14:0);
+      window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});
+      history.replaceState(null,'',id);
+      /* send keyboard focus along with the view */
+      target.setAttribute('tabindex','-1');
+      target.focus({preventScroll:true});
+    });
+  });
+
+  /* If the visitor turns reduced motion on mid-visit, stop moving things. */
+  if(mqReduce.addEventListener){
+    mqReduce.addEventListener('change',function(e){
+      reduce=e.matches;
+      canParallax=!reduce&&window.matchMedia('(min-width:881px)').matches;
+      if(reduce) clearParallax();
+    });
+  }
+})();
+</script>
+</body>
+</html>

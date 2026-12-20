@@ -724,6 +724,138 @@ div.kp2r{overflow-x:clip}
 .kp2r.kp2r [data-r]{opacity:1;transform:none}
 }
 </style>
+<!-- ════════════════════════════════════════════════════════════════════
+     YET HOPE REMAINS — Christmas production add-on (DEMO)
+     Self-contained, scoped to .hrx so it never touches existing styles/JS.
+     🎨 CUSTOMIZE markers show what you can safely change later.
+════════════════════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style id="hrx-css">
+.hrx{
+  --night:#060f26;--navy:#0b1c3f;--navy-2:#102a57;
+  --blue:#1f6fe0;--blue-2:#49a0ff;--ice:#bcd6ff;
+  --gold:#f5b02a;--gold-2:#ffd877;--cream:#eaf2ff;
+  --line:rgba(120,170,255,.18);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,1.4,.4,1);
+  font-family:var(--text);color:var(--cream);text-align:left;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.hrx *,.hrx *::before,.hrx *::after{box-sizing:border-box}
+.hrx h2,.hrx p{margin:0}
+
+/* ── Ribbon ── */
+.hrx-ribbon-wrap{position:relative;z-index:61}
+.hrx-ribbon{display:flex;align-items:center;justify-content:center;gap:13px;
+  padding:9px 48px 9px 14px;text-decoration:none;color:#fff;font:700 13.5px/1.35 var(--text);
+  background:linear-gradient(90deg,var(--night),var(--navy) 44%,var(--blue) 128%);
+  position:relative;overflow:hidden}
+.hrx-ribbon::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 32%,rgba(255,216,120,.22) 50%,transparent 68%);
+  transform:translateX(-100%);animation:hrx-sweep 7s ease-in-out 2s infinite}
+.hrx-ribbon b{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a1800;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.hrx-ribbon .rb-main{font-weight:800;letter-spacing:.01em}
+.hrx-ribbon .rb-sub{opacity:.85;white-space:nowrap}
+.hrx-ribbon .rb-cd{font-variant-numeric:tabular-nums;color:var(--gold-2);white-space:nowrap;font-weight:800}
+.hrx-ribbon .rb-go{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:800;white-space:nowrap}
+.hrx-ribbon .rb-go svg{flex:none}
+.hrx-ribbon-x{position:absolute;top:50%;right:12px;transform:translateY(-50%);
+  width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);
+  color:#fff;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.hrx-ribbon-x:hover{background:var(--gold);color:#2a1800}
+@media(max-width:760px){.hrx-ribbon .rb-sub{display:none}}
+@media(max-width:520px){.hrx-ribbon .rb-go span,.hrx-ribbon .rb-cd{display:none}}
+
+/* ── Feature hero ── */
+.hrx-hero{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(130% 95% at 50% -12%,#143a73 0%,var(--navy) 40%,var(--night) 100%);
+  padding:clamp(28px,5vw,62px) 0 clamp(32px,5vw,66px)}
+.hrx-curtain{position:absolute;top:0;bottom:0;width:min(15vw,140px);z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#082f86 0,#2f84f0 15px,#082f86 30px);opacity:.5}
+.hrx-curtain::after{content:'';position:absolute;inset:0}
+.hrx-curtain.l{left:0}
+.hrx-curtain.l::after{background:linear-gradient(90deg,rgba(2,6,20,.55),transparent)}
+.hrx-curtain.r{right:0;transform:scaleX(-1)}
+.hrx-curtain.r::after{background:linear-gradient(90deg,rgba(2,6,20,.55),transparent)}
+.hrx-lights{position:absolute;top:0;left:0;right:0;height:26px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,216,120,.95) 0 2.4px,transparent 3px) 6px 9px/38px 38px repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,201,90,.9));opacity:.9}
+.hrx-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hrx-snow i{position:absolute;top:-12px;width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:#fff;opacity:0;filter:blur(.2px);animation:hrx-fall var(--t,9s) linear var(--dl,0s) infinite}
+.hrx-wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,34px);position:relative;z-index:2}
+.hrx-card{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(22px,4vw,50px);align-items:center;
+  text-decoration:none;color:inherit;
+  background:linear-gradient(180deg,rgba(14,38,82,.74),rgba(6,15,38,.74));
+  border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,46px);
+  box-shadow:0 44px 96px -44px rgba(0,0,0,.85);backdrop-filter:blur(3px);
+  transition:transform .4s var(--ease),box-shadow .4s}
+.hrx-card:hover{transform:translateY(-4px);box-shadow:0 56px 120px -44px rgba(0,0,0,.92)}
+.hrx-kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--text);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);
+  padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+.hrx-title{font-family:var(--display);font-weight:800;line-height:.9;letter-spacing:-.02em;
+  font-size:clamp(40px,6.6vw,84px);text-transform:uppercase;margin:.2em 0 .14em}
+.hrx-title .g{display:block;background:linear-gradient(180deg,#ffe49a,#f5a623);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(245,176,42,.35))}
+.hrx-title .w{display:block;color:#fff;text-shadow:0 2px 26px rgba(120,180,255,.5)}
+.hrx-tag{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.1vw,22px);
+  color:var(--ice);max-width:32ch;line-height:1.4}
+.hrx-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.hrx-meta span{display:inline-flex;align-items:center;font:600 13px/1 var(--text);color:var(--cream);
+  padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045)}
+.hrx-cd{display:flex;gap:10px;margin:20px 0 24px}
+.hrx-cd div{min-width:60px;text-align:center;padding:10px 6px;border-radius:14px;
+  background:rgba(8,26,62,.6);border:1px solid var(--line)}
+.hrx-cd b{display:block;font:800 26px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.hrx-cd small{display:block;margin-top:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:.82}
+.hrx-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a1800;
+  font:800 15.5px/1 var(--text);text-decoration:none;
+  box-shadow:0 16px 36px -14px rgba(245,176,42,.7);transition:transform .25s var(--spring)}
+.hrx-btn svg{transition:transform .25s var(--spring)}
+.hrx-card:hover .hrx-btn{transform:translateY(-2px)}
+.hrx-card:hover .hrx-btn svg{transform:translateX(4px)}
+.hrx-poster{position:relative}
+.hrx-poster img{width:100%;height:auto;display:block;border-radius:18px;
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 32px 64px -26px rgba(0,0,0,.85)}
+.hrx-poster::after{content:'';position:absolute;inset:-2px;border-radius:20px;pointer-events:none;
+  box-shadow:0 0 50px 2px rgba(245,176,42,.18) inset}
+@media(max-width:820px){.hrx-card{grid-template-columns:1fr}.hrx-poster{order:-1;max-width:480px;margin:0 auto}}
+
+/* reveal (only armed once JS runs, so no-JS still shows content) */
+.hrx.js [data-hrx-r]{opacity:0;transform:translateY(18px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.hrx.js [data-hrx-r].in{opacity:1;transform:none}
+
+@keyframes hrx-sweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@keyframes hrx-fall{0%{transform:translateY(-12px) translateX(0);opacity:0}
+  10%{opacity:.9}90%{opacity:.55}100%{transform:translateY(112%) translateX(var(--dx,0));opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .hrx *,.hrx *::before,.hrx *::after{animation:none!important;transition:none!important}
+  .hrx.js [data-hrx-r]{opacity:1;transform:none}
+}
+</style>
+<!-- Yet Hope Remains · slim top ribbon -->
+<div class="hrx" id="hrx-ribbon-wrap">
+  <div class="hrx-ribbon-wrap">
+    <a class="hrx-ribbon" href="hope-remains.html">
+      <b>&#10022; Christmas Production</b>
+      <span class="rb-main">Yet Hope Remains</span>
+      <span class="rb-sub">&middot; Sun 20 Dec &middot; 1 PM &middot; Erdington</span>
+      <span class="rb-cd"><span data-hc="short">20 Dec</span> to go</span>
+      <span class="rb-go"><span>Discover the story</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <button class="hrx-ribbon-x" type="button" id="hrxRibbonX" aria-label="Hide this announcement">&times;</button>
+  </div>
+</div>
 <!-- KP2 redesign: Crossover ribbon -->
 <div class="kp2r">
 <div class="ribbon-wrap">
@@ -855,6 +987,87 @@ div.kp2r{overflow-x:clip}
     
        
     
+<!-- ════ Yet Hope Remains — FEATURED Christmas production (forefront announcement · demo) ════ -->
+<div class="hrx" id="hrx-feature">
+  <section class="hrx-hero" aria-label="Yet Hope Remains — a special Christmas production">
+    <span class="hrx-curtain l" aria-hidden="true"></span>
+    <span class="hrx-curtain r" aria-hidden="true"></span>
+    <span class="hrx-lights" aria-hidden="true"></span>
+    <span class="hrx-snow" id="hrxSnow" aria-hidden="true"></span>
+    <div class="hrx-wrap">
+      <a class="hrx-card" href="hope-remains.html" data-hrx-r aria-label="Yet Hope Remains — read about the production">
+        <div class="hrx-copy">
+          <span class="hrx-kicker">&#10052; A Special Christmas Production &#10052;</span>
+          <h2 class="hrx-title"><span class="g">Yet Hope</span><span class="w">Remains</span></h2>
+          <p class="hrx-tag">Three strangers. Three roads. One Light that makes them whole.</p>
+          <div class="hrx-meta">
+            <span>Sun 20 Dec 2026</span>
+            <span>1 PM</span>
+            <span>Erdington Methodist Church</span>
+          </div>
+          <div class="hrx-cd" role="timer" aria-label="Countdown to Yet Hope Remains">
+            <div><b data-hc="d">00</b><small>Days</small></div>
+            <div><b data-hc="h">00</b><small>Hrs</small></div>
+            <div><b data-hc="m">00</b><small>Min</small></div>
+            <div><b data-hc="s">00</b><small>Sec</small></div>
+          </div>
+          <span class="hrx-btn">Discover the story
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="hrx-poster">
+          <!-- 🎨 CUSTOMIZE: swap for the latest poster artwork if it changes -->
+          <img loading="lazy" src="assets/Christmas-Production2026.jpeg" alt="Yet Hope Remains — a special Christmas production by KP2 Birmingham, Sunday 20 December 2026, 1 PM, Erdington Methodist Church, Birmingham B23 6TX">
+        </div>
+      </a>
+    </div>
+  </section>
+</div>
+<script id="hrx-js">
+(function(){
+  'use strict';
+  var root=document.getElementById('hrx-feature');
+  if(root)root.classList.add('js');
+  /* Countdown → Sunday 20 December 2026, 1 PM UK (UTC+0 in winter) */
+  var TARGET=Date.UTC(2026,11,20,13,0,0);
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var t=Math.max(0,Math.floor((TARGET-Date.now())/1000));
+    var d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
+    var map={d:d,h:h,m:m,s:s};
+    [].forEach.call(document.querySelectorAll('.hrx [data-hc]'),function(el){
+      var k=el.getAttribute('data-hc'),txt;
+      if(k==='short'){txt=t?(d+'d '+pad(h)+'h '+pad(m)+'m'):'Today!';}
+      else{txt=(k==='d')?String(d):pad(map[k]);}
+      if(el.textContent!==txt)el.textContent=txt;
+    });
+  }
+  tick();setInterval(tick,1000);
+  /* Gentle snowfall */
+  var snow=document.getElementById('hrxSnow');
+  if(snow&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(var i=0;i<26;i++){
+      var f=document.createElement('i');
+      f.style.left=(Math.random()*100).toFixed(1)+'%';
+      f.style.setProperty('--s',(2+Math.random()*4).toFixed(1)+'px');
+      f.style.setProperty('--t',(7+Math.random()*9).toFixed(1)+'s');
+      f.style.setProperty('--dl','-'+(Math.random()*12).toFixed(1)+'s');
+      f.style.setProperty('--dx',(Math.random()*60-30).toFixed(0)+'px');
+      snow.appendChild(f);
+    }
+  }
+  /* Reveal on scroll */
+  var card=root?root.querySelector('[data-hrx-r]'):null;
+  if(card){
+    if('IntersectionObserver'in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+      io.observe(card);
+    }else card.classList.add('in');
+  }
+  /* Dismiss ribbon */
+  var x=document.getElementById('hrxRibbonX');
+  if(x)x.addEventListener('click',function(){var w=document.getElementById('hrx-ribbon-wrap');if(w)w.style.display='none';});
+})();
+</script>
 <!-- KP2 redesign: Crossover spotlight, Announcements, Weekly Fellowships, Service Highlights -->
 <div class="kp2r">
 <!-- ░░ IDEA 3 · CROSSOVER SPOTLIGHT ░░ -->
