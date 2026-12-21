@@ -1,0 +1,27 @@
+# Query: Timi
+# ContextLines: 1
+
+9 results - 3 files
+
+hope-remains.html:
+  1046        <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/vuyelwa-mutemeri.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Vuyelwa Mutemeri, who plays Speaker 2"></div></div><h4>Speaker 2</h4><div class="r">Vuyelwa Mutemeri</div></div>
+  1047:       <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/timi-adelagun.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Timi Adelagun, who plays Big Dog"></div></div><h4>Big Dog</h4><div class="r">Timi Adelagun</div></div>
+  1048        <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/omari-sinclair.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Omari Sinclair, who plays Kayden"></div></div><h4>Kayden</h4><div class="r">Omari Sinclair</div></div>
+
+  1156          <li>Munashe Tagarira</li>
+  1157:         <li>Timi Adelagun</li>
+  1158          <li>Abigail Mensah</li>
+
+demos\KP2 Birmingham production add-on\hope-remains.html:
+  1046        <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/vuyelwa-mutemeri.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Vuyelwa Mutemeri, who plays Speaker 2"></div></div><h4>Speaker 2</h4><div class="r">Vuyelwa Mutemeri</div></div>
+  1047:       <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/timi-adelagun.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Timi Adelagun, who plays Big Dog"></div></div><h4>Big Dog</h4><div class="r">Timi Adelagun</div></div>
+  1048        <div class="ens-card"><div class="ens-photo"><div class="inner"><img src="assets/cast/omari-sinclair.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Omari Sinclair, who plays Kayden"></div></div><h4>Kayden</h4><div class="r">Omari Sinclair</div></div>
+
+  1156          <li>Munashe Tagarira</li>
+  1157:         <li>Timi Adelaugun</li>
+  1158          <li>Abigail Mensah</li>
+
+New Year's Page\PROJECT-OVERVIEW.md:
+  130  
+  131: ## 5. Folder-level optimisation (makes edits quicker)
+  132  
