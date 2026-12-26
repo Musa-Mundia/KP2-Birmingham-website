@@ -547,17 +547,6 @@ gtag("config", "G-W15GWTFL9T");
 .kp2r.kp2r .fx-hero.film .fx-exit{display:inline-flex}
 .kp2r.kp2r .fx-hero.film .fx-pause{display:none}
 
-/* ── The tape: one moving line, brand purple, says who we are */
-.kp2r.kp2r .fx-tape{position:relative;overflow:hidden;background:var(--purple);color:#fff;padding:16px 0;border-block:2px solid var(--purple-600)}
-.kp2r.kp2r .fx-run{display:flex;width:max-content;animation:fx-run 90s linear infinite;
-  font:800 clamp(18px,2vw,26px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
-.kp2r.kp2r .fx-set{display:flex;align-items:center;flex:none}
-.kp2r.kp2r .fx-set>*{margin-right:28px}
-.kp2r.kp2r .fx-run svg{flex:none;width:18px;height:18px;fill:var(--gold)}
-.kp2r.kp2r .fx-hero.paused + .fx-tape .fx-run{animation-play-state:paused}
-.kp2r.kp2r .fx-tape:hover .fx-run{animation-play-state:paused}
-@keyframes fx-run{to{transform:translateX(-50%)}}
-
 /* ── Who we are */
 .kp2r.kp2r .fx-why{background:#fff}
 .kp2r.kp2r .fx-why-head{display:flex;flex-direction:column;gap:18px;max-width:780px;margin-bottom:clamp(48px,7vw,88px)}
@@ -571,6 +560,7 @@ gtag("config", "G-W15GWTFL9T");
 .kp2r.kp2r .fx-say h3{font-size:clamp(34px,4.6vw,60px);line-height:.98;letter-spacing:-.035em;color:var(--ink)}
 .kp2r.kp2r .fx-verse{margin:0;padding:0;border:0;max-width:34ch}
 .kp2r.kp2r .fx-verse p{font:400 clamp(19px,1.7vw,24px)/1.45 var(--text);color:var(--body);text-wrap:pretty}
+.kp2r.kp2r .fx-text{font:400 clamp(19px,1.7vw,24px)/1.45 var(--text);color:var(--body);max-width:36ch;text-wrap:pretty}
 .kp2r.kp2r .fx-verse cite{display:block;margin-top:12px;font:700 16px/1.2 var(--text);color:var(--purple)}
 .kp2r.kp2r .fx-say .btn{margin-top:6px}
 .kp2r.kp2r .fx-close{margin-top:clamp(64px,10vw,128px);padding-top:clamp(36px,5vw,56px);border-top:2px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
@@ -584,9 +574,6 @@ gtag("config", "G-W15GWTFL9T");
   .kp2r.kp2r .fx-in{padding-bottom:76px}
 }
 @media (prefers-reduced-motion:reduce){
-  .kp2r.kp2r .fx-run{animation:none;width:auto;font-size:clamp(15px,1.6vw,22px)}
-  .kp2r.kp2r .fx-set{flex:1;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-inline:20px}
-  .kp2r.kp2r .fx-set>*{margin:0}
   .kp2r.kp2r .fx-row:hover .fx-ph img{transform:none}
 }
 
@@ -994,8 +981,8 @@ div.kp2r{overflow-x:clip}
         <span class="fx-who">Welcome to Kharis Phase 2 Birmingham</span>
         <span class="fx-big">Changing the world with a touch of <em>His&nbsp;grace</em></span>
       </h1>
-      <!-- 🎨 CUSTOMIZE: placeholder line, Musa to finalise -->
-      <p class="fx-lead">We preach the word, we teach it, we live it and we pass it on.</p>
+      <!-- 🎨 CUSTOMIZE: placeholder. Source: kharis.org/kp2 -->
+      <p class="fx-lead">Kharis Phase Two is a spirit-filled revival-seeking church. It is made up of young people serving God in a variety of ways.</p>
       <div class="fx-cta">
         <a class="btn btn-gold" href="#this-week">Come this Sunday
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1023,42 +1010,34 @@ div.kp2r{overflow-x:clip}
   </div>
 </section>
 
-<!-- The one moving strip: the five solas. The script adds the copies that make it loop.
-     🎨 CUSTOMIZE: change the lines here. -->
-<div class="fx-tape">
-  <div class="fx-run">
-    <span class="fx-set">
-      <span>Scripture alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-      <span>Grace alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-      <span>Faith alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-      <span>Christ alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-      <span>To the glory of God alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-    </span>
-  </div>
-</div>
-
-<!-- ░░ WHO WE ARE · the word ░░
-     🎨 CUSTOMIZE: placeholder copy for Musa to finalise. The verses are quoted from the NKJV. -->
+<!-- ░░ WHO WE ARE ░░
+     🎨 CUSTOMIZE: placeholder wording, taken word for word from kharis.org for Musa to finalise.
+     The page each piece came from is noted beside it. -->
 <section class="sec fx-why" aria-labelledby="fxWhy">
   <div class="wrap">
     <div class="fx-why-head" data-r>
-      <h2 class="h2" id="fxWhy">From the praise to the preaching, <em>it&rsquo;s all the&nbsp;word.</em></h2>
+      <!-- Source: kharis.org/kp2 -->
+      <h2 class="h2" id="fxWhy">About Kharis <em>Phase&nbsp;Two</em></h2>
+      <p class="lead">At Kharis Phase 2 we desire to see young people throughout the UK living with a genuine passion for Jesus.</p>
     </div>
 
     <div class="fx-rows">
       <article class="fx-row" data-r>
         <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/Cong-photo1.jpg" alt="A preacher speaking to a full Sunday congregation at Erdington Methodist Church" style="object-position:50% 40%"></figure>
         <div class="fx-say">
-          <h3>We preach&nbsp;it.</h3>
-          <blockquote class="fx-verse"><p>&ldquo;Preach the word! Be ready in season and out of season.&rdquo;</p><cite>2 Timothy 4:2</cite></blockquote>
+          <!-- Source: kharis.org/kp2 -->
+          <h3>Our Services</h3>
+          <p class="fx-text">Services are always dynamic, life-transforming and filled with the Word of God!</p>
         </div>
       </article>
 
       <article class="fx-row flip" data-r>
         <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/623AC66A-7F4B-4603-BDE4-FAA0E5FB7581.jpeg" alt="Members following the teaching with their Bibles open at a midweek service" style="object-position:50% 40%"></figure>
         <div class="fx-say">
-          <h3>We teach&nbsp;it.</h3>
-          <blockquote class="fx-verse"><p>&ldquo;Let the word of Christ dwell in you richly in all wisdom, teaching and admonishing one another…&rdquo;</p><cite>Colossians 3:16</cite></blockquote>
+          <!-- Source: heading and first line kharis.org/mission, second line kharis.org/k-life -->
+          <h3>Discipleship</h3>
+          <p class="fx-text">The heart of Christianity is the making of disciples.</p>
+          <p class="fx-text">The Church is a place for feeding on God’s Word, through teaching and preaching, fellowship and accountability.</p>
           <a class="btn btn-line" href="#fellowships">Find a fellowship near you
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -1067,22 +1046,26 @@ div.kp2r{overflow-x:clip}
       <article class="fx-row" data-r>
         <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/1000487456.jpg" alt="A young woman praying with her hands pressed together and her eyes closed" style="object-position:50% 30%"></figure>
         <div class="fx-say">
-          <h3>We live&nbsp;it.</h3>
-          <blockquote class="fx-verse"><p>&ldquo;But be doers of the word, and not hearers only, deceiving yourselves.&rdquo;</p><cite>James 1:22</cite></blockquote>
+          <!-- Source: kharis.org/kp2 -->
+          <h3>Experience KP2</h3>
+          <p class="fx-text">At Kharis Phase Two if there’s one thing, it’s giving praise to God.</p>
         </div>
       </article>
 
       <article class="fx-row flip" data-r>
         <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/JC2.jpeg" alt="KP2 members in yellow Jesus Campaign T-shirts sharing the gospel on the street" style="object-position:50% 30%"></figure>
         <div class="fx-say">
-          <h3>We pass&nbsp;it&nbsp;on.</h3>
-          <blockquote class="fx-verse"><p>&ldquo;Go into all the world and preach the gospel to every creature.&rdquo;</p><cite>Mark 16:15</cite></blockquote>
+          <!-- Source: kharis.org/mission -->
+          <h3>Outreach</h3>
+          <p class="fx-text">Jesus reached out to us and gave us the responsibility for reaching out to others with His love.</p>
+          <blockquote class="fx-verse"><p>&ldquo;And he said unto them, Go ye into all the world, and preach the gospel to every creature.&rdquo;</p><cite>Mark 16:15 (KJV)</cite></blockquote>
         </div>
       </article>
     </div>
 
     <div class="fx-close" data-r>
-      <p class="fx-close-line">Let the Bible&nbsp;speak.</p>
+      <!-- Source: kharis.org/about-us, Statement of Faith -->
+      <p class="fx-close-line">The Bible is God’s Word to&nbsp;us.</p>
       <a class="btn" href="#this-week">Come this Sunday
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -2170,11 +2153,6 @@ var sbyOptions = {"isAdmin":"","adminAjaxUrl":"https:\/\/kharis.org\/wp-admin\/a
       es.forEach(function(e){ if (!e.isIntersecting && hero.classList.contains('film')) { hero.classList.remove('film'); vid.muted = true; } });
     }, { threshold: 0.25 }).observe(hero);
   }
-
-  /* Tape: copies of the line make the loop seamless on any screen width.
-     Screen readers hear it once. */
-  var run = document.querySelector('.fx-run'), set = run && run.firstElementChild;
-  if (set && !calm) for (var i = 0; i < 3; i++) { var c = set.cloneNode(true); c.setAttribute('aria-hidden', 'true'); run.appendChild(c); }
 })();
 </script>
 </body></html>
