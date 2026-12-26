@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Workers Reception 2026 · December 2026 | KP2 Birmingham</title>
+<meta name="description" content="Photos from KP2 Birmingham: Workers Reception 2026 · December 2026.">
+<meta name="theme-color" content="#FBF7FC">
+<link rel="icon" type="image/png" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kp2-website-pz.b-cdn.net">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/gallery/album.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="/Index.html">
+      <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" width="36" height="36" alt="">
+      <b>KP2 Birmingham</b>
+    </a>
+    <a class="back" href="/Gallery-Selection/Events-selection.HTML">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All special events
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap head">
+    <div>
+      <!-- 🎨 CUSTOMIZE: album name and date (also in <title> above and ALBUM below) -->
+      <h1>Workers Reception 2026</h1>
+      <p class="meta"><span class="when">December 2026</span> <span id="photoCount">145 photos</span></p>
+    </div>
+    <button class="dl" type="button" id="dlBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+      <span id="dlLabel">Download all photos</span>
+    </button>
+  </div>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <noscript><p class="note">These photos need JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <p class="lb-count" id="lbCount"></p>
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<footer class="foot">
+  <p>&copy; 2025 Kharis Church. All rights reserved.</p>
+  <nav aria-label="Footer">
+    <a href="/Index.html">Home</a>
+    <a href="mailto:info@kharis.org">Contact</a>
+    <a href="https://www.facebook.com/KharisMinistries" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/kharischurch/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <p class="addr">Kharis Church, London, UK</p>
+</footer>
+
+<script>
+/* 🎨 CUSTOMIZE: everything this album needs. To make a new album, copy this page,
+   change these five lines and the name/date above, and paste in the new file names.
+   ➕ One photo per line, spelled exactly as it is on the bunny CDN. */
+const ALBUM = {
+  title : "Workers Reception 2026",
+  date  : "December 2026",
+  folder: "Event Services/CHRISTMAS WORKERS RECEPTION EDITED ",
+  zip   : "kp2-birmingham-workers-reception-2026-december-2026.zip",
+  files : [
+    "kp2 .jpg",
+    "kp2 -2.jpg",
+    "kp2 -3.jpg",
+    "kp2 -4.jpg",
+    "kp2 -5.jpg",
+    "kp2 -6.jpg",
+    "kp2 -7.jpg",
+    "kp2 -8.jpg",
+    "kp2 -9.jpg",
+    "kp2 -10.jpg",
+    "kp2 -11.jpg",
+    "kp2 -12.jpg",
+    "kp2 -13.jpg",
+    "kp2 -14.jpg",
+    "kp2 -15.jpg",
+    "kp2 -16.jpg",
+    "kp2 -17.jpg",
+    "kp2 -18.jpg",
+    "kp2 -19.jpg",
+    "kp2 -20.jpg",
+    "kp2 -21.jpg",
+    "kp2 -22.jpg",
+    "kp2 -23.jpg",
+    "kp2 -24.jpg",
+    "kp2 -25.jpg",
+    "kp2 -26.jpg",
+    "kp2 -27.jpg",
+    "kp2 -28.jpg",
+    "kp2 -29.jpg",
+    "kp2 -30.jpg",
+    "kp2 -31.jpg",
+    "kp2 -32.jpg",
+    "kp2 -33.jpg",
+    "kp2 -34.jpg",
+    "kp2 -35.jpg",
+    "kp2 -36.jpg",
+    "kp2 -37.jpg",
+    "kp2 -38.jpg",
+    "kp2 -39.jpg",
+    "kp2 -40.jpg",
+    "kp2 -41.jpg",
+    "kp2 -42.jpg",
+    "kp2 -43.jpg",
+    "kp2 -44.jpg",
+    "kp2 -45.jpg",
+    "kp2 -46.jpg",
+    "kp2 -47.jpg",
+    "kp2 -48.jpg",
+    "kp2 -49.jpg",
+    "kp2 -50.jpg",
+    "kp2 -51.jpg",
+    "kp2 -52.jpg",
+    "kp2 -53.jpg",
+    "kp2 -54.jpg",
+    "kp2 -55.jpg",
+    "kp2 -56.jpg",
+    "kp2 -57.jpg",
+    "kp2 -58.jpg",
+    "kp2 -59.jpg",
+    "kp2 -60.jpg",
+    "kp2 -61.jpg",
+    "kp2 -62.jpg",
+    "kp2 -63.jpg",
+    "kp2 -64.jpg",
+    "kp2 -65.jpg",
+    "kp2 -66.jpg",
+    "kp2 -67.jpg",
+    "kp2 -68.jpg",
+    "kp2 -69.jpg",
+    "kp2 -70.jpg",
+    "kp2 -71.jpg",
+    "kp2 -72.jpg",
+    "kp2 -73.jpg",
+    "kp2 -74.jpg",
+    "kp2 -75.jpg",
+    "kp2 -76.jpg",
+    "kp2 -77.jpg",
+    "kp2 -78.jpg",
+    "kp2 -79.jpg",
+    "kp2 -80.jpg",
+    "kp2 -81.jpg",
+    "kp2 -82.jpg",
+    "kp2 -83.jpg",
+    "kp2 -84.jpg",
+    "kp2 -85.jpg",
+    "kp2 -86.jpg",
+    "kp2 -87.jpg",
+    "kp2 -88.jpg",
+    "kp2 -89.jpg",
+    "kp2 -90.jpg",
+    "kp2 -91.jpg",
+    "kp2 -92.jpg",
+    "kp2 -93.jpg",
+    "kp2 -94.jpg",
+    "kp2 -95.jpg",
+    "kp2 -96.jpg",
+    "kp2 -97.jpg",
+    "kp2 -98.jpg",
+    "kp2 -99.jpg",
+    "kp2 -100.jpg",
+    "kp2 -101.jpg",
+    "kp2 -102.jpg",
+    "kp2 -103.jpg",
+    "kp2 -104.jpg",
+    "kp2 -105.jpg",
+    "kp2 -106.jpg",
+    "kp2 -107.jpg",
+    "kp2 -108.jpg",
+    "kp2 -109.jpg",
+    "kp2 -110.jpg",
+    "kp2 -111.jpg",
+    "kp2 -112.jpg",
+    "kp2 -113.jpg",
+    "kp2 -114.jpg",
+    "kp2 -115.jpg",
+    "kp2 -116.jpg",
+    "kp2 -117.jpg",
+    "kp2 -118.jpg",
+    "kp2 -119.jpg",
+    "kp2 -120.jpg",
+    "kp2 -121.jpg",
+    "kp2 -122.jpg",
+    "kp2 -123.jpg",
+    "kp2 -124.jpg",
+    "kp2 -125.jpg",
+    "kp2 -126.jpg",
+    "kp2 -127.jpg",
+    "kp2 -128.jpg",
+    "kp2 -129.jpg",
+    "kp2 -130.jpg",
+    "kp2 -131.jpg",
+    "kp2 -132.jpg",
+    "kp2 -133.jpg",
+    "kp2 -134.jpg",
+    "kp2 -135.jpg",
+    "kp2 -136.jpg",
+    "kp2 -137.jpg",
+    "kp2 -138.jpg",
+    "kp2 -139.jpg",
+    "kp2 -140.jpg",
+    "kp2 -141.jpg",
+    "kp2 -142.jpg",
+    "kp2 -143.jpg",
+    "kp2 -144.jpg",
+    "kp2 -145.jpg"
+  ]
+};
+</script>
+<script src="../assets/gallery/album.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2026 at KP2 Birmingham</title>
+<meta name="description" content="The year at KP2 Birmingham, month by month, with the photos from each service and event.">
+<meta name="theme-color" content="#FBF7FC">
+<link rel="icon" type="image/png" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#750C83; --purple-600:#5A0A68; --plum:#2A0633; --night:#16031C;
+  --lilac:#F6ECF8; --mist:#FBF7FC; --gold:#FFC93C;
+  --ink:#1D1027; --body:#4B4257; --line:rgba(117,12,131,.16);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bar:117px;                         /* header + month bar */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--purple);outline-offset:4px;border-radius:10px}
+.end :focus-visible{outline-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---- header and month bar ---- */
+.top{position:sticky;top:0;z-index:20;background:var(--mist);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;min-height:64px}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font:800 16px/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.home img{width:36px;height:36px;object-fit:contain;padding:4px;border-radius:10px;background:var(--purple)}
+.back{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .2s var(--ease)}
+.back:hover{background:var(--lilac)}
+.months{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.months::-webkit-scrollbar{display:none}
+.months a{flex:1 0 auto;min-width:52px;min-height:44px;display:grid;place-items:center;padding:0 10px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--body);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.months a:hover{background:var(--lilac);color:var(--purple)}
+.months a[aria-current]{background:var(--purple);color:#fff}
+.months a:focus-visible{outline-offset:-3px}
+.months a[aria-current]:focus-visible{outline-color:var(--gold)}
+
+/* ---- opening ---- */
+.open{padding:clamp(40px,7vw,96px) 0 clamp(32px,5vw,64px)}
+.open h1{font-size:clamp(44px,8.6vw,124px);line-height:.94;letter-spacing:-.045em}
+.open h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;color:var(--purple)}
+.open blockquote{margin:clamp(20px,2.6vw,32px) 0 0;max-width:34ch;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--body);text-wrap:pretty}
+cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:16px;color:var(--purple)}
+
+/* ---- the year ---- */
+.year{position:relative;--x:300px}
+.thread{position:absolute;top:0;bottom:0;left:var(--x);width:3px;border-radius:3px;background:var(--line)}
+.thread i{position:absolute;inset:0;border-radius:3px;background:var(--purple);transform:scaleY(var(--p,0));transform-origin:top}
+.month{position:relative;display:grid;grid-template-columns:var(--x) minmax(0,1fr);padding-bottom:clamp(64px,8vw,112px)}
+.month h2{position:sticky;top:calc(var(--bar) + 28px);align-self:start;font-size:46px;line-height:1;padding-right:24px}
+.month h2::after{content:"";position:absolute;box-sizing:border-box;right:-16.5px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--purple);border:5px solid var(--mist)}
+.evs{list-style:none;margin:0;padding:0 0 0 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.evs li:first-child:nth-last-child(odd){grid-column:1/-1}      /* an odd month opens with one wide photo */
+.ev{display:block;text-decoration:none}
+.ph{display:block;position:relative;overflow:hidden;border-radius:22px;background:var(--lilac);aspect-ratio:3/2}
+.evs li:first-child:nth-last-child(odd) .ph{aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .7s var(--ease)}
+a.ev:hover .ph img{transform:scale(1.035)}
+.ph.whole{background:var(--night)}.ph.whole img{object-fit:contain}
+.soon{position:absolute;left:14px;top:14px;padding:8px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;line-height:1}
+.date{display:block;margin-top:18px;font-weight:700;font-size:15.5px;color:var(--purple)}
+.ev h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1;margin-top:4px}
+.verse{display:block;margin-top:10px;max-width:46ch;color:var(--body);text-wrap:pretty}
+.verse b{white-space:nowrap;color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:var(--purple)}
+.go svg{transition:transform .3s var(--ease)}
+a.ev:hover .go svg{transform:translateX(4px)}
+
+/* ---- closing: the next year ---- */
+.end{background:var(--night);color:#fff;padding:clamp(56px,8vw,112px) 0}
+.end-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;gap:clamp(32px,6vw,96px)}
+.end h2{font-size:clamp(38px,5.4vw,76px);line-height:1}
+.end h2 em{font-family:var(--serif);font-weight:400;color:var(--gold)}
+.end p{margin:18px 0 0;font-size:19px;color:#DCCBE2;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--ink);transition:background-color .2s var(--ease)}
+.btn:hover{background:#FFD869}
+.btn.quiet{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn.quiet:hover{background:rgba(255,255,255,.1)}
+.end img{border-radius:22px;width:100%;height:auto}
+
+@media (max-width:1000px){.year{--x:200px}.month h2{font-size:32px}.month h2::after{top:1px}.evs{padding-left:40px;gap:36px 24px}}
+@media (max-width:760px){
+  .year{--x:0px}
+  .thread{left:2px}
+  .month{display:block;padding-left:28px;padding-bottom:64px}
+  .month h2{position:static;font-size:38px;margin-bottom:20px}
+  .month h2::after{right:auto;left:-11.5px;top:4px}
+  .evs{padding:0;grid-template-columns:minmax(0,1fr);gap:36px}
+  .evs li:first-child:nth-last-child(odd) .ph{aspect-ratio:3/2}
+  .end-in{grid-template-columns:minmax(0,1fr)}
+  .end img{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="/Index.html"><img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" width="36" height="36" alt="">KP2 Birmingham</a>
+    <a class="back" href="/Gallery-Navigation.html">All photos</a>
+  </div>
+  <nav class="wrap months" id="months" aria-label="Months"></nav>
+</header>
+
+<main>
+  <div class="wrap open">
+    <!-- 🎨 CUSTOMIZE: page heading and opening verse -->
+    <h1>2026 at KP2 <em>Birmingham</em></h1>
+    <blockquote>The grass withers, the flower fades, but the word of our God stands forever.<cite>Isaiah 40:8</cite></blockquote>
+  </div>
+
+  <!-- The months are built from year-data.js. Add or change events there. -->
+  <div class="wrap"><div class="year" id="year"><div class="thread" aria-hidden="true"><i></i></div></div></div>
+  <noscript><p class="wrap">The timeline needs JavaScript. You can still see every album in <a href="/Gallery-Navigation.html">the gallery</a>.</p></noscript>
+</main>
+
+<!-- 🎨 CUSTOMIZE: closing block. Points at Crossover for now. -->
+<section class="end">
+  <div class="wrap end-in">
+    <div>
+      <h2>Crossover <em>2027</em></h2>
+      <p>New Year's Eve, Thursday 31 December, 9 PM at Erdington Methodist Church, B23 6TX.</p>
+      <div class="acts"><a class="btn" href="/New%20Year's%20Page/index.html">See the details</a><a class="btn quiet" href="/Index.html">Back to the homepage</a></div>
+    </div>
+    <img loading="lazy" src="/assets/posters/crossover-new-years-eve-2026.jpeg" width="900" height="1600" alt="Crossover New Year's Eve service poster">
+  </div>
+</section>
+
+<script src="year-data.js?v=1"></script>
+<script>
+(function(){
+  var year = document.getElementById('year'), nav = document.getElementById('months'), months = [], arrow =
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+  KP2_YEAR.events.forEach(function(e){
+    var m = months[months.length - 1];
+    if (!m || m.name !== e.month){
+      m = { name:e.month, box:el('section','month'), list:el('ul','evs'), tab:el('a','',e.month.slice(0,3)) };
+      m.box.id = e.month.toLowerCase();
+      m.box.setAttribute('aria-labelledby', m.box.id + '-h');
+      var h = el('h2','',e.month); h.id = m.box.id + '-h';
+      m.box.append(h, m.list); year.append(m.box);
+      m.tab.href = '#' + m.box.id; m.tab.setAttribute('aria-label', e.month); nav.append(m.tab);
+      months.push(m);
+    }
+    var li = el('li'), card = el(e.link ? 'a' : 'div','ev'), ph = el('span','ph' + (e.photo.charAt(0) === '/' ? ' whole' : '')), img = el('img');
+    if (e.link) card.href = encodeURI(e.link);
+    img.src = e.src; img.alt = e.alt; img.decoding = 'async'; if (months.length > 1) img.loading = 'lazy';
+    ph.append(img);
+    if (e.soon) ph.append(el('span','soon','Coming up'));
+    card.append(ph, el('span','date',e.date), el('h3','',e.title));
+    if (e.verse){ var v = el('span','verse',e.verse + ' '); v.append(el('b','',e.ref)); card.append(v); }
+    if (e.link){ var g = el('span','go',e.go); g.insertAdjacentHTML('beforeend', arrow); card.append(g); }
+    li.append(card); m.list.append(li);
+  });
+
+  /* the line fills as you go, and the bar follows the month you are in */
+  var fill = year.querySelector('.thread i'), now = null, queued = false;
+  function tick(){
+    queued = false;
+    var r = year.getBoundingClientRect(), mid = innerHeight * .45, cur = null;
+    fill.style.setProperty('--p', Math.max(0, Math.min(1, (mid - r.top) / r.height)));
+    months.forEach(function(m){ if (m.box.getBoundingClientRect().top <= mid) cur = m; });
+    if (cur === now) return;
+    if (now) now.tab.removeAttribute('aria-current');
+    if (cur){
+      cur.tab.setAttribute('aria-current','true');
+      nav.scrollLeft = cur.tab.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.tab.offsetWidth) / 2;
+    }
+    now = cur;
+  }
+  function ask(){ if (!queued){ queued = true; requestAnimationFrame(tick); } }
+  addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); addEventListener('load', ask); tick();
+  if (location.hash){ var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

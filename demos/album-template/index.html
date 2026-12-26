@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sunday Service · 4 January 2026 — KP2 Birmingham gallery</title>
+<meta name="description" content="Photographs from KP2 Birmingham's Sunday service on 4 January 2026.">
+<meta name="theme-color" content="#FBF7FC">
+<link rel="icon" type="image/png" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kp2-website-pz.b-cdn.net">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   KP2 BIRMINGHAM — album page template (demo)
+   --------------------------------------------------------------------------
+   Replaces Album-gallery-{SS,MW,Event-Services}/*.HTML.
+
+   This is a READ surface, so ambition shows as precision and restraint, not
+   as expression. The photographs are the content; the page's job is to get
+   out of their way and be fast.
+
+   WHAT THIS FIXES, measured against Album-gallerySS-1.HTML:
+     · 181 <img> on the page  ->  90 (every photo was loaded TWICE: once as a
+       grid tile, once again inside the modal's 90 stacked slides)
+     · 0 lazy      -> all thumbnails lazy, below the first screenful
+     · 0 dimensions -> every tile has an aspect-ratio, so nothing shifts
+     · 94 inline onclick -> 0; one delegated listener
+     · <span onclick> close -> real <button>, focusable and keyboard-operable
+     · alt="Service Photo" x90 -> per-photo alt naming the album and position
+     · dead External_demo.css link -> removed
+     · <html> with no lang   -> lang="en-GB"
+     · <title>Service Gallery (54 pages shared it) -> album + date + church
+
+   CLONING THIS FOR A NEW ALBUM: edit the ALBUM object in the script at the
+   bottom, and the <h1>/<title>/description. Nothing else. That single source
+   is also why a cloned album can no longer keep the template's photographs.
+   ========================================================================== */
+:root{
+  --purple:#750C83; --purple-600:#5A0A68; --plum:#2A0633; --night:#16031C;
+  --lilac:#F6ECF8; --mist:#FBF7FC;
+  --ink:#1D1027; --body:#4B4257; --line:rgba(117,12,131,.14);
+  --gold:#FFC93C;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--mist);color:var(--ink);
+  font-family:var(--text);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:8px}
+/* Inside the near-black lightbox, purple measures ~2:1 — gold is 12.85:1 there. */
+.lb :focus-visible{outline-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+html{accent-color:var(--purple)}
+
+/* ---- header ------------------------------------------------------------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:12px 0;min-height:64px}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.home img{width:32px;height:32px;object-fit:contain}
+.home b{font:800 15px/1 var(--display);letter-spacing:-.02em}
+.back{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 16px;border-radius:999px;
+  font:700 14.5px/1 var(--text);text-decoration:none;color:var(--purple);
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:background-color .2s var(--ease);
+}
+.back:hover{background:var(--lilac)}
+
+/* ---- album head --------------------------------------------------------- */
+.head{padding:clamp(28px,4vw,52px) 0 clamp(20px,2.6vw,28px)}
+.head h1{font-size:clamp(28px,4.2vw,52px)}
+.meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  margin-top:14px;color:var(--body);font-size:15.5px;
+}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line);flex:none}
+.dl{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;
+  border-radius:999px;border:0;background:var(--purple);color:#fff;
+  font:700 15px/1 var(--text);cursor:pointer;
+  transition:background-color .2s var(--ease);
+}
+.dl:hover:not(:disabled){background:var(--purple-600)}
+.dl:disabled{opacity:.6;cursor:progress}
+.dl svg{flex:none}
+
+/* ---- the grid -----------------------------------------------------------
+   Thumbnails are the content, so they get the page. Equal tiles are correct
+   here — these photographs genuinely ARE equivalent, which is the one case
+   where a uniform grid is the honest structure rather than a lazy default. */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:clamp(8px,1vw,14px);padding-bottom:clamp(48px,6vw,88px);
+}
+.tile{
+  position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;
+  background:var(--lilac);cursor:zoom-in;aspect-ratio:4/3;
+  transition:opacity .2s var(--ease);
+}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile:hover{opacity:.88}
+.tile::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(29,16,39,.09);border-radius:inherit;
+}
+
+/* ---- lightbox -----------------------------------------------------------
+   ONE image element. Its src swaps; neighbours are prefetched. The old page
+   put all 90 photographs in the DOM at full size and hid 89 of them. */
+.lb{
+  position:fixed;inset:0;z-index:60;display:none;
+  background:rgba(22,3,28,.96);
+  align-items:center;justify-content:center;
+  padding:72px 24px 80px;
+}
+.lb[open]{display:flex}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%}
+.lb-fig img{
+  max-width:100%;max-height:calc(100svh - 170px);
+  width:auto;height:auto;object-fit:contain;border-radius:8px;background:#2A0633;
+}
+.lb-cap{color:#C9B4D2;font-size:14.5px;font-variant-numeric:tabular-nums}
+.lb-btn{
+  position:absolute;display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(244,236,246,.12);color:#F4ECF6;
+  transition:background-color .2s var(--ease);
+}
+.lb-btn:hover{background:rgba(244,236,246,.26)}
+.lb-btn:disabled{opacity:.3;cursor:default}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:16px;top:50%;translate:0 -50%}
+.lb-next{right:16px;top:50%;translate:0 -50%}
+.lb-count{
+  position:absolute;top:24px;left:24px;color:#C9B4D2;
+  font:700 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:640px){
+  .lb{padding:64px 12px 96px}
+  .lb-prev{left:50%;translate:-130% 0;top:auto;bottom:20px}
+  .lb-next{right:50%;translate:130% 0;top:auto;bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+/* The grid stays put while the lightbox is open. */
+body.lb-open{overflow:hidden}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="/Index.html">
+      <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt="">
+      <b>KP2 Birmingham</b>
+    </a>
+    <a class="back" href="/Gallery-Selection/Sunday-Service-Album-Select.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All Sunday albums
+    </a>
+  </div>
+</header>
+
+<div class="wrap head">
+  <h1>Sunday Service</h1>
+  <div class="meta">
+    <time datetime="2026-01-04">Sunday 4 January 2026</time>
+    <span class="dot" aria-hidden="true"></span>
+    <span id="photoCount">90 photographs</span>
+    <span class="dot" aria-hidden="true"></span>
+    <button class="dl" type="button" id="dlBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+      <span id="dlLabel">Download all</span>
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid" role="list" aria-label="Photographs from this service"></div>
+</main>
+
+<!-- One lightbox. One image element. -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <p class="lb-count" id="lbCount"></p>
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photograph">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photograph">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+/* ==========================================================================
+   THE ONLY THING TO EDIT WHEN CLONING THIS PAGE.
+   ========================================================================== */
+const ALBUM = {
+  title : 'Sunday Service',
+  date  : 'Sunday 4 January 2026',
+  folder: 'Service photos/Sunday Photos/Sunday 04.01.2026',
+  count : 90,
+  prefix: 'image',       // image00001.jpeg
+  pad   : 5,
+  ext    : 'jpeg',
+  zip   : 'kp2-birmingham-sunday-04-01-2026.zip'
+};
+/* ========================================================================== */
+
+const CDN = 'https://kp2-website-pz.b-cdn.net/media/';
+const url = i => encodeURI(CDN + ALBUM.folder + '/' + ALBUM.prefix +
+                           String(i + 1).padStart(ALBUM.pad, '0') + '.' + ALBUM.ext);
+const altFor = i => ALBUM.title + ', ' + ALBUM.date + ' — photograph ' +
+                    (i + 1) + ' of ' + ALBUM.count;
+
+/* ---- build the grid ------------------------------------------------------
+   Thumbnails are lazy from the fourth row down and carry an aspect-ratio, so
+   the page never reflows as they arrive. */
+const grid = document.getElementById('grid');
+const frag = document.createDocumentFragment();
+for (let i = 0; i < ALBUM.count; i++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tile';
+  b.dataset.i = i;
+  b.setAttribute('role', 'listitem');
+  b.setAttribute('aria-label', 'Open photograph ' + (i + 1) + ' of ' + ALBUM.count);
+  const img = document.createElement('img');
+  img.src = url(i);
+  img.alt = altFor(i);
+  img.width = 800; img.height = 600;
+  img.decoding = 'async';
+  img.loading = i < 12 ? 'eager' : 'lazy';
+  if (i < 12) img.fetchPriority = 'high';
+  b.appendChild(img);
+  frag.appendChild(b);
+}
+grid.appendChild(frag);
+document.getElementById('photoCount').textContent = ALBUM.count + ' photographs';
+
+/* ---- lightbox ------------------------------------------------------------ */
+const lb    = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+const lbCnt = document.getElementById('lbCount');
+const live  = document.getElementById('live');
+let at = 0, opener = null;
+
+const preload = i => { if (i >= 0 && i < ALBUM.count) new Image().src = url(i); };
+
+function show(i){
+  at = (i + ALBUM.count) % ALBUM.count;
+  lbImg.src = url(at);
+  lbImg.alt = altFor(at);
+  lbCap.textContent = ALBUM.title + ' · ' + ALBUM.date;
+  lbCnt.textContent = (at + 1) + ' / ' + ALBUM.count;
+  live.textContent = 'Photograph ' + (at + 1) + ' of ' + ALBUM.count;
+  preload(at + 1); preload(at - 1);           /* neighbours only */
+}
+
+function openAt(i, from){
+  opener = from || null;
+  show(i);
+  lb.setAttribute('open', '');
+  document.body.classList.add('lb-open');
+  document.getElementById('lbClose').focus();
+}
+
+function closeLb(){
+  lb.removeAttribute('open');
+  document.body.classList.remove('lb-open');
+  lbImg.removeAttribute('src');               /* let the browser drop it */
+  if (opener) opener.focus();                 /* focus returns where it came from */
+}
+
+grid.addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if (t) openAt(Number(t.dataset.i), t);
+});
+document.getElementById('lbClose').addEventListener('click', closeLb);
+document.getElementById('lbPrev').addEventListener('click', () => show(at - 1));
+document.getElementById('lbNext').addEventListener('click', () => show(at + 1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+/* Full keyboard: Esc closes, arrows move, Home/End jump, Tab stays inside. */
+document.addEventListener('keydown', e => {
+  if (!lb.hasAttribute('open')) return;
+  if (e.key === 'Escape')     { e.preventDefault(); closeLb(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+  else if (e.key === 'ArrowLeft')  { e.preventDefault(); show(at - 1); }
+  else if (e.key === 'Home')  { e.preventDefault(); show(0); }
+  else if (e.key === 'End')   { e.preventDefault(); show(ALBUM.count - 1); }
+  else if (e.key === 'Tab') {
+    const f = [...lb.querySelectorAll('button')];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* Swipe on touch. */
+let x0 = null;
+lb.addEventListener('touchstart', e => { x0 = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend',   e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  x0 = null;
+}, {passive:true});
+
+/* ---- download all --------------------------------------------------------
+   JSZip is ~95 KB and almost nobody presses this, so it is fetched on the
+   first click instead of on every page load. Progress is reported, and a
+   failed photograph no longer fails the whole zip silently. */
+const dlBtn = document.getElementById('dlBtn');
+const dlLbl = document.getElementById('dlLabel');
+
+function script(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+dlBtn.addEventListener('click', async () => {
+  dlBtn.disabled = true;
+  try{
+    if (!window.JSZip)  { dlLbl.textContent = 'Preparing…'; await script('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); }
+    if (!window.saveAs) { await script('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js'); }
+
+    const zip = new JSZip();
+    let ok = 0, failed = 0;
+    for (let i = 0; i < ALBUM.count; i++){
+      dlLbl.textContent = 'Downloading ' + (i + 1) + ' of ' + ALBUM.count;
+      try{
+        const r = await fetch(url(i));
+        if (!r.ok) throw new Error(r.status);
+        zip.file(ALBUM.prefix + String(i + 1).padStart(ALBUM.pad, '0') + '.' + ALBUM.ext, await r.blob());
+        ok++;
+      } catch { failed++; }
+    }
+    if (!ok) throw new Error('No photographs could be downloaded.');
+    dlLbl.textContent = 'Zipping…';
+    saveAs(await zip.generateAsync({type:'blob'}), ALBUM.zip);
+    dlLbl.textContent = failed ? ok + ' saved, ' + failed + ' skipped' : 'Saved';
+  } catch (err){
+    dlLbl.textContent = 'Download failed — try again';
+    console.error(err);
+  } finally {
+    setTimeout(() => { dlLbl.textContent = 'Download all'; dlBtn.disabled = false; }, 4000);
+  }
+});
+</script>
+</body>
+</html>

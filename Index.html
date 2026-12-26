@@ -3,6 +3,7 @@
 <html lang="en-GB"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 
 	<title>Kharis Church - KP2 Birmingham website</title>
@@ -502,7 +503,176 @@ gtag("config", "G-W15GWTFL9T");
 <link rel="apple-touch-icon" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
 <meta name="msapplication-TileImage" content="https://kharis.org/wp-content/uploads/2022/08/Logo_transparent_noText.png">
 
-<script src="https://kp2-website-pz.b-cdn.net/media/util.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/marker.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/places.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/common.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/main.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/scc-c2.min.js.download" id="scc-c2-js"></script><script src="https://kp2-website-pz.b-cdn.net/media/wp-emoji-release.min.js.download" defer=""></script><style type="text/css"></style><style type="text/css">undefined</style></head>
+<script src="https://kp2-website-pz.b-cdn.net/media/util.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/marker.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/places.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/common.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/main.js.download"></script><script src="https://kp2-website-pz.b-cdn.net/media/scc-c2.min.js.download" id="scc-c2-js"></script><script src="https://kp2-website-pz.b-cdn.net/media/wp-emoji-release.min.js.download" defer=""></script><style type="text/css"></style><style type="text/css">undefined</style><style id="fx-css">
+/* ════ Hero, tape, "who we are" (from demos/on-fire-homepage, ported 26 Dec 2026) ════
+   House tokens only (.kp2r scope). Gold is the hero's one accent because the
+   existing nav pill and crossover button already use it at the top of the page. */
+
+/* ── Hero: the welcome film is the header picture, like kharis.org's photo header */
+.kp2r.kp2r .fx-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(660px,94svh,980px);
+  padding:clamp(140px,16vw,190px) 0 0;background:var(--night);color:#fff;overflow:hidden}
+.kp2r.kp2r .fx-vid{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
+  filter:saturate(1.15) contrast(1.05);transition:filter .6s var(--ease)}
+.kp2r.kp2r .fx-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .6s var(--ease);
+  background:
+    linear-gradient(180deg,rgba(22,3,28,.7) 0%,rgba(22,3,28,0) 26%),
+    linear-gradient(90deg,rgba(22,3,28,.92) 0%,rgba(42,6,51,.78) 38%,rgba(117,12,131,.28) 72%,rgba(117,12,131,.12) 100%),
+    linear-gradient(0deg,rgba(22,3,28,.95) 0%,rgba(22,3,28,0) 42%)}
+.kp2r.kp2r .fx-in{display:flex;flex-direction:column;gap:clamp(40px,6vw,72px);padding-bottom:clamp(28px,4vw,44px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.kp2r.kp2r .fx-copy{max-width:min(860px,100%)}
+.kp2r.kp2r .fx-title{margin:0;padding:0;color:#fff;font-family:var(--display);text-transform:none}
+.kp2r.kp2r .fx-who{display:block;margin-bottom:clamp(14px,2vw,22px);font:800 clamp(14px,1.3vw,17px)/1.2 var(--display);
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.kp2r.kp2r .fx-big{display:block;font-weight:800;font-size:clamp(50px,8.4vw,96px);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
+.kp2r.kp2r .fx-big em{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.03em;color:var(--gold)}
+.kp2r.kp2r .fx-lead{margin-top:clamp(20px,2.4vw,28px);max-width:52ch;font:400 clamp(17px,1.5vw,20px)/1.55 var(--text);color:var(--lilac)}
+.kp2r.kp2r .fx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,36px)}
+.kp2r.kp2r .fx-facts{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;
+  border-top:1px solid rgba(246,236,248,.28)}
+.kp2r.kp2r .fx-facts li{margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-family:var(--text)}
+.kp2r.kp2r .fx-facts b{font:800 clamp(17px,1.5vw,20px)/1.2 var(--display);letter-spacing:-.01em;color:#fff}
+.kp2r.kp2r .fx-facts span{font-size:15px;line-height:1.4;color:rgba(246,236,248,.84)}
+.kp2r.kp2r .fx-ctrl{position:absolute;right:clamp(14px,2.4vw,28px);top:clamp(140px,14vw,170px);display:flex;gap:8px;align-items:center}
+.kp2r.kp2r .fx-pause,.kp2r.kp2r .fx-exit{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;border-radius:999px;
+  background:rgba(22,3,28,.55);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(246,236,248,.4);cursor:pointer;font:700 14px/1 var(--text);
+  transition:background .2s ease}
+.kp2r.kp2r .fx-pause:hover,.kp2r.kp2r .fx-exit:hover{background:var(--purple)}
+.kp2r.kp2r .fx-pause .i-play{display:none}
+.kp2r.kp2r .fx-hero.paused .fx-pause .i-play{display:block}
+.kp2r.kp2r .fx-hero.paused .fx-pause .i-pause{display:none}
+.kp2r.kp2r .fx-exit{display:none;padding:0 18px}
+/* Film mode: sound on, words step aside so the film can be watched */
+.kp2r.kp2r .fx-hero.film .fx-shade{opacity:.15}
+.kp2r.kp2r .fx-hero.film .fx-in{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.kp2r.kp2r .fx-hero.film .fx-exit{display:inline-flex}
+.kp2r.kp2r .fx-hero.film .fx-pause{display:none}
+
+/* ── The tape: one moving line, brand purple, says who we are */
+.kp2r.kp2r .fx-tape{position:relative;overflow:hidden;background:var(--purple);color:#fff;padding:16px 0;border-block:2px solid var(--purple-600)}
+.kp2r.kp2r .fx-run{display:flex;width:max-content;animation:fx-run 90s linear infinite;
+  font:800 clamp(18px,2vw,26px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.kp2r.kp2r .fx-set{display:flex;align-items:center;flex:none}
+.kp2r.kp2r .fx-set>*{margin-right:28px}
+.kp2r.kp2r .fx-run svg{flex:none;width:18px;height:18px;fill:var(--gold)}
+.kp2r.kp2r .fx-hero.paused + .fx-tape .fx-run{animation-play-state:paused}
+.kp2r.kp2r .fx-tape:hover .fx-run{animation-play-state:paused}
+@keyframes fx-run{to{transform:translateX(-50%)}}
+
+/* ── Who we are */
+.kp2r.kp2r .fx-why{background:#fff}
+.kp2r.kp2r .fx-why-head{display:flex;flex-direction:column;gap:18px;max-width:780px;margin-bottom:clamp(48px,7vw,88px)}
+.kp2r.kp2r .fx-rows{display:flex;flex-direction:column;gap:clamp(48px,8vw,104px)}
+.kp2r.kp2r .fx-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px)}
+.kp2r.kp2r .fx-row.flip .fx-ph{order:2}
+.kp2r.kp2r .fx-ph{margin:0;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--lilac);box-shadow:var(--shadow)}
+.kp2r.kp2r .fx-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.kp2r.kp2r .fx-row:hover .fx-ph img{transform:scale(1.04)}
+.kp2r.kp2r .fx-say{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.kp2r.kp2r .fx-say h3{font-size:clamp(34px,4.6vw,60px);line-height:.98;letter-spacing:-.035em;color:var(--ink)}
+.kp2r.kp2r .fx-verse{margin:0;padding:0;border:0;max-width:34ch}
+.kp2r.kp2r .fx-verse p{font:400 clamp(19px,1.7vw,24px)/1.45 var(--text);color:var(--body);text-wrap:pretty}
+.kp2r.kp2r .fx-verse cite{display:block;margin-top:12px;font:700 16px/1.2 var(--text);color:var(--purple)}
+.kp2r.kp2r .fx-say .btn{margin-top:6px}
+.kp2r.kp2r .fx-close{margin-top:clamp(64px,10vw,128px);padding-top:clamp(36px,5vw,56px);border-top:2px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.kp2r.kp2r .fx-close-line{font:800 clamp(30px,4.2vw,56px)/1 var(--display);letter-spacing:-.035em;color:var(--purple);max-width:18ch;text-wrap:balance}
+
+@media (max-width:900px){
+  .kp2r.kp2r .fx-facts{grid-template-columns:1fr;gap:14px}
+  .kp2r.kp2r .fx-row,.kp2r.kp2r .fx-row.flip{grid-template-columns:1fr}
+  .kp2r.kp2r .fx-row.flip .fx-ph{order:0}
+  .kp2r.kp2r .fx-ctrl{top:auto;bottom:16px}
+  .kp2r.kp2r .fx-in{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kp2r.kp2r .fx-run{animation:none;width:auto;font-size:clamp(15px,1.6vw,22px)}
+  .kp2r.kp2r .fx-set{flex:1;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-inline:20px}
+  .kp2r.kp2r .fx-set>*{margin:0}
+  .kp2r.kp2r .fx-row:hover .fx-ph img{transform:none}
+}
+
+/* ── This week: two landscape posters beside one portrait poster */
+@media (min-width:901px){
+  .kp2r.kp2r .posters.wk{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:stretch}
+  .kp2r.kp2r .wk .tall{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+  .kp2r.kp2r .wk .tall .img{flex:1;aspect-ratio:auto;min-height:0}
+  .kp2r.kp2r .wk .tall img{position:absolute;inset:0;object-position:50% 40%}
+}
+@media (max-width:900px){
+  .kp2r.kp2r .posters.wk{grid-template-columns:1fr}
+  .kp2r.kp2r .wk .tall .img{aspect-ratio:9/16}
+}
+
+/* ── Phone menu */
+.kp2r.mnav{display:none}
+@media (max-width:1024px){
+  .kp2r.mnav{display:block;margin-left:auto;overflow:visible}
+  .kp2r.mnav .mnav-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--purple);color:#fff;font:700 15px/1 var(--text);cursor:pointer}
+  .kp2r.mnav .mnav-b .x,.kp2r.mnav .mnav-b[aria-expanded="true"] .o{display:none}
+  .kp2r.mnav .mnav-b[aria-expanded="true"] .x{display:inline}
+  .kp2r.mnav .mnav-p{position:absolute;z-index:5;left:12px;right:12px;top:calc(100% + 4px);padding:10px;border-radius:var(--r-md);background:var(--plum);box-shadow:var(--shadow)}
+  .kp2r.mnav .mnav-p[hidden]{display:none}
+  .kp2r.mnav .mnav-p a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:12px;color:#fff;font:700 18px/1.2 var(--display)}
+  .kp2r.mnav .mnav-p a:hover,.kp2r.mnav .mnav-p a[aria-current]{background:rgba(246,236,248,.12)}
+  .kp2r.mnav .mnav-p a:focus-visible{outline-color:var(--gold)!important}
+}
+
+/* ── Focus rings: purple on light ground, gold on dark. One colour can't do both. */
+.kp2r.kp2r :focus-visible{outline-color:var(--purple)}
+.kp2r.kp2r :is(.fx-hero,.ribbon-wrap,.xo,.dark,.lb) :focus-visible,.kp2r.kp2r .bubble:focus-visible{outline-color:var(--gold)}
+
+/* ── Departments + the older sections below it: same words, house look */
+.kp2r.kp2r .dept{background:#fff}
+.elementor-76 :is(.elementor-element-467bc2e,.elementor-element-20d6c94e,.elementor-element-ea7b73a,.elementor-element-56e45637) .elementor-heading-title,
+.elementor-76 .ui-e-headline-text,
+.elementor-76 .bdt-ep-advanced-icon-box-title,.elementor-76 .bdt-ep-advanced-icon-box-title span{
+  font-family:'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:-.03em!important;color:#1D1027!important}
+.elementor-76 .elementor-button,.elementor-76 .bdt-ep-button,.elementor-76 .signup-button{
+  background:#750C83!important;background-image:none!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:none!important;
+  font-family:'DM Sans',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:0!important}
+.elementor-76 .bdt-ep-advanced-icon-box-icon{margin-right:16px!important}
+.elementor-76 .bdt-ep-advanced-icon-box-icon-wrap{background:#F6ECF8!important;color:#750C83!important}
+.elementor-76 .bdt-ep-advanced-icon-box-icon-wrap svg{color:#750C83!important}
+.elementor-76 .elementor-button:hover,.elementor-76 .bdt-ep-button:hover,.elementor-76 .signup-button:hover{background:#5A0A68!important}
+.elementor-76 :is(.elementor-button,.bdt-ep-button,.signup-button):focus-visible{outline:3px solid #750C83!important;outline-offset:3px}
+
+/* ── After New Year's Eve the crossover ribbon, menu links, card and bubble hide themselves (date set just below this style block) */
+html.xo-over :is(.ribbon-wrap,.kp2r .xo,.kp2r .bubble,.uicore-menu li.kp2r,.mnav-p a[href*="New Year"]){display:none!important}
+
+/* ── Consistency pass: the older sections, header and footer share the house ground, type and colours */
+.kp2r.kp2r .cap strong{color:var(--ink)}
+.kp2r.kp2r .dept{padding-top:clamp(12px,2vw,28px)}
+.elementor-76 :is(.elementor-element-467bc2e,.elementor-element-20d6c94e,.elementor-element-ea7b73a,.elementor-element-56e45637){background:#FBF7FC!important}
+.elementor-76 :is(.elementor-element-467bc2e,.elementor-element-20d6c94e,.elementor-element-ea7b73a,.elementor-element-56e45637) p{
+  font-family:'DM Sans',system-ui,sans-serif!important;font-size:17px!important;line-height:1.6!important;color:#4B4257!important}
+.elementor-76 :is(.elementor-button,.bdt-ep-button,.signup-button),.elementor-76 .bdt-ep-button-text{font-size:16px!important;text-transform:none!important}
+.elementor-76 .elementor-element-ea7b73a .ui-e--highlighted-text svg path{stroke:#750C83!important}
+.uicore-menu>li.current-menu-item>a:not(.nav-x){color:var(--k-nav,#FFC93C)!important}
+.uicore-scrolled .uicore-menu>li.current-menu-item>a:not(.nav-x){--k-nav:#750C83}
+#uicore-tb-footer,#uicore-tb-footer :is(a,p,span,h1,h2,h3,h4,h5,h6),.uicore-copyrights :is(p,a,span){font-family:'DM Sans',system-ui,sans-serif!important}
+#uicore-tb-footer .elementor-social-icon{background:#750C83!important;color:#fff!important}
+#uicore-tb-footer .elementor-social-icon:hover{background:#5A0A68!important}
+#uicore-tb-footer .elementor-social-icon svg{width:1em;height:1em;fill:currentColor}
+#uicore-tb-footer .elementor-social-icon-instagram svg{fill:none}
+/* the theme turns this button upside down, so the arrow is drawn pointing down */
+#uicore-back-to-top{height:40px!important}
+#uicore-back-to-top::before{content:""!important;display:block;width:40px;height:40px;background:#750C83;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat}
+.uicore-navbar.uicore-scrolled .uicore-header-wrapper::before{box-shadow:0 1px 0 rgba(117,12,131,.14)!important}
+.uicore-navbar.uicore-scrolled .uicore-branding img{filter:brightness(0) invert(13%) sepia(72%) saturate(4500%) hue-rotate(286deg)}  /* white dove turns purple on the white bar */
+.elementor-76 .elementor-element-56e45637 .elementor-button{text-transform:capitalize!important}
+.elementor-76 .elementor-element-5c66365 .elementor-heading-title{text-wrap:balance}
+@media (max-width:767px){.elementor-76 .elementor-element-19f7f20d{display:none}}
+@media (min-width:768px){  /* the two Connect cards end level, buttons on one line */
+  .elementor-76 .elementor-element-ea7b73a :is(.elementor-element-b331a66,.elementor-element-da0ba9e){align-self:stretch}
+  .elementor-76 .elementor-element-ea7b73a :is(.elementor-element-b331a66,.elementor-element-da0ba9e) :is(.elementor-widget-container,.bdt-ep-advanced-icon-box){height:100%}
+  .elementor-76 .elementor-element-ea7b73a .bdt-ep-advanced-icon-box{align-items:stretch!important}
+  .elementor-76 .elementor-element-5c66365 .elementor-widget-wrap,.elementor-76 .elementor-element-3395d89 .elementor-widget-container{padding-top:0!important}
+}
+</style>
+<script>/* 🎨 CUSTOMIZE: when the crossover promos come down */
+if (new Date() >= new Date('2027-01-01T03:00')) document.documentElement.classList.add('xo-over');</script>
+</head>
 
 <section class="elementor-section elementor-top-section elementor-element elementor-element-fce924e elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="fce924e" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 							<div class="elementor-background-overlay"></div>
@@ -540,7 +710,7 @@ div.kp2r{overflow-x:clip}
 .kp2r :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 .kp2r.kp2r .sec,.kp2r.kp2r .xo{background:var(--mist)}
 .uicore-menu li.kp2r{display:flex!important;align-items:center}
-@media (min-width:1025px){.kp2r.kp2r a.bubble{right:78px}}
+@media (min-width:768px){.kp2r.kp2r a.bubble{right:78px}}
 .kp2r.kp2r .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .kp2r.kp2r .btn{--bg:var(--purple);--fg:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:700 16px/1 var(--text);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .25s var(--spring),box-shadow .25s ease}
 .kp2r.kp2r .btn::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
@@ -724,138 +894,6 @@ div.kp2r{overflow-x:clip}
 .kp2r.kp2r [data-r]{opacity:1;transform:none}
 }
 </style>
-<!-- ════════════════════════════════════════════════════════════════════
-     YET HOPE REMAINS — Christmas production add-on (DEMO)
-     Self-contained, scoped to .hrx so it never touches existing styles/JS.
-     🎨 CUSTOMIZE markers show what you can safely change later.
-════════════════════════════════════════════════════════════════════ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<style id="hrx-css">
-.hrx{
-  --night:#060f26;--navy:#0b1c3f;--navy-2:#102a57;
-  --blue:#1f6fe0;--blue-2:#49a0ff;--ice:#bcd6ff;
-  --gold:#f5b02a;--gold-2:#ffd877;--cream:#eaf2ff;
-  --line:rgba(120,170,255,.18);
-  --display:'Bricolage Grotesque',system-ui,sans-serif;
-  --text:'DM Sans',system-ui,sans-serif;
-  --serif:'Fraunces',Georgia,serif;
-  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,1.4,.4,1);
-  font-family:var(--text);color:var(--cream);text-align:left;line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-.hrx *,.hrx *::before,.hrx *::after{box-sizing:border-box}
-.hrx h2,.hrx p{margin:0}
-
-/* ── Ribbon ── */
-.hrx-ribbon-wrap{position:relative;z-index:61}
-.hrx-ribbon{display:flex;align-items:center;justify-content:center;gap:13px;
-  padding:9px 48px 9px 14px;text-decoration:none;color:#fff;font:700 13.5px/1.35 var(--text);
-  background:linear-gradient(90deg,var(--night),var(--navy) 44%,var(--blue) 128%);
-  position:relative;overflow:hidden}
-.hrx-ribbon::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(100deg,transparent 32%,rgba(255,216,120,.22) 50%,transparent 68%);
-  transform:translateX(-100%);animation:hrx-sweep 7s ease-in-out 2s infinite}
-.hrx-ribbon b{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a1800;
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.hrx-ribbon .rb-main{font-weight:800;letter-spacing:.01em}
-.hrx-ribbon .rb-sub{opacity:.85;white-space:nowrap}
-.hrx-ribbon .rb-cd{font-variant-numeric:tabular-nums;color:var(--gold-2);white-space:nowrap;font-weight:800}
-.hrx-ribbon .rb-go{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:800;white-space:nowrap}
-.hrx-ribbon .rb-go svg{flex:none}
-.hrx-ribbon-x{position:absolute;top:50%;right:12px;transform:translateY(-50%);
-  width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);
-  color:#fff;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.hrx-ribbon-x:hover{background:var(--gold);color:#2a1800}
-@media(max-width:760px){.hrx-ribbon .rb-sub{display:none}}
-@media(max-width:520px){.hrx-ribbon .rb-go span,.hrx-ribbon .rb-cd{display:none}}
-
-/* ── Feature hero ── */
-.hrx-hero{position:relative;overflow:hidden;isolation:isolate;
-  background:radial-gradient(130% 95% at 50% -12%,#143a73 0%,var(--navy) 40%,var(--night) 100%);
-  padding:clamp(28px,5vw,62px) 0 clamp(32px,5vw,66px)}
-.hrx-curtain{position:absolute;top:0;bottom:0;width:min(15vw,140px);z-index:0;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#082f86 0,#2f84f0 15px,#082f86 30px);opacity:.5}
-.hrx-curtain::after{content:'';position:absolute;inset:0}
-.hrx-curtain.l{left:0}
-.hrx-curtain.l::after{background:linear-gradient(90deg,rgba(2,6,20,.55),transparent)}
-.hrx-curtain.r{right:0;transform:scaleX(-1)}
-.hrx-curtain.r::after{background:linear-gradient(90deg,rgba(2,6,20,.55),transparent)}
-.hrx-lights{position:absolute;top:0;left:0;right:0;height:26px;z-index:1;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,216,120,.95) 0 2.4px,transparent 3px) 6px 9px/38px 38px repeat-x;
-  filter:drop-shadow(0 0 4px rgba(255,201,90,.9));opacity:.9}
-.hrx-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.hrx-snow i{position:absolute;top:-12px;width:var(--s,3px);height:var(--s,3px);border-radius:50%;
-  background:#fff;opacity:0;filter:blur(.2px);animation:hrx-fall var(--t,9s) linear var(--dl,0s) infinite}
-.hrx-wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,34px);position:relative;z-index:2}
-.hrx-card{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(22px,4vw,50px);align-items:center;
-  text-decoration:none;color:inherit;
-  background:linear-gradient(180deg,rgba(14,38,82,.74),rgba(6,15,38,.74));
-  border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,46px);
-  box-shadow:0 44px 96px -44px rgba(0,0,0,.85);backdrop-filter:blur(3px);
-  transition:transform .4s var(--ease),box-shadow .4s}
-.hrx-card:hover{transform:translateY(-4px);box-shadow:0 56px 120px -44px rgba(0,0,0,.92)}
-.hrx-kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--text);
-  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);
-  padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
-.hrx-title{font-family:var(--display);font-weight:800;line-height:.9;letter-spacing:-.02em;
-  font-size:clamp(40px,6.6vw,84px);text-transform:uppercase;margin:.2em 0 .14em}
-.hrx-title .g{display:block;background:linear-gradient(180deg,#ffe49a,#f5a623);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 14px rgba(245,176,42,.35))}
-.hrx-title .w{display:block;color:#fff;text-shadow:0 2px 26px rgba(120,180,255,.5)}
-.hrx-tag{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.1vw,22px);
-  color:var(--ice);max-width:32ch;line-height:1.4}
-.hrx-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
-.hrx-meta span{display:inline-flex;align-items:center;font:600 13px/1 var(--text);color:var(--cream);
-  padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045)}
-.hrx-cd{display:flex;gap:10px;margin:20px 0 24px}
-.hrx-cd div{min-width:60px;text-align:center;padding:10px 6px;border-radius:14px;
-  background:rgba(8,26,62,.6);border:1px solid var(--line)}
-.hrx-cd b{display:block;font:800 26px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
-.hrx-cd small{display:block;margin-top:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:.82}
-.hrx-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a1800;
-  font:800 15.5px/1 var(--text);text-decoration:none;
-  box-shadow:0 16px 36px -14px rgba(245,176,42,.7);transition:transform .25s var(--spring)}
-.hrx-btn svg{transition:transform .25s var(--spring)}
-.hrx-card:hover .hrx-btn{transform:translateY(-2px)}
-.hrx-card:hover .hrx-btn svg{transform:translateX(4px)}
-.hrx-poster{position:relative}
-.hrx-poster img{width:100%;height:auto;display:block;border-radius:18px;
-  border:1px solid rgba(255,255,255,.1);box-shadow:0 32px 64px -26px rgba(0,0,0,.85)}
-.hrx-poster::after{content:'';position:absolute;inset:-2px;border-radius:20px;pointer-events:none;
-  box-shadow:0 0 50px 2px rgba(245,176,42,.18) inset}
-@media(max-width:820px){.hrx-card{grid-template-columns:1fr}.hrx-poster{order:-1;max-width:480px;margin:0 auto}}
-
-/* reveal (only armed once JS runs, so no-JS still shows content) */
-.hrx.js [data-hrx-r]{opacity:0;transform:translateY(18px);
-  transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.hrx.js [data-hrx-r].in{opacity:1;transform:none}
-
-@keyframes hrx-sweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
-@keyframes hrx-fall{0%{transform:translateY(-12px) translateX(0);opacity:0}
-  10%{opacity:.9}90%{opacity:.55}100%{transform:translateY(112%) translateX(var(--dx,0));opacity:0}}
-@media(prefers-reduced-motion:reduce){
-  .hrx *,.hrx *::before,.hrx *::after{animation:none!important;transition:none!important}
-  .hrx.js [data-hrx-r]{opacity:1;transform:none}
-}
-</style>
-<!-- Yet Hope Remains · slim top ribbon -->
-<div class="hrx" id="hrx-ribbon-wrap">
-  <div class="hrx-ribbon-wrap">
-    <a class="hrx-ribbon" href="hope-remains.html">
-      <b>&#10022; Christmas Production</b>
-      <span class="rb-main">Yet Hope Remains</span>
-      <span class="rb-sub">&middot; Sun 20 Dec &middot; 1 PM &middot; Erdington</span>
-      <span class="rb-cd"><span data-hc="short">20 Dec</span> to go</span>
-      <span class="rb-go"><span>Discover the story</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-    <button class="hrx-ribbon-x" type="button" id="hrxRibbonX" aria-label="Hide this announcement">&times;</button>
-  </div>
-</div>
 <!-- KP2 redesign: Crossover ribbon -->
 <div class="kp2r">
 <div class="ribbon-wrap">
@@ -913,7 +951,21 @@ div.kp2r{overflow-x:clip}
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-506"><a href="https://kharis.org/giving/"><span class="ui-menu-item-wrapper">Giving</span></a></li>
 <li class="menu-item kp2r"><a class="nav-x" href="/New Year's Page/index.html"><i aria-hidden="true"></i>Crossover 2027</a></li>
 </ul></div><div class="uicore-uicore-extra"></div>        </div>
-                        </nav>
+                        <!-- Phone menu: same links as the desktop bar. 🎨 CUSTOMIZE: keep the two in step. -->
+<div class="kp2r mnav">
+  <button class="mnav-b" type="button" id="mnavB" aria-expanded="false" aria-controls="mnavP">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>
+    Menu</button>
+  <div class="mnav-p" id="mnavP" hidden>
+    <a href="/Index.html" aria-current="page">Home</a>
+    <a href="https://kharis.org/messages/">Messages</a>
+    <a href="https://kharis.org/about-us/">About Us</a>
+    <a href="https://kharis.org/kp2/">KP2</a>
+    <a href="https://kharis.org/giving/">Giving</a>
+    <a href="/New Year's Page/index.html">Crossover 2027</a>
+  </div>
+</div>
+</nav>
 
             </div>
                     </div><!-- #wrapper-navbar end -->
@@ -925,149 +977,120 @@ div.kp2r{overflow-x:clip}
             <div class="entry-content">
                 		<div data-elementor-type="wp-page" data-elementor-id="76" class="elementor elementor-76">
 						
-					<section class="has-ui-fluid-gradient elementor-section elementor-top-section elementor-element elementor-element-a5c5a7f 
-					 ui-fluid-animation-1 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
-					 data-id="a5c5a7f" data-element_type="section" 
-					 data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;section_parallax_on&quot;:&quot;yes&quot;,&quot;section_parallax_x_value&quot;
-						:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;section_parallax_value&quot;:{&quot;unit&quot;
-							:&quot;px&quot;,&quot;size&quot;:-200,&quot;sizes&quot;:[]}}" style="background-repeat: no-repeat; background-position-y: calc(114.677px); 
-							background-size: 1743px 1157px;"><div class="ui-fluid-gradient-wrapper">
-					<div class="ui-fluid-gradient"></div>
-				</div>
-							<div class="elementor-background-overlay"></div>
-							<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-4adf404 animated fadeIn" data-id="4adf404" data-element_type="column" data-settings="{&quot;animation&quot;:&quot;fadeIn&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-4e06bf4 elementor-widget elementor-widget-heading" data-id="4e06bf4" data-element_type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">WELCOME TO KHARIS PHASE 2 BIRMINGHAM</h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-52f5fca elementor-widget elementor-widget-heading" data-id="52f5fca" data-element_type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h3 class="elementor-heading-title elementor-size-default">CHANGING THE WORLD WITH A TOUCH OF HIS GRACE </h3>				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-5142d87 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="5142d87" data-element_type="section">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-205076e" data-id="205076e" data-element_type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-f7d2775 elementor-widget elementor-widget-image" data-id="f7d2775" data-element_type="widget" data-widget_type="image.default">
-				<div class="elementor-widget-container">
-				</div>
-				<div class="elementor-element elementor-element-a42dd77 elementor-widget elementor-widget-text-editor" data-id="a42dd77" data-element_type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-																</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		
-		<br>
-		</section>
-	
-	
-<video id="myVideo" autoplay muted loop playsinline preload="auto" controls width="250"
- style="padding: 0px 40px 0px 40px; animation: fade-up 0.9s; filter: drop-shadow(10px 10px 6px rgba(117, 12, 131, 0.8)) saturate(1.45) contrast(1.12) brightness(0.97);">
-  <source src="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4" type="video/mp4" />
+<!-- ════ HERO + WHO WE ARE (ported from demos/on-fire-homepage, 26 Dec 2026) ════
+     The welcome film is the header picture. The two hero lines are the site's own. -->
+<div class="kp2r">
+<section class="fx-hero" id="fxHero" aria-labelledby="fxTitle">
+  <video class="fx-vid" id="fxVid" autoplay muted loop playsinline preload="auto"
+         poster="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 19.49.51 (1).jpeg"
+         aria-label="KP2 Birmingham welcome film: young people worshipping at a Sunday service">
+    <source src="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4" type="video/mp4">
+  </video>
+  <div class="fx-shade" aria-hidden="true"></div>
 
-  <source src="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4" type="video/mp4" />
-
-  Download the
-  <a href="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4">WEBM</a>
-  or
-  <a href="https://KP2-Website-PZ.b-cdn.net/media/Welcome-web-720.mp4">MP4</a>
-  
-</video>
-<br>	
-         <br>
-      <br>
-    
-       
-    
-<!-- ════ Yet Hope Remains — FEATURED Christmas production (forefront announcement · demo) ════ -->
-<div class="hrx" id="hrx-feature">
-  <section class="hrx-hero" aria-label="Yet Hope Remains — a special Christmas production">
-    <span class="hrx-curtain l" aria-hidden="true"></span>
-    <span class="hrx-curtain r" aria-hidden="true"></span>
-    <span class="hrx-lights" aria-hidden="true"></span>
-    <span class="hrx-snow" id="hrxSnow" aria-hidden="true"></span>
-    <div class="hrx-wrap">
-      <a class="hrx-card" href="hope-remains.html" data-hrx-r aria-label="Yet Hope Remains — read about the production">
-        <div class="hrx-copy">
-          <span class="hrx-kicker">&#10052; A Special Christmas Production &#10052;</span>
-          <h2 class="hrx-title"><span class="g">Yet Hope</span><span class="w">Remains</span></h2>
-          <p class="hrx-tag">Three strangers. Three roads. One Light that makes them whole.</p>
-          <div class="hrx-meta">
-            <span>Sun 20 Dec 2026</span>
-            <span>1 PM</span>
-            <span>Erdington Methodist Church</span>
-          </div>
-          <div class="hrx-cd" role="timer" aria-label="Countdown to Yet Hope Remains">
-            <div><b data-hc="d">00</b><small>Days</small></div>
-            <div><b data-hc="h">00</b><small>Hrs</small></div>
-            <div><b data-hc="m">00</b><small>Min</small></div>
-            <div><b data-hc="s">00</b><small>Sec</small></div>
-          </div>
-          <span class="hrx-btn">Discover the story
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-        <div class="hrx-poster">
-          <!-- 🎨 CUSTOMIZE: swap for the latest poster artwork if it changes -->
-          <img loading="lazy" src="assets/Christmas-Production2026.jpeg" alt="Yet Hope Remains — a special Christmas production by KP2 Birmingham, Sunday 20 December 2026, 1 PM, Erdington Methodist Church, Birmingham B23 6TX">
-        </div>
-      </a>
+  <div class="wrap fx-in">
+    <div class="fx-copy">
+      <h1 class="fx-title" id="fxTitle">
+        <span class="fx-who">Welcome to Kharis Phase 2 Birmingham</span>
+        <span class="fx-big">Changing the world with a touch of <em>His&nbsp;grace</em></span>
+      </h1>
+      <!-- 🎨 CUSTOMIZE: placeholder line, Musa to finalise -->
+      <p class="fx-lead">We preach the word, we teach it, we live it and we pass it on.</p>
+      <div class="fx-cta">
+        <a class="btn btn-gold" href="#this-week">Come this Sunday
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn-ghost" type="button" id="fxFilm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Watch the film with sound</button>
+      </div>
     </div>
-  </section>
+
+    <ul class="fx-facts" aria-label="When we meet">
+      <li><b>Sundays, 1 PM</b><span>Erdington Methodist Church, B23&nbsp;6TX</span></li>
+      <li><b>Wednesdays, 6:30 PM</b><span>Midweek at St Chad&rsquo;s Church Centre, B24&nbsp;8HA</span></li>
+      <li><b>Tuesdays</b><span>Fellowships across the West Midlands</span></li>
+    </ul>
+  </div>
+
+  <div class="fx-ctrl">
+    <button type="button" class="fx-exit" id="fxExit">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      Mute and close film</button>
+    <button type="button" class="fx-pause" id="fxPause" aria-label="Pause the moving background">
+      <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- The one moving strip: the five solas. The script adds the copies that make it loop.
+     🎨 CUSTOMIZE: change the lines here. -->
+<div class="fx-tape">
+  <div class="fx-run">
+    <span class="fx-set">
+      <span>Scripture alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+      <span>Grace alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+      <span>Faith alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+      <span>Christ alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+      <span>To the glory of God alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    </span>
+  </div>
 </div>
-<script id="hrx-js">
-(function(){
-  'use strict';
-  var root=document.getElementById('hrx-feature');
-  if(root)root.classList.add('js');
-  /* Countdown → Sunday 20 December 2026, 1 PM UK (UTC+0 in winter) */
-  var TARGET=Date.UTC(2026,11,20,13,0,0);
-  function pad(n){return String(n).padStart(2,'0');}
-  function tick(){
-    var t=Math.max(0,Math.floor((TARGET-Date.now())/1000));
-    var d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
-    var map={d:d,h:h,m:m,s:s};
-    [].forEach.call(document.querySelectorAll('.hrx [data-hc]'),function(el){
-      var k=el.getAttribute('data-hc'),txt;
-      if(k==='short'){txt=t?(d+'d '+pad(h)+'h '+pad(m)+'m'):'Today!';}
-      else{txt=(k==='d')?String(d):pad(map[k]);}
-      if(el.textContent!==txt)el.textContent=txt;
-    });
-  }
-  tick();setInterval(tick,1000);
-  /* Gentle snowfall */
-  var snow=document.getElementById('hrxSnow');
-  if(snow&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(var i=0;i<26;i++){
-      var f=document.createElement('i');
-      f.style.left=(Math.random()*100).toFixed(1)+'%';
-      f.style.setProperty('--s',(2+Math.random()*4).toFixed(1)+'px');
-      f.style.setProperty('--t',(7+Math.random()*9).toFixed(1)+'s');
-      f.style.setProperty('--dl','-'+(Math.random()*12).toFixed(1)+'s');
-      f.style.setProperty('--dx',(Math.random()*60-30).toFixed(0)+'px');
-      snow.appendChild(f);
-    }
-  }
-  /* Reveal on scroll */
-  var card=root?root.querySelector('[data-hrx-r]'):null;
-  if(card){
-    if('IntersectionObserver'in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
-      io.observe(card);
-    }else card.classList.add('in');
-  }
-  /* Dismiss ribbon */
-  var x=document.getElementById('hrxRibbonX');
-  if(x)x.addEventListener('click',function(){var w=document.getElementById('hrx-ribbon-wrap');if(w)w.style.display='none';});
-})();
-</script>
+
+<!-- ░░ WHO WE ARE · the word ░░
+     🎨 CUSTOMIZE: placeholder copy for Musa to finalise. The verses are quoted from the NKJV. -->
+<section class="sec fx-why" aria-labelledby="fxWhy">
+  <div class="wrap">
+    <div class="fx-why-head" data-r>
+      <h2 class="h2" id="fxWhy">From the praise to the preaching, <em>it&rsquo;s all the&nbsp;word.</em></h2>
+    </div>
+
+    <div class="fx-rows">
+      <article class="fx-row" data-r>
+        <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/Cong-photo1.jpg" alt="A preacher speaking to a full Sunday congregation at Erdington Methodist Church" style="object-position:50% 40%"></figure>
+        <div class="fx-say">
+          <h3>We preach&nbsp;it.</h3>
+          <blockquote class="fx-verse"><p>&ldquo;Preach the word! Be ready in season and out of season.&rdquo;</p><cite>2 Timothy 4:2</cite></blockquote>
+        </div>
+      </article>
+
+      <article class="fx-row flip" data-r>
+        <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/623AC66A-7F4B-4603-BDE4-FAA0E5FB7581.jpeg" alt="Members following the teaching with their Bibles open at a midweek service" style="object-position:50% 40%"></figure>
+        <div class="fx-say">
+          <h3>We teach&nbsp;it.</h3>
+          <blockquote class="fx-verse"><p>&ldquo;Let the word of Christ dwell in you richly in all wisdom, teaching and admonishing one another…&rdquo;</p><cite>Colossians 3:16</cite></blockquote>
+          <a class="btn btn-line" href="#fellowships">Find a fellowship near you
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="fx-row" data-r>
+        <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/1000487456.jpg" alt="A young woman praying with her hands pressed together and her eyes closed" style="object-position:50% 30%"></figure>
+        <div class="fx-say">
+          <h3>We live&nbsp;it.</h3>
+          <blockquote class="fx-verse"><p>&ldquo;But be doers of the word, and not hearers only, deceiving yourselves.&rdquo;</p><cite>James 1:22</cite></blockquote>
+        </div>
+      </article>
+
+      <article class="fx-row flip" data-r>
+        <figure class="fx-ph"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/JC2.jpeg" alt="KP2 members in yellow Jesus Campaign T-shirts sharing the gospel on the street" style="object-position:50% 30%"></figure>
+        <div class="fx-say">
+          <h3>We pass&nbsp;it&nbsp;on.</h3>
+          <blockquote class="fx-verse"><p>&ldquo;Go into all the world and preach the gospel to every creature.&rdquo;</p><cite>Mark 16:15</cite></blockquote>
+        </div>
+      </article>
+    </div>
+
+    <div class="fx-close" data-r>
+      <p class="fx-close-line">Let the Bible&nbsp;speak.</p>
+      <a class="btn" href="#this-week">Come this Sunday
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+</div>
+<!-- /HERO + WHO WE ARE -->
+
 <!-- KP2 redesign: Crossover spotlight, Announcements, Weekly Fellowships, Service Highlights -->
 <div class="kp2r">
 <!-- ░░ IDEA 3 · CROSSOVER SPOTLIGHT ░░ -->
@@ -1107,20 +1130,34 @@ div.kp2r{overflow-x:clip}
       <div data-r><span class="eyebrow">Announcements</span><h2 class="h2">This week <em>at KP2</em></h2></div>
       <p class="lead" data-r style="--d:1">Two services, every week. Bring a friend and tap a poster for the details.</p>
     </div>
-    <div class="posters" data-lb="week">
-      <button class="poster wide" type="button" data-tilt data-r data-src="https://KP2-Website-PZ.b-cdn.net/media/Images/1000487444.jpg">
-        <span class="img"><img loading="lazy" src="https://KP2-Website-PZ.b-cdn.net/media/Images/1000487444.jpg" alt="Bring A Soul Sunday with KP2 Birmingham: 15th November 2026, 1 PM, Erdington Methodist Church, Wesley Road, Erdington, Birmingham B23 6TX. Must bring a friend."></span>
-        <span class="cap"><span><strong>Bring A Soul Sunday</strong><span>Sunday 15 Nov · 1 PM · Erdington Methodist Church · bring a friend</span></span><i aria-hidden="true">↗</i></span>
+    <!-- 🎨 CUSTOMIZE: this week's posters. "main" is the big one, "tall" is the portrait one.
+         data-until: the poster disappears after that moment.  data-from: it only appears from that moment. -->
+    <div class="posters wk" id="wkPosters" data-lb="week">
+      <button class="poster main" type="button" data-tilt data-r data-until="2027-01-01T03:00" data-src="/assets/posters/crossover-landscape-2027.jpg">
+        <span class="img"><img loading="lazy" src="/assets/posters/crossover-landscape-2027.jpg" alt="Start 2027 with KP2 Birmingham: New Year&#39;s Eve Service, Thursday 31st December, 9 PM, Erdington Methodist Church, Wesley Road, Erdington, B23 6TX"></span>
+        <span class="cap"><span><strong>New Year&rsquo;s Eve Service</strong><span>Thursday 31 Dec · 9 PM · Erdington Methodist Church</span></span><i aria-hidden="true">↗</i></span>
       </button>
-      <button class="poster" type="button" data-tilt data-r data-src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg">
+      <button class="poster tall" type="button" data-tilt data-r data-src="/assets/posters/midweek-st-chads.jpeg">
+        <span class="img"><img loading="lazy" src="/assets/posters/midweek-st-chads.jpeg" alt="Midweek Service with KP2 Birmingham, Wednesday 6:30 PM. Location change: St Chad&#39;s Church Centre, Stoneyhurst Road, Birmingham B24 8HA"></span>
+        <span class="cap"><span><strong>Midweek Service</strong><span>Wednesdays · 6:30 PM · St Chad&rsquo;s Church Centre</span></span><i aria-hidden="true">↗</i></span>
+      </button>
+      <button class="poster" type="button" data-tilt data-r data-until="2026-12-27T18:00" data-src="/assets/posters/thanksgiving-service-27-dec-2026.jpeg">
+        <span class="img"><img loading="lazy" src="/assets/posters/thanksgiving-service-27-dec-2026.jpeg" alt="Special Thanksgiving Service with KP2 Birmingham: Sunday 27th December, 1 PM, Erdington Methodist Church, Wesley Road, Erdington, B23 6TX"></span>
+        <span class="cap"><span><strong>Special Thanksgiving Service</strong><span>Sunday 27 Dec · 1 PM · Erdington Methodist Church</span></span><i aria-hidden="true">↗</i></span>
+      </button>
+      <button class="poster" type="button" data-tilt data-r data-from="2026-12-27T18:00" data-src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg">
         <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg" alt="Sunday Service with KP2 Birmingham, 1 PM at Erdington Methodist Church, B23 6TX"></span>
         <span class="cap"><span><strong>Sunday Service</strong><span>Sundays · 1 PM · Erdington</span></span><i aria-hidden="true">↗</i></span>
       </button>
-      <button class="poster" type="button" data-tilt data-r data-src="https://KP2-Website-PZ.b-cdn.net/media/Images/New_Midweek_promo2026.jpeg">
-        <span class="img"><img loading="lazy" src="https://KP2-Website-PZ.b-cdn.net/media/Images/New_Midweek_promo2026.jpeg" alt="Midweek Service, every Wednesday 6:30 PM at Sutton Coldfield Grammar School for Girls, B73 5PT"></span>
-        <span class="cap"><span><strong>Midweek Service</strong><span>Wednesdays · 6:30 PM · Sutton Coldfield</span></span><i aria-hidden="true">↗</i></span>
-      </button>
     </div>
+    <script>
+    (function(){
+      var now = new Date(), box = document.getElementById('wkPosters');
+      box.querySelectorAll('[data-until],[data-from]').forEach(function(p){
+        if ((p.dataset.until && now >= new Date(p.dataset.until)) || (p.dataset.from && now < new Date(p.dataset.from))) p.remove();
+      });
+    })();
+    </script>
   </div>
 </section>
 <!-- ░░ FELLOWSHIPS ░░ -->
@@ -1141,12 +1178,15 @@ div.kp2r{overflow-x:clip}
     <button class="fcard" type="button" data-r style="--d:1" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Wolverhampton Promo.jpeg">
       <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Wolverhampton Promo.jpeg" alt="New Breed Fellowship Wolverhampton, every Tuesday 6 PM, All Saints Community Centre, WV2 1EL"></span>
       <strong>Wolverhampton</strong><span>New Breed · Tuesdays 6 PM</span></button>
-    <button class="fcard" type="button" data-r style="--d:2" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg">
+    <button class="fcard" type="button" data-r style="--d:2" data-src="/assets/posters/koc-wolverhampton-university.jpeg">
+      <span class="img"><img loading="lazy" src="/assets/posters/koc-wolverhampton-university.jpeg" alt="Kharis on Campus Wolverhampton, fellowship every Tuesday 6:30 PM, Student Union Cafe, University of Wolverhampton (MD Building)"></span>
+      <strong>Wolverhampton University</strong><span>Kharis on Campus · Tuesdays 6:30 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:3" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg">
       <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg" alt="Kharis on Campus Aston, Tuesday Fellowship 7 PM, Student Union Building, B4 7BX"></span>
       <strong>Aston</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
-    <button class="fcard" type="button" data-r style="--d:3" data-src="https://kp2-website-pz.b-cdn.net/media/Images/BCU fellowship Promo.jpeg">
-      <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/BCU fellowship Promo.jpeg" alt="Kharis on Campus BCU, Tuesday Fellowship 7 PM, Curzon Building"></span>
-      <strong>BCU</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
+    <button class="fcard" type="button" data-r style="--d:4" data-src="/assets/posters/koc-bcu-room-c387.jpeg">
+      <span class="img"><img loading="lazy" src="/assets/posters/koc-bcu-room-c387.jpeg" alt="Kharis on Campus BCU, fellowship every Tuesday 6 PM, Room C387, Birmingham City University"></span>
+      <strong>BCU</strong><span>Kharis on Campus · Tuesdays 6 PM</span></button>
     <button class="fcard" type="button" data-r style="--d:4" data-src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Coventry Promo.jpeg">
       <span class="img"><img loading="lazy" src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Coventry Promo.jpeg" alt="Kharis on Campus Coventry, Tuesday Fellowship 7 PM, The Hub, CV1 5FB"></span>
       <strong>Coventry</strong><span>Kharis on Campus · Tuesdays 7 PM</span></button>
@@ -1169,7 +1209,7 @@ div.kp2r{overflow-x:clip}
       <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/7BAB9678-D939-41ED-A7E0-2D7B7A8F85F0.jpg" alt="The congregation holding up their Bibles during a Sunday service"></a>
       <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/5E136202-9AD2-406D-A82A-A7A097D036DC.jpeg" alt="A member smiling and clapping at a midweek service"></a>
       <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/img26.jpeg" alt="The keyboard player smiling during worship"></a>
-      <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/623AC66A-7F4B-4603-BDE4-FAA0E5FB7581.jpeg" alt="Members following the message with their Bibles open"></a>
+      <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/1000487455.jpg" alt="Two members laughing during a service, Bibles in hand"></a>
       <a href="/Gallery-Navigation.html"><img loading="lazy" src="/New Year's Page/KP2 Birmingham Crossover (demo)/assets/media/WhatsApp Image 2026-01-01 at 19.50.20.jpeg" alt="A guitarist playing during the service"></a>
     </div>
   </div>
@@ -1179,72 +1219,24 @@ div.kp2r{overflow-x:clip}
 
  
 
-<section class="elementor-section elementor-top-section 
-			elementor-element elementor-element-48c7d7e elementor-section-boxed 
-			elementor-section-height-default elementor-section-height-default" 
-			data-id="48c7d7e" data-element_type="section" 
-			data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default" style="text-align: center;"> 
-						Departments
-						</h2>		
-							</div>
-							<br>
-<video autoplay muted loop id="myVideo" style="padding: 0px 40px 0px 40px;
- animation: fade-up 0.9s; filter: drop-shadow(10px 10px 6px rgba(117, 12, 131, 0.8));"
- @keyframes fade-up { 
-				    0% {
-				        opacity: 0;
-				        transform: translateY(10px) scale(0.9);
-				    }
-				    100% {
-				        opacity: 1;
-				        transform: translateY(0) scale(1);
-				    }}
-			
-  <video controls width="250">
-  <source src="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4" type="video/mp4" />
-
-  <source src="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4" type="video/mp4" />
-
-  Download the
-  <a href="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4">WEBM</a>
-  or
-  <a href="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4">MP4</a>
-  video.
-</video>
-
-	<div class="elementor-container elementor-column-gap-default">
-		<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3346b06" data-id="3346b06" data-element_type="column">
-			<div class="elementor-widget-wrap elementor-element-populated" style="padding: 0px 10px 0px 10px;">
-				<div class="elementor-element elementor-element-b1e1b9e elementor-widget__width-initial elementor-widget elementor-widget-text-editor"
-				 	data-id="b1e1b9e" data-element_type="widget" data-widget_type="text-editor.default">  
-					<div class="elementor-widget-container">
-						<p><span style="color: #5d6a6a; font-family: &#39;DM Sans&#39; sans-serif; font-size: 18px; text-align: start; 
-							font-style: var(--uicore-typography--p-st,&#39;normal&#39;); font-weight: var(--uicore-typography--p-w,&#39;600&#39;); 
-							letter-spacing: var(--uicore-typography--p-ls,&#39;-0.027em&#39;); text-transform: var(--uicore-typography--p-t,&#39;none&#39;);
-							">There are many ways to get involved in God's house sign up and get involved in his work.</span></p>								
-						</div>
-				</div>
-				   
-				<div class="elementor-element elementor-element-51354fe elementor-align-center 
-				elementor-invisible elementor-widget elementor-widget-button" data-id="51354fe" data-element_type="widget" 
-				data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_animation_delay&quot;:400}" data-widget_type="button.default">
-				<div class="elementor-widget-container">
-				  <div class="elementor-button-wrapper">
-					<a class="elementor-button elementor-button-link elementor-size-md elementor-animation-grow" href="https://forms.office.com/pages/responsepage.aspx?id=ktmX28Fl60WkrVF3jBeQn0ZnhOA_y65Ird2i5PXvhoBUNlFRMENaWFJOUUYyRDVGOFNFV1k2VlhOVy4u&route=shorturl">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text" >Sign Up</span>
-						</span>
-					</a>
-				</div>
-				</div>
-				</div>
-			</div>
-		</div>
-	</div>
-							
-		</section>
+<!-- Departments (moved into the house layout; words unchanged) -->
+<div class="kp2r">
+<section class="sec dept" id="departments">
+  <div class="wrap split">
+    <div class="frame" data-r="left">
+      <video autoplay muted loop playsinline controls preload="metadata" aria-label="KP2 Birmingham departments video">
+        <source src="https://kp2-website-pz.b-cdn.net/media/KP2 Birmingham Department video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="copy" data-r="right">
+      <h2 class="h2">Departments</h2>
+      <p class="lead">There are many ways to get involved in God's house sign up and get involved in his work.</p>
+      <a class="btn" href="https://forms.office.com/pages/responsepage.aspx?id=ktmX28Fl60WkrVF3jBeQn0ZnhOA_y65Ird2i5PXvhoBUNlFRMENaWFJOUUYyRDVGOFNFV1k2VlhOVy4u&route=shorturl">Sign Up
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+</div>
 		
 
 	<!-- KP2 redesign: Latest Messages -->
@@ -1393,7 +1385,7 @@ div.kp2r{overflow-x:clip}
                                 </h3>
                                 
                                 <div class="bdt-ep-advanced-icon-box-description">
-                                    <p>The Bible tells us in Romans 6:3-4: “Or do you not know that as many of us as were baptised into Christ Jesus were baptised into His death? Therefore we were buried with Him through baptism into death, that just as Christ was raised from the dead by the glory of the Father, even so we also should walk in newness of life.”</p>
+                                    <p>The Bible tells us in Romans 6:3-4: “Or do you not know that as many of us as were baptised into Christ Jesus were baptised into His death? Therefore we were buried with Him through baptism into death, that just as Christ was raised from the dead by the glory of the Father, even so we also should walk in newness of life.”</p>
                                 </div>
                                 
                                 <a href="https://forms.office.com/e/5g74jC7KAQ" class="signup-button">Sign Up for Baptism</a>
@@ -1680,22 +1672,22 @@ Giving tithes and offerings are biblical principles and part of our worship. In 
 							<span class="elementor-grid-item" role="listitem">
 					<a class="elementor-icon elementor-social-icon elementor-social-icon-youtube elementor-repeater-item-442e464" href="https://www.youtube.com/user/KharisMinistries" target="_blank">
 						<span class="elementor-screen-only">Youtube</span>
-						<i class="fab fa-youtube"></i>					</a>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.3V8.7l5.8 3.3z"/></svg>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
 					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-230361b" href="https://www.facebook.com/KharisMinistries" target="_blank">
 						<span class="elementor-screen-only">Facebook</span>
-						<i class="fab fa-facebook"></i>					</a>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.2-1.3 1.5-1.3H18V1.6h-3.6C10.800 1.600 9.500 3.400 9.500 6.300v2.200H7v3.700h2.500v10.200H14V12.200h3.200l.5-3.700z"/></svg>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
 					<a class="elementor-icon elementor-social-icon elementor-social-icon-twitter elementor-repeater-item-470e71d" href="https://twitter.com/KharisChurch" target="_blank">
 						<span class="elementor-screen-only">Twitter</span>
-						<i class="fab fa-twitter"></i>					</a>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 4.9c-.8.4-1.700.6-2.600.8a4.500 4.500 0 0 0 2-2.500c-.9.5-1.900.9-2.900 1.100a4.500 4.500 0 0 0-7.700 4.100A12.900 12.900 0 0 1 2.500 3.700a4.500 4.500 0 0 0 1.400 6.100c-.7 0-1.400-.2-2.100-.6v.1a4.500 4.500 0 0 0 3.700 4.400 4.600 4.600 0 0 1-2 .1 4.500 4.500 0 0 0 4.200 3.200A9.100 9.100 0 0 1 1 18.900a12.800 12.800 0 0 0 6.900 2c8.300 0 12.900-6.900 12.900-12.900v-.6c.9-.6 1.600-1.400 2.200-2.500z"/></svg>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
 					<a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-b4a0599" href="https://www.instagram.com/kharischurch/" target="_blank">
 						<span class="elementor-screen-only">Instagram</span>
-						<i class="fab fa-instagram"></i>					</a>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r=".7" fill="currentColor"/></svg>					</a>
 				</span>
 					</div>
 						</div>
@@ -2128,6 +2120,61 @@ var sbyOptions = {"isAdmin":"","adminAjaxUrl":"https:\/\/kharis.org\/wp-admin\/a
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') move(-1); else if (e.key === 'ArrowRight') move(1);
   });
+})();
+</script>
+<script id="mnav-js">
+/* Phone menu */
+(function(){
+  var b = document.getElementById('mnavB'), p = document.getElementById('mnavP');
+  function set(open){ p.hidden = !open; b.setAttribute('aria-expanded', open); }
+  b.addEventListener('click', function(){ set(p.hidden); });
+  document.addEventListener('click', function(e){ if (!p.hidden && !e.target.closest('.mnav')) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
+})();
+</script>
+<script id="fx-js">
+/* Hero film controls + tape loop */
+(function(){
+  'use strict';
+  var hero = document.getElementById('fxHero'); if (!hero) return;
+  var vid = document.getElementById('fxVid'), pauseBtn = document.getElementById('fxPause'),
+      filmBtn = document.getElementById('fxFilm'), exitBtn = document.getElementById('fxExit');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The button follows what the film is really doing (autoplay can be refused). */
+  function sync(){
+    var p = vid.paused;
+    hero.classList.toggle('paused', p);
+    pauseBtn.setAttribute('aria-label', p ? 'Play the moving background' : 'Pause the moving background');
+  }
+  vid.addEventListener('play', sync); vid.addEventListener('pause', sync); sync();
+  function setPaused(p){
+    if (p) vid.pause(); else { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  }
+  /* Reduced motion: the film waits on its poster until someone presses play. */
+  if (calm) { vid.removeAttribute('autoplay'); setPaused(true); }
+  pauseBtn.addEventListener('click', function(){ setPaused(!vid.paused); });
+
+  function film(on){
+    hero.classList.toggle('film', on);
+    vid.muted = !on;
+    if (on) { vid.currentTime = 0; setPaused(false); exitBtn.focus(); }
+    else { if (calm) setPaused(true); filmBtn.focus(); }
+  }
+  filmBtn.addEventListener('click', function(){ film(true); });
+  exitBtn.addEventListener('click', function(){ film(false); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && hero.classList.contains('film')) film(false); });
+  /* Scrolling away from the film puts the sound back off. */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (!e.isIntersecting && hero.classList.contains('film')) { hero.classList.remove('film'); vid.muted = true; } });
+    }, { threshold: 0.25 }).observe(hero);
+  }
+
+  /* Tape: copies of the line make the loop seamless on any screen width.
+     Screen readers hear it once. */
+  var run = document.querySelector('.fx-run'), set = run && run.firstElementChild;
+  if (set && !calm) for (var i = 0; i < 3; i++) { var c = set.cloneNode(true); c.setAttribute('aria-hidden', 'true'); run.appendChild(c); }
 })();
 </script>
 </body></html>

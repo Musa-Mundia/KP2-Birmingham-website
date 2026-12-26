@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The bunny CDN refuses image requests carrying an unapproved Referer (e.g. a local
+     preview on 127.0.0.1). Sending no Referer keeps CDN photos loading everywhere. -->
+<meta name="referrer" content="no-referrer">
+<title>KP2 Birmingham — crossover-first homepage (demo)</title>
+<meta name="description" content="Kharis Phase 2 Birmingham. Sundays 1 PM in Erdington, midweek Wednesdays 6:30 PM in Sutton Coldfield. Crossover service New Year's Eve, 9 PM, free entry.">
+<meta name="theme-color" content="#16031C">
+<link rel="icon" type="image/png" href="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kp2-website-pz.b-cdn.net">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   KP2 BIRMINGHAM — crossover-first homepage (demo)
+   --------------------------------------------------------------------------
+   House tokens are unchanged from Redesign-Demo/index.html. Nothing new was
+   invented; what changed is WHERE the weight sits and HOW MUCH moves.
+
+   The concept: the service is at 9 PM on the last night of the year, so the
+   page itself crosses over. It opens on night ground with one light on the
+   horizon and ends in daylight. That is the world carrying the page, not a
+   decoration sitting on top of a neutral template.
+
+   The one authored moment is the countdown. Nothing else animates.
+   ========================================================================== */
+:root{
+  --purple:#750C83; --purple-600:#5A0A68; --plum:#2A0633; --night:#16031C;
+  --violet:#A93BC0; --lilac:#F6ECF8; --mist:#FBF7FC;
+  --pink:#FF3E8A; --orange:#FF8A1F; --gold:#FFC93C;
+  --ink:#1D1027; --body:#4B4257; --line:rgba(117,12,131,.14);
+
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+
+  --r-lg:28px; --r-md:18px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 24px 60px -24px rgba(42,6,51,.45);
+
+  /* text that sits ON the night ground — tinted from the ground's own hue,
+     never grey (craft floor: "On colored surfaces, tint secondary text from
+     that hue or foreground; never gray") */
+  --on-night:#F4ECF6;
+  --on-night-soft:#C9B4D2;   /* 7.4:1 on --night */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0; background:var(--mist); color:var(--ink);
+  font-family:var(--text); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Focus rings are GROUND-SCOPED, because no single colour clears 3:1 on both.
+   Measured: gold #FFC93C is 1.45:1 on --mist and 1.34:1 on --lilac (fails), but
+   12.85:1 on --night. Purple #750C83 is 9.27:1 on --mist but 2.01:1 on --night.
+   So: purple is the default (most of the page is light); dark regions override. */
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:10px}
+.hero :focus-visible,
+.evidence :focus-visible,
+.foot :focus-visible,
+.demobar :focus-visible{outline-color:var(--gold)}
+
+/* Browser surfaces themed from the palette rather than left at defaults. */
+::selection{background:var(--gold);color:var(--ink)}
+html{accent-color:var(--purple);caret-color:var(--purple)}
+
+/* ---- buttons ------------------------------------------------------------
+   Elevation is declared ONCE: a fill, or an inset rule. Never a border under
+   a wide soft shadow. No sweep, no shine, no lift-on-hover theatre — the
+   hover is a colour step, which is all a button needs to read as live. */
+.btn{
+  --bg:var(--purple); --fg:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:0 28px;border-radius:999px;border:0;
+  background:var(--bg);color:var(--fg);
+  font:700 16px/1 var(--text);text-decoration:none;cursor:pointer;
+  transition:background-color .2s var(--ease);
+}
+.btn:hover{--bg:var(--purple-600)}
+.btn-gold{--bg:var(--gold);--fg:var(--ink)}
+.btn-gold:hover{--bg:#F5B81F}
+.btn-quiet{--bg:transparent;--fg:var(--on-night);box-shadow:inset 0 0 0 1.5px rgba(244,236,246,.38)}
+.btn-quiet:hover{--bg:rgba(244,236,246,.1)}
+.btn-line{--bg:transparent;--fg:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
+.btn-line:hover{--bg:var(--purple);--fg:#fff}
+
+.sec{padding:clamp(72px,9vw,120px) 0}
+.h2{font-size:clamp(34px,5.4vw,64px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;color:var(--purple)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--body);max-width:58ch}
+
+/* ==========================================================================
+   DEMO BAR — not part of the design; it exists so the seasonal takeover can
+   be switched off and compared. In production this is a date check, not a
+   button: after 1 Jan the hero reverts on its own.
+   ========================================================================== */
+.demobar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  padding:10px 20px;background:var(--ink);color:#EDE6F2;
+  font:500 13px/1.4 var(--text);
+}
+.demobar strong{font-weight:700;color:var(--gold)}
+.demobar button{
+  margin-left:auto;min-height:34px;padding:0 14px;border-radius:999px;border:0;
+  background:rgba(255,255,255,.14);color:#fff;
+  font:700 13px/1 var(--text);cursor:pointer;transition:background-color .2s var(--ease);
+}
+.demobar button:hover{background:rgba(255,255,255,.26)}
+
+/* ==========================================================================
+   NAV — sits on the night ground, so it has no bar of its own.
+   ========================================================================== */
+.nav{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-night)}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:800 18px/1 var(--display);letter-spacing:-.02em;display:block}
+.brand span{font:500 12.5px/1 var(--text);color:var(--on-night-soft);letter-spacing:.04em}
+.navlinks{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.navlinks a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
+  font:500 15px/1 var(--text);color:var(--on-night-soft);text-decoration:none;
+  transition:color .2s var(--ease),background-color .2s var(--ease);
+}
+.navlinks a:hover{color:var(--on-night);background:rgba(244,236,246,.1)}
+.navlinks a[aria-current]{color:var(--on-night);font-weight:700}
+
+/* ==========================================================================
+   THE HERO — night ground, one light on the horizon.
+
+   Deliberately NOT the split hero (copy left / picture right / badge row
+   under) and NOT a centred headline over a row of cards. The headline sits
+   low and large against open sky; the light rises behind it from the bottom
+   edge, because that is what the page is about.
+   ========================================================================== */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--night);color:var(--on-night);
+  min-height:min(100svh,920px);
+  display:flex;flex-direction:column;
+}
+/* The dawn. A real light source: it has a position, a direction and a falloff,
+   so it reads as light rather than as a coloured halo. */
+.hero::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:50%;bottom:-58%;width:150%;aspect-ratio:2/1;translate:-50% 0;
+  background:radial-gradient(closest-side,
+    rgba(255,201,60,.50) 0%,
+    rgba(169,59,192,.34) 42%,
+    rgba(117,12,131,.16) 66%,
+    transparent 100%);
+}
+/* A second, tighter core so the horizon has an edge instead of fading to mush. */
+.hero::after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:50%;bottom:-12%;width:76%;aspect-ratio:3/1;translate:-50% 0;
+  background:radial-gradient(closest-side,rgba(255,201,60,.34),transparent 100%);
+}
+.hero-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,6vw,72px)}
+
+.hero h1{
+  font-size:clamp(52px,10.5vw,148px);
+  line-height:.86;letter-spacing:-.045em;
+  max-width:14ch;
+}
+.hero h1 em{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  letter-spacing:-.02em;color:var(--gold);
+}
+/* One set line of fact, directly under the headline. Not a badge row, not
+   chips — a stranger reads date, time and place as a sentence. */
+.hero-fact{
+  margin-top:clamp(20px,2.6vw,30px);
+  font:500 clamp(16px,1.8vw,21px)/1.45 var(--text);
+  color:var(--on-night);max-width:46ch;
+}
+.hero-fact b{font-weight:700}
+.hero-fact .free{color:var(--gold);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,36px)}
+
+/* ---- the countdown: the page's single authored moment -------------------
+   One line of tabular figures, not four bordered tiles. The figures roll;
+   nothing floats, shakes, tilts or shines. */
+.cd{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:clamp(14px,2.4vw,34px);
+  margin-top:clamp(28px,3.4vw,44px);
+  padding-top:clamp(22px,2.6vw,30px);
+  border-top:1px solid rgba(244,236,246,.2);
+}
+.cd-unit{display:flex;flex-direction:column;gap:6px}
+.cd-num{
+  font:800 clamp(38px,6.4vw,76px)/1 var(--display);
+  letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+  color:var(--on-night);
+  display:flex;overflow:hidden;height:1em;
+}
+.cd-num span{display:block}
+.cd-lbl{
+  font:700 clamp(11px,1.1vw,13px)/1 var(--text);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--on-night-soft);
+}
+.cd-note{
+  align-self:baseline;max-width:22ch;
+  font:500 clamp(14px,1.3vw,16px)/1.45 var(--text);color:var(--on-night-soft);
+}
+/* The roll. Entire motion budget for the page. */
+@keyframes rollIn{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes rollOut{to{transform:translateY(100%)}}
+.cd-num .in{animation:rollIn .42s var(--ease) both}
+.cd-num .out{position:absolute;animation:rollOut .42s var(--ease) both}
+.cd-digit{position:relative;display:inline-block}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ==========================================================================
+   DAYBREAK — the page crosses over. Night ground ends, daylight begins, and
+   the first thing a stranger reads in the light is what KP2 actually is.
+   ========================================================================== */
+.whatis{background:var(--mist);padding:clamp(56px,7vw,92px) 0}
+.whatis-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.whatis h2{font-size:clamp(30px,4.2vw,50px)}
+.whatis h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--purple)}
+.whatis .lead{margin-top:18px}
+
+/* The weekly rhythm. Two services + fellowships — three rows of DIFFERENT
+   weight, not three identical cards. Proximity does the grouping; there is
+   no box around each one. */
+.when{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.when-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:4px 20px;
+  padding:20px 4px;text-decoration:none;
+  border-top:1px solid var(--line);
+  transition:background-color .2s var(--ease);
+}
+.when-row:last-child{border-bottom:1px solid var(--line)}
+.when-row:hover{background:var(--lilac)}
+.when-day{
+  font:800 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--purple);min-width:4.2em;
+}
+.when-what{display:flex;flex-direction:column;gap:3px;min-width:0}
+.when-what b{font:700 19px/1.25 var(--display);letter-spacing:-.02em}
+.when-what span{font-size:15.5px;color:var(--body)}
+.when-time{font:700 17px/1 var(--text);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ==========================================================================
+   THIS WEEK — the two real posters. Asymmetric on purpose: Sunday is the
+   front door, so it is larger. Equal cards would say they are equally
+   important, which is not true.
+   ========================================================================== */
+.posters{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px)}
+.poster{
+  position:relative;display:block;border-radius:var(--r-lg);overflow:hidden;
+  text-decoration:none;background:var(--lilac);
+  box-shadow:var(--shadow);
+}
+.poster img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.poster-cap{
+  position:absolute;inset:auto 0 0 0;padding:28px 24px 22px;color:#fff;
+  background:linear-gradient(to top,rgba(22,3,28,.92),rgba(22,3,28,.62) 42%,transparent);
+}
+.poster-cap b{display:block;font:800 clamp(20px,2.2vw,27px)/1.15 var(--display);letter-spacing:-.02em}
+.poster-cap span{display:block;margin-top:6px;font-size:15.5px;color:#E6D9EC}
+
+/* ==========================================================================
+   EVIDENCE — real faces. The claim that lives are changing has to be shown,
+   not asserted, so the photographs are the section.
+   ========================================================================== */
+.evidence{background:var(--plum);color:#fff;padding:clamp(72px,9vw,120px) 0}
+.evidence .h2 em{color:var(--gold)}
+.evidence .lead{color:rgba(255,255,255,.80)}
+.ev-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-bottom:clamp(32px,4vw,52px)}
+.ev-head>div{display:flex;flex-direction:column;gap:16px}
+.ev-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.ev-strip figure{margin:0;border-radius:var(--r-md);overflow:hidden;background:rgba(255,255,255,.07)}
+.ev-strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ev-strip figure:nth-child(2){margin-top:clamp(16px,2.4vw,34px)}
+.ev-strip figure:nth-child(4){margin-top:clamp(16px,2.4vw,34px)}
+
+/* ==========================================================================
+   NEXT STEP
+   ========================================================================== */
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.verse{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(20px,2.4vw,27px);line-height:1.45;color:var(--purple);
+  max-width:30ch;
+}
+.verse cite{display:block;margin-top:14px;font:700 13px/1 var(--text);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--body)}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.foot{background:var(--night);color:var(--on-night-soft);padding:clamp(48px,6vw,80px) 0 40px;font-size:15.5px}
+.foot a{color:var(--on-night);text-decoration:none;text-underline-offset:3px}
+.foot a:hover{text-decoration:underline}
+.foot-top{display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between;padding-bottom:36px;border-bottom:1px solid rgba(244,236,246,.16)}
+.foot-col{display:flex;flex-direction:column;gap:10px;min-width:180px}
+.foot-col b{font:800 13px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--on-night);margin-bottom:4px}
+.foot-end{padding-top:28px;font-size:14px}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:900px){
+  .whatis-grid,.posters,.step{grid-template-columns:minmax(0,1fr)}
+  .ev-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ev-strip figure:nth-child(2),.ev-strip figure:nth-child(4){margin-top:0}
+  .navlinks{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+}
+@media (max-width:620px){
+  .hero{min-height:auto;padding-bottom:12px}
+  .hero-body{padding-top:48px}
+  .hero h1{max-width:none}
+  .cd{gap:18px 22px}
+  .cd-note{flex-basis:100%;max-width:none}
+}
+/* The takeover switched off: the hero reverts to the evergreen welcome. */
+body.no-xo .hero{background:var(--plum);min-height:auto}
+body.no-xo .hero::before,body.no-xo .hero::after{opacity:.34}
+body.no-xo .xo-only{display:none}
+body.no-xo .evergreen-only{display:block}
+.evergreen-only{display:none}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     DEMO BAR — remove before shipping. In production the takeover is a date
+     check (`new Date() < new Date('2027-01-01T06:00:00Z')`), not a button.
+     ══════════════════════════════════════════════════════════════════════ -->
+<div class="demobar">
+  <span><strong>Demo.</strong> Crossover-first homepage. Real content, house tokens, one animated element (the countdown).</span>
+  <button type="button" id="toggleXo">Switch takeover off</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">
+        <img src="https://kp2-website-pz.b-cdn.net/media/Logo_transparent_noText.png" alt="">
+        <span><b>KP2 Birmingham</b><span>Part of Kharis Church</span></span>
+      </a>
+      <ul class="navlinks">
+        <li><a href="#when" aria-current="page">Visit</a></li>
+        <li><a href="#week">This week</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#step">Next step</a></li>
+        <li><a href="#give">Giving</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="hero-body">
+    <div class="wrap">
+
+      <!-- ===== Crossover takeover ===== -->
+      <div class="xo-only">
+        <h1>Cross over into <em>2027</em></h1>
+
+        <p class="hero-fact">
+          Thursday <b>31 December, 9 PM</b> &middot; Erdington Methodist Church,
+          Birmingham&nbsp;B23&nbsp;6TX. <span class="free">Free entry — come as you are.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="../../New Year's Page/index.html">Save my free spot</a>
+          <a class="btn btn-quiet" href="#when">New here? Start with Sunday</a>
+        </div>
+
+        <!-- The one authored moment -->
+        <div class="cd" id="cd" role="timer" aria-live="off">
+          <div class="cd-unit"><div class="cd-num" data-u="d"></div><div class="cd-lbl">Days</div></div>
+          <div class="cd-unit"><div class="cd-num" data-u="h"></div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-unit"><div class="cd-num" data-u="m"></div><div class="cd-lbl">Minutes</div></div>
+          <div class="cd-unit"><div class="cd-num" data-u="s"></div><div class="cd-lbl">Seconds</div></div>
+          <p class="cd-note" id="cdNote">until we cross over together.</p>
+        </div>
+        <p class="sr" id="cdSr" aria-live="polite"></p>
+      </div>
+
+      <!-- ===== Evergreen hero (takeover off) ===== -->
+      <div class="evergreen-only">
+        <h1>Changing the world with <em>a touch of His grace</em></h1>
+        <p class="hero-fact">
+          Kharis Phase 2 Birmingham. <b>Sundays, 1 PM</b> in Erdington.
+          <span class="free">Everyone is welcome.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#when">Plan your visit</a>
+          <a class="btn btn-quiet" href="#gallery">See what God is doing</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     DAYBREAK — the stranger's five-second answer, in daylight.
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="whatis" id="when">
+  <div class="wrap whatis-grid">
+    <div>
+      <h2>We're a church in <em>north-east Birmingham</em></h2>
+      <p class="lead">
+        Kharis Phase 2 — KP2 — meets every Sunday in Erdington and every Wednesday
+        in Sutton Coldfield. You don't need to know anyone, dress a certain way or
+        believe a certain thing to come. Turn up and sit at the back if you like.
+      </p>
+    </div>
+
+    <div class="when">
+      <a class="when-row" href="#week">
+        <span class="when-day">Sun</span>
+        <span class="when-what"><b>Sunday Service</b><span>Erdington Methodist Church, B23 6TX</span></span>
+        <span class="when-time">1 PM</span>
+      </a>
+      <a class="when-row" href="#week">
+        <span class="when-day">Wed</span>
+        <span class="when-what"><b>Midweek Service</b><span>Sutton Coldfield Grammar School for Girls, B73 5PT</span></span>
+        <span class="when-time">6:30 PM</span>
+      </a>
+      <a class="when-row" href="#week">
+        <span class="when-day">Tue</span>
+        <span class="when-what"><b>Weekly fellowships</b><span>Six groups across the West Midlands</span></span>
+        <span class="when-time">Varies</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     THIS WEEK
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="sec" id="week">
+  <div class="wrap">
+    <div class="ev-head">
+      <div>
+        <h2 class="h2">This week at <em>KP2</em></h2>
+        <p class="lead">Two services, every week. Tap a poster for the details.</p>
+      </div>
+    </div>
+    <div class="posters">
+      <a class="poster" href="#when">
+        <img src="https://kp2-website-pz.b-cdn.net/media/Images/Sunday_Promo_New2026.jpeg"
+             alt="Poster for KP2 Birmingham's Sunday service" loading="lazy" decoding="async">
+        <span class="poster-cap"><b>Sunday Service</b><span>Sundays &middot; 1 PM &middot; Erdington</span></span>
+      </a>
+      <a class="poster" href="#when">
+        <img src="https://kp2-website-pz.b-cdn.net/media/Images/New_Midweek_promoS_2026.jpeg"
+             alt="Poster for KP2 Birmingham's midweek service" loading="lazy" decoding="async">
+        <span class="poster-cap"><b>Midweek Service</b><span>Wednesdays &middot; 6:30 PM &middot; Sutton Coldfield</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EVIDENCE — real faces from real services.
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="evidence" id="gallery">
+  <div class="wrap">
+    <div class="ev-head">
+      <div>
+        <h2 class="h2">See what <em>God is doing</em></h2>
+        <p class="lead">
+          Photographs from every Sunday, midweek and special service. Find
+          yourself, download your favourites, send them to a friend.
+        </p>
+      </div>
+      <a class="btn btn-gold" href="../../Gallery-Navigation.html">Open the gallery</a>
+    </div>
+    <div class="ev-strip">
+      <figure><img src="https://kp2-website-pz.b-cdn.net/media/Images/WhatsApp Image 2025-09-18 at 23.17.36.jpeg" alt="KP2 Birmingham congregation during a Sunday service" loading="lazy" decoding="async"></figure>
+      <figure><img src="https://kp2-website-pz.b-cdn.net/media/Town Fellowship Promo.jpeg" alt="Members of the Town fellowship group together" loading="lazy" decoding="async"></figure>
+      <figure><img src="https://kp2-website-pz.b-cdn.net/media/Images/KOC Aston Promo.jpeg" alt="Kharis on Campus Aston fellowship" loading="lazy" decoding="async"></figure>
+      <figure><img src="https://kp2-website-pz.b-cdn.net/media/Images/BCU fellowship Promo.jpeg" alt="Kharis on Campus BCU fellowship" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     NEXT STEP
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="sec" id="step">
+  <div class="wrap step">
+    <div>
+      <h2 class="h2">Take your <em>next step</em></h2>
+      <p class="lead" style="margin-top:18px">
+        Baptism, membership, serving on a team, or simply telling us you're
+        coming on Sunday so someone can look out for you.
+      </p>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn" href="#step">Plan your first visit</a>
+        <a class="btn btn-line" href="#step">Sign up for baptism</a>
+      </div>
+    </div>
+    <blockquote class="verse">
+      “Therefore, if anyone is in Christ, he is a new creation; old things have
+      passed away; behold, all things have become new.”
+      <cite>2 Corinthians 5:17 &middot; NKJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<footer class="foot" id="give">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-col">
+        <b>Sundays</b>
+        <span>1 PM &middot; Erdington Methodist Church</span>
+        <span>Reservoir Road, Birmingham B23 6TX</span>
+      </div>
+      <div class="foot-col">
+        <b>Midweek</b>
+        <span>Wednesdays 6:30 PM</span>
+        <span>Sutton Coldfield Grammar School for Girls, B73 5PT</span>
+      </div>
+      <div class="foot-col">
+        <b>Crossover</b>
+        <span>Thu 31 Dec &middot; 9 PM &middot; Erdington</span>
+        <a href="../../New Year's Page/index.html">Save a free spot</a>
+      </div>
+      <div class="foot-col">
+        <b>More</b>
+        <a href="../../Gallery-Navigation.html">Photo gallery</a>
+        <a href="#give">Tithes &amp; offerings</a>
+        <a href="#give">Kharis Church app</a>
+      </div>
+    </div>
+    <p class="foot-end">Kharis Phase 2 Birmingham &middot; part of Kharis Church. See you on Sunday.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   Countdown — the page's only script.
+   Target: Thu 31 Dec 2026, 21:00 Europe/London (GMT in December → 21:00Z).
+   ========================================================================== */
+(function(){
+  var TARGET = new Date('2026-12-31T21:00:00Z').getTime();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cd = document.getElementById('cd');
+  if(!cd) return;
+  var fields = {};
+  cd.querySelectorAll('.cd-num').forEach(function(el){ fields[el.dataset.u] = el; });
+  var note = document.getElementById('cdNote');
+  var sr   = document.getElementById('cdSr');
+  var last = {};
+
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+
+  /* Each digit is its own roller so only the digits that actually changed
+     move. A whole-number swap would animate all four on every tick. */
+  function paint(el, value){
+    var chars = value.split('');
+    if(el.childElementCount !== chars.length){
+      el.textContent = '';
+      chars.forEach(function(c){
+        var slot = document.createElement('span');
+        slot.className = 'cd-digit';
+        slot.innerHTML = '<span>' + c + '</span>';
+        el.appendChild(slot);
+      });
+      return;
+    }
+    chars.forEach(function(c, i){
+      var slot = el.children[i];
+      var cur  = slot.lastElementChild;
+      if(cur.textContent === c) return;
+      if(reduce){ cur.textContent = c; return; }
+      var next = document.createElement('span');
+      next.textContent = c;
+      next.className = 'in';
+      cur.className = 'out';
+      slot.appendChild(next);
+      setTimeout(function(){ if(cur.parentNode === slot) slot.removeChild(cur); }, 440);
+    });
+  }
+
+  function tick(){
+    var left = TARGET - Date.now();
+
+    if(left <= 0){
+      cd.querySelectorAll('.cd-unit').forEach(function(u){ u.remove(); });
+      if(note) note.textContent = 'We are crossing over right now. Come in — you are welcome.';
+      return;
+    }
+
+    var s = Math.floor(left / 1000);
+    var v = {
+      d: String(Math.floor(s / 86400)),
+      h: pad(Math.floor(s / 3600) % 24),
+      m: pad(Math.floor(s / 60) % 60),
+      s: pad(s % 60)
+    };
+
+    Object.keys(v).forEach(function(k){
+      if(last[k] !== v[k] && fields[k]){ paint(fields[k], v[k]); last[k] = v[k]; }
+    });
+
+    /* Screen readers get the figure once a minute, not sixty times. */
+    if(sr && v.s === '00'){
+      sr.textContent = v.d + ' days, ' + Number(v.h) + ' hours and ' +
+                       Number(v.m) + ' minutes until the crossover service.';
+    }
+    requestAnimationFrame(function(){ setTimeout(tick, 250); });
+  }
+  tick();
+
+  /* Demo-only: compare the takeover against the evergreen hero. */
+  var btn = document.getElementById('toggleXo');
+  if(btn) btn.addEventListener('click', function(){
+    var off = document.body.classList.toggle('no-xo');
+    btn.textContent = off ? 'Switch takeover on' : 'Switch takeover off';
+  });
+})();
+</script>
+</body>
+</html>

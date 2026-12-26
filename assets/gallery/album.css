@@ -1,0 +1,113 @@
+/* ==========================================================================
+   KP2 BIRMINGHAM · album pages (shared by every restyled album)
+   One stylesheet for all of them: change something here and every album follows.
+   After an edit, bump ?v= in the album pages so phones fetch the new copy.
+   ========================================================================== */
+:root{
+  --purple:#750C83; --purple-600:#5A0A68; --plum:#2A0633; --night:#16031C;
+  --lilac:#F6ECF8; --mist:#FBF7FC;
+  --ink:#1D1027; --body:#4B4257; --line:rgba(117,12,131,.14);
+  --gold:#FFC93C;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{accent-color:var(--purple)}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--mist);color:var(--ink);
+  font-family:var(--text);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body.lb-open{overflow:hidden}
+main{flex:1 0 auto}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:8px}
+.lb :focus-visible,.foot :focus-visible{outline-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---- header ------------------------------------------------------------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,252,.94);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:10px 0;min-height:64px}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.home img{width:36px;height:36px;object-fit:contain;padding:4px;border-radius:10px;background:var(--purple)}
+.home b{font:800 16px/1 var(--display);letter-spacing:-.02em}
+.back{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 16px;border-radius:999px;
+  font:700 14.5px/1 var(--text);text-decoration:none;color:var(--purple);
+  box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .2s var(--ease);
+}
+.back:hover{background:var(--lilac)}
+.back svg{flex:none}
+.home,.back{white-space:nowrap}
+
+/* ---- album head --------------------------------------------------------- */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;
+  padding:clamp(28px,4vw,56px) 0 clamp(20px,2.6vw,32px)}
+.head h1{font-size:clamp(34px,5vw,64px)}
+.meta{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--body);font-size:17px}
+.meta time,.meta .when{font-weight:700;color:var(--purple)}
+.dl{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;
+  border-radius:999px;border:0;background:var(--purple);color:#fff;
+  font:700 16px/1 var(--text);font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:background-color .2s var(--ease);
+}
+.dl:hover:not(:disabled){background:var(--purple-600)}
+.dl:disabled{cursor:progress;background:var(--purple-600)}
+.dl svg{flex:none}
+
+/* ---- the grid ----------------------------------------------------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:clamp(8px,1vw,14px);padding-bottom:clamp(48px,6vw,88px)}
+.tile{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;
+  background:var(--lilac);cursor:zoom-in;aspect-ratio:4/3}
+.tile img:not([src]){visibility:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.note{padding:0 0 60px;color:var(--body)}
+
+/* ---- viewer ------------------------------------------------------------- */
+.lb{position:fixed;inset:0;z-index:60;display:none;background:rgba(22,3,28,.96);
+  align-items:center;justify-content:center;padding:72px 84px}
+.lb[open]{display:flex}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%}
+.lb-fig img{max-width:100%;max-height:calc(100svh - 170px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+.lb-cap{color:#C9B4D2;font-size:15px;text-align:center}
+.lb-btn{position:absolute;display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(244,236,246,.14);color:#F4ECF6;transition:background-color .2s var(--ease)}
+.lb-btn:hover{background:rgba(244,236,246,.28)}
+.lb-close{top:14px;right:16px}
+.lb-prev{left:16px;top:50%;translate:0 -50%}
+.lb-next{right:16px;top:50%;translate:0 -50%}
+.lb-count{position:absolute;top:28px;left:24px;margin:0;color:#F4ECF6;font:700 16px/1.2 var(--text);font-variant-numeric:tabular-nums}
+
+/* ---- footer ------------------------------------------------------------- */
+.foot{background:var(--plum);color:#F4ECF6;text-align:center;padding:36px 20px 32px}
+.foot p{margin:0 0 8px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot nav a:hover{color:var(--gold)}
+.foot .addr{margin:8px 0 0;color:#C9B4D2;font-size:15px}
+
+@media (max-width:640px){
+  .wrap{width:min(1320px,100% - 28px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .head .dl{width:100%}
+  .home b{font-size:15px}
+  .back{padding:0 14px;font-size:14px}
+  .lb{padding:64px 12px 96px}
+  .lb-prev{left:50%;translate:-130% 0;top:auto;bottom:20px}
+  .lb-next{right:50%;translate:130% 0;top:auto;bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tile:hover img{transform:none}
+}
