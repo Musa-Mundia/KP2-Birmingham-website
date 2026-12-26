@@ -35,10 +35,11 @@
       <!-- 🎨 CUSTOMIZE: album name and date (also in <title> above and ALBUM below) -->
       <h1>Christmas Production 2026</h1>
       <p class="meta"><time datetime="2026-12-20">Sunday 20 December 2026</time> <span id="photoCount">140 photos</span></p>
+      <p class="meta"><a href="/hope-remains.html" style="color:var(--purple);font-weight:700;text-underline-offset:4px;padding:6px 0">About the production: Yet Hope Remains</a></p>
     </div>
     <button class="dl" type="button" id="dlBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-      <span id="dlLabel">Download all photos</span>
+      <span id="dlLabel">Download all photos (72 MB)</span>
     </button>
   </div>
   <div class="wrap">
@@ -83,7 +84,8 @@
 const ALBUM = {
   title : "Christmas Production 2026",
   date  : "Sunday 20 December 2026",
-  folder: "Event Services/Christmas Production 2026",
+  folder: "Event Services/Christmas Production 2026/web-large",   // 2048px copies; the full-size originals are one folder up
+  thumbs: "Event Services/Christmas Production 2026/web-small",   // 720px copies for the grid
   zip   : "kp2-birmingham-christmas-production-2026-20-12-2026.zip",
   files : [
     "CHRISTMAS PRODUCTION 2026 UNEDITED_DSC03413.jpg",
@@ -229,6 +231,6 @@ const ALBUM = {
   ]
 };
 </script>
-<script src="../assets/gallery/album.js?v=1"></script>
+<script src="../assets/gallery/album.js?v=2"></script>
 </body>
 </html>

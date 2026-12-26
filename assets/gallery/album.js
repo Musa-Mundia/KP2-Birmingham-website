@@ -1,6 +1,7 @@
 /* ==========================================================================
    KP2 BIRMINGHAM · album pages (shared by every restyled album)
    Each page declares one ALBUM object: { title, date, folder, files, zip }.
+   Optional: thumbs, a folder of small copies with the same file names, used for the grid.
    This file builds the grid, the viewer and the "Download all photos" zip.
    After an edit, bump ?v= in the album pages so phones fetch the new copy.
    ========================================================================== */
@@ -9,7 +10,9 @@
   var CDN = 'https://kp2-website-pz.b-cdn.net/media/';
   var $ = function(id){ return document.getElementById(id); };
   var files = ALBUM.files, total = files.length;
-  var url = function(i){ return CDN + (ALBUM.folder + '/' + files[i]).split('/').map(encodeURIComponent).join('/'); };
+  var inFolder = function(folder, i){ return CDN + (folder + '/' + files[i]).split('/').map(encodeURIComponent).join('/'); };
+  var url = function(i){ return inFolder(ALBUM.folder, i); };                        /* viewer and download */
+  var tileUrl = function(i){ return inFolder(ALBUM.thumbs || ALBUM.folder, i); };    /* grid */
   var where = ALBUM.title + (ALBUM.date ? ', ' + ALBUM.date : '');
   var altFor = function(i){ return where + ': photo ' + (i + 1) + ' of ' + total; };
 
@@ -22,7 +25,7 @@
       waiting.sort(function(a, b){ return a.i - b.i; });
       var job = waiting.shift(); busy++;
       job.img.onload = job.img.onerror = function(){ busy--; pump(); };
-      job.img.src = url(job.i);
+      job.img.src = tileUrl(job.i);
       if (seen) seen.unobserve(job.img);
     }
   }
@@ -41,7 +44,7 @@
     b.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + total);
     img.decoding = 'async'; img.width = 800; img.height = 600;
     img.alt = altFor(i); img.dataset.n = i;
-    if (!seen) { img.loading = 'lazy'; img.src = url(i); }
+    if (!seen) { img.loading = 'lazy'; img.src = tileUrl(i); }
     b.appendChild(img); frag.appendChild(b);
   });
   grid.appendChild(frag);
