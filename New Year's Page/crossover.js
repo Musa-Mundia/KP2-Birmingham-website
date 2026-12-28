@@ -202,15 +202,17 @@
   /* 7 ── Invitation: the official poster, with the name of the person being invited under it */
   var card = $('card'), c2 = card.getContext('2d'), art = new Image(), who = $('who');
   function invite(){
-    var name = who.value.replace(/\s+/g, ' ').trim(), top = 'I’m crossing over.', come = name ? 'Come with me, ' + name + '!' : 'Come with me!', px = 66;
+    var name = who.value.replace(/\s+/g, ' ').trim(), px = 104;
     c2.fillStyle = '#1B1035'; c2.fillRect(0, 0, 900, 1880); if (art.width) c2.drawImage(art, 0, 0, 900, 1600);
     c2.fillStyle = '#FFC93C'; c2.fillRect(0, 1600, 900, 280);
     c2.fillStyle = '#1B1035'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-    c2.font = '800 62px "Bricolage Grotesque",sans-serif';
-    c2.fillText(top, 450, 1702);
-    do { c2.font = 'italic 500 ' + px + 'px Fraunces,Georgia,serif'; px -= 2; } while (c2.measureText(come).width > 810 && px > 16);   // long names shrink to fit
-    c2.fillText(come, 450, 1790);
-    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. ' + top + ' ' + come + ' Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
+    c2.font = '800 ' + (name ? 68 : 84) + 'px "Bricolage Grotesque",sans-serif';
+    c2.fillText(name ? 'Cross over with me,' : 'Cross over with me!', 450, name ? 1682 : 1742);
+    if (name) {
+      do { c2.font = 'italic 500 ' + px + 'px Fraunces,Georgia,serif'; px -= 2; } while (c2.measureText(name + '!').width > 810 && px > 16);   // long names shrink to fit
+      c2.fillText(name + '!', 450, 1792);
+    }
+    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. Cross over with me' + (name ? ', ' + name : '') + '! Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
   }
   art.onload = invite; invite();
   new IntersectionObserver(function(x, io){   // the poster is a big file, so it waits until someone is near it
