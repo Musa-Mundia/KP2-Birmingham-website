@@ -206,13 +206,14 @@
     c2.fillStyle = '#1B1035'; c2.fillRect(0, 0, 900, 1880); if (art.width) c2.drawImage(art, 0, 0, 900, 1600);
     c2.fillStyle = '#FFC93C'; c2.fillRect(0, 1600, 900, 280);
     c2.fillStyle = '#1B1035'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-    c2.font = '800 ' + (name ? 68 : 84) + 'px "Bricolage Grotesque",sans-serif';
-    c2.fillText(name ? 'Come Crossover with me,' : 'Come Crossover with me!', 450, name ? 1682 : 1742);
+    var line = 'Come Crossover with me' + (name ? ',' : '!'), size = name ? 68 : 84;   // 🎨 CUSTOMIZE: the words on the flyer. They shrink to fit
+    do { c2.font = '800 ' + size + 'px "Bricolage Grotesque",sans-serif'; size -= 2; } while (c2.measureText(line).width > 810 && size > 16);
+    c2.fillText(line, 450, name ? 1682 : 1742);
     if (name) {
       do { c2.font = 'italic 500 ' + px + 'px Fraunces,Georgia,serif'; px -= 2; } while (c2.measureText(name + '!').width > 810 && px > 16);   // long names shrink to fit
       c2.fillText(name + '!', 450, 1792);
     }
-    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. Come Crossover with me' + (name ? ', ' + name : '') + '!Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
+    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. ' + line + (name ? ' ' + name + '!' : '') + ' Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
   }
   art.onload = invite; invite();
   new IntersectionObserver(function(x, io){   // the poster is a big file, so it waits until someone is near it
