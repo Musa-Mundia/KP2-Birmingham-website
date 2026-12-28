@@ -212,7 +212,7 @@
       do { c2.font = 'italic 500 ' + px + 'px Fraunces,Georgia,serif'; px -= 2; } while (c2.measureText(name + '!').width > 810 && px > 16);   // long names shrink to fit
       c2.fillText(name + '!', 450, 1792);
     }
-    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. Cross over with me' + (name ? ', ' + name : '') + '! Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
+    card.setAttribute('aria-label', 'Invitation preview: the Start 2027 poster. Come Crossover with me' + (name ? ', ' + name : '') + '! Thursday 31 December, 9 PM, Erdington Methodist Church, Wesley Road, B23 6TX.');
   }
   art.onload = invite; invite();
   new IntersectionObserver(function(x, io){   // the poster is a big file, so it waits until someone is near it
