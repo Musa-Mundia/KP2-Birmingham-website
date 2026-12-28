@@ -207,7 +207,7 @@
     c2.fillStyle = '#FFC93C'; c2.fillRect(0, 1600, 900, 280);
     c2.fillStyle = '#1B1035'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
     c2.font = '800 ' + (name ? 68 : 84) + 'px "Bricolage Grotesque",sans-serif';
-    c2.fillText(name ? 'Cross over with me,' : 'Cross over with me!', 450, name ? 1682 : 1742);
+    c2.fillText(name ? 'Come Crossover with me,' : 'Come Crossover with me!', 450, name ? 1682 : 1742);
     if (name) {
       do { c2.font = 'italic 500 ' + px + 'px Fraunces,Georgia,serif'; px -= 2; } while (c2.measureText(name + '!').width > 810 && px > 16);   // long names shrink to fit
       c2.fillText(name + '!', 450, 1792);
