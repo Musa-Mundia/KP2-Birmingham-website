@@ -975,6 +975,14 @@ div.kp2r{overflow-x:clip}
 .kp2r.kp2r .lb.open{transition:opacity .3s ease,visibility 0s}
 .elementor-76 .elementor-element-467bc2e{padding-top:clamp(32px,5vw,72px)!important}
 .elementor-76 .elementor-element-30b71f6c img{display:block;width:100%;max-width:420px;margin-inline:auto}
+/* Moving banner under the film */
+.kp2r.kp2r .fx-tape{position:relative;overflow:hidden;background:var(--purple);color:#fff;padding:16px 0}
+.kp2r.kp2r .fx-run{display:flex;width:max-content;animation:fx-run 80s linear infinite}
+.kp2r.kp2r .fx-unit{display:flex;align-items:center;flex:none;font:800 clamp(18px,2vw,26px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.kp2r.kp2r .fx-unit svg{flex:none;width:18px;height:18px;margin:0 28px;fill:var(--gold)}
+.kp2r.kp2r .fx-hero.paused + .fx-tape .fx-run,.kp2r.kp2r .fx-tape:hover .fx-run{animation-play-state:paused}
+@keyframes fx-run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.kp2r.kp2r .fx-run{animation:none}}
 </style>
 <!-- KP2 redesign: Crossover ribbon -->
 <div class="kp2r">
@@ -1109,6 +1117,12 @@ div.kp2r{overflow-x:clip}
     </button>
   </div>
 </section>
+
+<!-- The moving banner under the film. It only ever says "KP2 Birmingham"; the script at the
+     bottom of the page repeats it to fill the line. The film's pause button stops it too. -->
+<div class="fx-tape" aria-hidden="true">
+  <div class="fx-run"><span class="fx-unit">KP2 Birmingham<svg viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg></span></div>
+</div>
 
 <!-- ░░ WHO WE ARE ░░
      🎨 CUSTOMIZE: placeholder wording, taken word for word from kharis.org for Musa to finalise.
@@ -2256,6 +2270,11 @@ var sbyOptions = {"isAdmin":"","adminAjaxUrl":"https:\/\/kharis.org\/wp-admin\/a
   var vid = document.getElementById('fxVid'), pauseBtn = document.getElementById('fxPause'),
       filmBtn = document.getElementById('fxFilm'), exitBtn = document.getElementById('fxExit');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Moving banner: 2 x 16 copies of the words, so the loop has no visible join */
+  var run = document.querySelector('.fx-run'), unit = run && run.firstElementChild;
+  if (unit) for (var n = 1; n < 32; n++) run.appendChild(unit.cloneNode(true));
+
 
   /* The button follows what the film is really doing (autoplay can be refused). */
   function sync(){
