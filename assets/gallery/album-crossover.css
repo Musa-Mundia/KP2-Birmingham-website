@@ -1,0 +1,163 @@
+/* ==========================================================================
+   KP2 BIRMINGHAM · crossover album skin
+   Layers OVER album.css, for the New Year's Eve albums only. The head borrows
+   the crossover page's hero language (night ground, the giant yellow year, the
+   struck-out old year, Fraunces italic, one hard-shadow button). The grid and
+   the viewer stay the house album, because an album page is there to be read.
+   Used by: Album-gallery-Event-Services/NYService2026-*.HTML
+   After an edit, bump ?v= in those pages so phones fetch the new copy.
+   ========================================================================== */
+.cross{
+  /* crossover palette (New Year's Page/crossover.css) */
+  --c-ink:#1B1035; --c-night:#120A26; --c-cream:#FFF8EC;
+  --c-yellow:#FFC93C; --c-pink:#FF3E8A; --c-blue:58,91,255;
+  --c-soft:#4A4060;            /* secondary text on cream */
+  --c-dim:#D9CFEA;             /* secondary text on night  */
+  --serif:'Fraunces',Georgia,serif;
+
+  background:var(--c-cream);
+  color:var(--c-ink);
+}
+.cross ::selection{background:var(--c-yellow);color:var(--c-ink)}
+.cross :focus-visible{outline:3px solid var(--c-ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+.cross .skip{
+  position:fixed;left:12px;top:-80px;z-index:100;padding:14px 20px;border-radius:12px;
+  background:var(--c-yellow);color:var(--c-ink);font-weight:800;text-decoration:none;
+}
+.cross .skip:focus{top:12px}
+
+/* ---- header: the crossover bar ------------------------------------------ */
+.cross .top{background:var(--c-night);color:#fff;border-bottom:0}
+/* the mark keeps the brand purple: the dove is a white outline and vanishes on yellow */
+.cross .back{
+  color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);
+  transition:background-color .2s var(--ease);
+}
+.cross .back:hover{background:rgba(255,255,255,.14)}
+.cross .skip:focus-visible,
+.cross .top :focus-visible,
+.cross .hero :focus-visible{outline-color:var(--c-yellow);box-shadow:0 0 0 3px var(--c-ink)}
+
+/* ---- the hero ------------------------------------------------------------
+   One authored moment: the year turning over. Everything else here is quiet. */
+.cross .hero{
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(75% 62% at 50% 116%,rgba(255,62,138,.85) 0,rgba(255,62,138,.3) 45%,transparent 72%),
+    radial-gradient(60% 55% at 8% 0,rgba(var(--c-blue),.45),transparent 70%),
+    var(--c-night);
+}
+/* Read mode: the head stays short enough to leave photographs on the first screen. */
+.cross .hero .wrap{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-block:clamp(20px,2.4vw,32px) clamp(24px,3vw,40px);
+}
+.cross .hero h1{
+  display:flex;flex-direction:column;align-items:center;
+  font-family:var(--display);font-weight:800;line-height:.86;letter-spacing:normal;
+}
+.cross .t-cross{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em}
+.cross .t-cross em{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:-.03em}
+.cross .t-years{position:relative;display:block;margin-top:clamp(8px,1.1vw,16px)}
+.cross .t-new{
+  display:block;font-size:clamp(88px,13vw,168px);line-height:.82;letter-spacing:-.055em;
+  color:var(--c-yellow);text-shadow:.018em .024em 0 var(--c-pink);padding:.04em .06em .08em 0;
+  animation:yr-rise 1s var(--ease) both;
+}
+@keyframes yr-rise{from{transform:translateY(.16em);clip-path:inset(0 -10% 100% -10%)}to{transform:none;clip-path:inset(-10%)}}
+.cross .t-old{
+  position:absolute;z-index:1;left:-.5em;top:.04em;padding:.06em .3em .1em;border-radius:.2em;
+  background:#fff;color:var(--c-ink);font-size:clamp(18px,2.2vw,30px);line-height:1;
+  letter-spacing:-.03em;transform:rotate(-7deg);
+}
+.cross .t-old s{text-decoration-color:var(--c-pink);text-decoration-thickness:.14em}
+
+.cross .hero-lead{
+  margin:clamp(14px,1.8vw,22px) 0 0;max-width:36em;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(18px,1.8vw,23px);line-height:1.4;text-wrap:balance;
+}
+
+/* the three facts, divided like the crossover hero's */
+.cross .facts{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:10px 0;margin:clamp(18px,2.2vw,28px) 0 0;padding:0;list-style:none;
+}
+.cross .facts li{
+  display:flex;flex-direction:column;padding:0 clamp(16px,2.2vw,30px);
+  font-size:16px;line-height:1.35;color:var(--c-dim);
+}
+.cross .facts li + li{border-left:1.5px solid rgba(255,255,255,.28)}
+.cross .facts b{font-size:clamp(19px,1.8vw,23px);color:#fff;letter-spacing:-.015em}
+.cross .facts a{color:var(--c-dim);margin-block:-8px;padding-block:12px;text-underline-offset:4px}
+.cross .facts a:hover{color:#fff}
+
+.cross .hero-cta{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:14px;margin-top:clamp(22px,2.6vw,32px);
+}
+/* the one hard shadow on the page, on the one primary action */
+.cross .dl{
+  min-height:60px;padding:0 30px;border:2px solid var(--c-ink);
+  background:var(--c-yellow);color:var(--c-ink);font-size:18px;font-weight:800;
+  box-shadow:4px 5px 0 var(--c-pink);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease);
+}
+.cross .dl:hover:not(:disabled){transform:translate(-1px,-2px);box-shadow:6px 8px 0 var(--c-pink)}
+.cross .dl:active:not(:disabled){transform:translate(3px,4px);box-shadow:1px 1px 0 var(--c-pink)}
+.cross .dl:disabled{background:#E9B633;box-shadow:1px 1px 0 var(--c-pink);transform:translate(3px,4px)}
+/* the focus ring is an outline, so the campaign's one depth device survives being focused */
+.cross .hero .dl:focus-visible{box-shadow:4px 5px 0 var(--c-pink)}
+.cross .dl-size{font-weight:700;color:color-mix(in srgb,var(--c-ink) 72%,var(--c-yellow))}
+.cross .btn-line{
+  display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 26px;
+  border:2px solid rgba(255,255,255,.6);border-radius:999px;
+  color:#fff;font:800 17px/1.1 var(--text);text-decoration:none;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease);
+}
+.cross .btn-line:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.cross .btn-line svg{flex:none}
+
+.cross .hint{margin:14px 0 0;color:var(--c-dim);font-size:15px}
+
+/* ---- the verse: the seam between the night and the photographs ---------- */
+/* a real blockquote, so the quotation and its reference carry meaning to a reader
+   that cannot see the marks. No top rule: ink on the night hero would be invisible. */
+.cross .verse{margin:0;background:var(--c-yellow);border-bottom:3px solid var(--c-ink);color:var(--c-ink)}
+.cross .verse .wrap{
+  padding-block:clamp(18px,2.4vw,26px);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px;
+  text-align:center;
+}
+.cross .verse p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,28px);line-height:1.3}
+.cross .verse p::before{content:'\201C'}
+.cross .verse p::after{content:'\201D'}
+.cross .verse footer{margin:0}
+.cross .verse cite{font:700 15px/1.3 var(--text);font-style:normal;letter-spacing:.02em;text-transform:uppercase}
+
+/* ---- grid and footer, tuned to the cream ground ------------------------- */
+.cross .grid{padding-block:clamp(34px,4.4vw,64px) clamp(48px,6vw,88px)}
+/* warm placeholder: never grey on a coloured ground — tint from the cream itself */
+.cross .tile{background:rgba(255,201,60,.22)}
+.cross .note{color:var(--c-soft)}
+.cross .lb{background:rgba(18,10,38,.97)}
+.cross .lb-cap{color:var(--c-dim)}
+.cross .lb :focus-visible,
+.cross .foot :focus-visible{outline-color:var(--c-yellow);box-shadow:0 0 0 3px var(--c-ink)}
+.cross .foot{background:var(--c-night);color:#fff}
+.cross .foot .addr{color:var(--c-dim)}
+
+@media (max-width:640px){
+  /* one ladder: every rule the same width, not ragged to each item's text */
+  .cross .facts{flex-direction:column;gap:14px;width:100%}
+  .cross .facts li{align-self:stretch;width:100%;padding:0;text-align:center}
+  .cross .facts li + li{border-left:0;border-top:1.5px solid rgba(255,255,255,.28);padding-top:14px}
+  .cross .hero-cta{flex-direction:column;align-items:center;width:100%}
+  /* capped, so the hard offset stays a crisp corner instead of curling into a rim */
+  .cross .hero-cta .dl,
+  .cross .hero-cta .btn-line{width:min(100%,340px);justify-content:center}
+  /* keep "Download all photos  1.02 GB" on one line inside that cap */
+  .cross .hero-cta .dl{padding:0 20px;font-size:17px;gap:8px;white-space:nowrap}
+  .cross .dl-size{font-size:16px}
+}

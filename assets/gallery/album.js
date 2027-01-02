@@ -2,6 +2,9 @@
    KP2 BIRMINGHAM · album pages (shared by every restyled album)
    Each page declares one ALBUM object: { title, date, folder, files, zip }.
    Optional: thumbs, a folder of small copies with the same file names, used for the grid.
+   An album whose zip already sits on the CDN links to it straight from the page with
+   <a class="dl" href="...">, and needs none of the zip code below; one that has no
+   #dlBtn at all simply offers the per-photo save in the viewer.
    This file builds the grid, the viewer and the "Download all photos" zip.
    After an edit, bump ?v= in the album pages so phones fetch the new copy.
    ========================================================================== */
@@ -23,8 +26,28 @@
   function pump(){
     while (busy < MAX_AT_ONCE && waiting.length) {
       waiting.sort(function(a, b){ return a.i - b.i; });
-      var job = waiting.shift(); busy++;
-      job.img.onload = job.img.onerror = function(){ busy--; pump(); };
+      /* `let`, not `var`: these handlers close over `job`, and a function-scoped
+         binding would give every one of them the last job of the batch. */
+      let job = waiting.shift(); busy++;
+      job.img.onload = function(){ busy--; pump(); };
+      /* a photo the CDN won't give us must look different from one still on its way,
+         and must not open an empty viewer when it is tapped */
+      job.img.onerror = function(){
+        var img = job.img, tile = img.parentNode;
+        var tries = Number(img.dataset.tries || 0) + 1;
+        img.dataset.tries = tries;
+        img.removeAttribute('src');
+        if (tries < 2 && seen) {
+          seen.observe(img);            /* one quiet retry when it next comes into view */
+        } else if (tile) {
+          /* aria-disabled, not disabled: a keyboard or screen-reader visitor must still
+             reach it, hear that it failed, and be able to ask for it again */
+          tile.classList.add('tile-missing');
+          tile.setAttribute('aria-disabled', 'true');
+          tile.setAttribute('aria-label', 'Photo ' + (job.i + 1) + ' could not be loaded. Activate to try again.');
+        }
+        busy--; pump();
+      };
       job.img.src = tileUrl(job.i);
       if (seen) seen.unobserve(job.img);
     }
@@ -54,12 +77,21 @@
   /* ---- viewer: one image element, neighbours fetched ahead ---- */
   var lb = $('lb'), lbImg = $('lbImg'), at = 0, opener = null;
   function preload(i){ new Image().src = url((i + total) % total); }
+  /* the viewer announces the photo when it has actually arrived, not when asked for */
+  lbImg.addEventListener('load', function(){
+    lb.removeAttribute('aria-busy');
+    $('live').textContent = 'Photo ' + (at + 1) + ' of ' + total;
+  });
+  lbImg.addEventListener('error', function(){
+    lb.removeAttribute('aria-busy');
+    $('live').textContent = 'Photo ' + (at + 1) + ' did not load. Try the next one, or reload the page.';
+  });
   function show(i){
     at = (i + total) % total;
+    lb.setAttribute('aria-busy', 'true');
     lbImg.src = url(at); lbImg.alt = altFor(at);
     $('lbCap').textContent = ALBUM.title + (ALBUM.date ? ' · ' + ALBUM.date : '');
     $('lbCount').textContent = (at + 1) + ' / ' + total;
-    $('live').textContent = 'Photo ' + (at + 1) + ' of ' + total;
     preload(at + 1); preload(at - 1);
   }
   function openAt(i, from){
@@ -72,7 +104,19 @@
     if (opener) opener.focus();
   }
   grid.addEventListener('click', function(e){
-    var t = e.target.closest('.tile'); if (t) openAt(Number(t.dataset.i), t);
+    var t = e.target.closest('.tile'); if (!t) return;
+    var i = Number(t.dataset.i);
+    if (t.classList.contains('tile-missing')) {       /* ask the CDN for that one again */
+      var img = t.querySelector('img');
+      t.classList.remove('tile-missing');
+      t.removeAttribute('aria-disabled');
+      t.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + total);
+      img.dataset.tries = 0;
+      $('live').textContent = 'Trying photo ' + (i + 1) + ' again…';
+      waiting.push({ i: i, img: img }); pump();
+      return;
+    }
+    openAt(i, t);
   });
   $('lbClose').addEventListener('click', closeLb);
   $('lbPrev').addEventListener('click', function(){ show(at - 1); });
@@ -93,6 +137,39 @@
     }
   });
 
+  /* ---- save the one photo you are looking at ----
+     The photos live on another host, so a plain download link would only open them in
+     a tab. The CDN allows cross-origin reads, so fetch the bytes and hand them to the
+     browser under a name that says which album they came from. Albums whose page has
+     no save button simply skip all of this. */
+  var saveBtn = $('lbSave');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', async function(){
+      if (saveBtn.dataset.busy) return;
+      saveBtn.dataset.busy = '1';
+      var i = at;
+      var ext = (files[i].match(/\.[a-z0-9]+$/i) || ['.jpg'])[0];
+      var name = (ALBUM.zip || 'kp2-photo').replace(/\.zip$/i, '') + '-' + String(i + 1) + ext;
+      $('live').textContent = 'Saving photo ' + (i + 1) + ' of ' + total + '…';
+      try {
+        var r = await fetch(url(i));
+        if (!r.ok) throw new Error(r.status);
+        var href = URL.createObjectURL(await r.blob());
+        var a = document.createElement('a');
+        a.href = href; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(href); }, 20000);
+        $('live').textContent = 'Photo ' + (i + 1) + ' saved.';
+      } catch (err) {
+        console.error('Could not save photo:', files[i], err);
+        window.open(url(i), '_blank', 'noopener');
+        $('live').textContent = 'That photo could not be saved here, so it opened in a new tab. Press and hold it to save it.';
+      } finally {
+        delete saveBtn.dataset.busy;
+      }
+    });
+  }
+
   var x0 = null;
   lb.addEventListener('touchstart', function(e){ x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   lb.addEventListener('touchend', function(e){
@@ -102,7 +179,10 @@
   }, { passive: true });
 
   /* ---- download all: the zip tools load on the first press only ---- */
-  var btn = $('dlBtn'), lbl = $('dlLabel'), idle = lbl.textContent;
+  var btn = $('dlBtn'), lbl = $('dlLabel');
+  if (!btn || !lbl) return;               /* an album may offer per-photo saving only */
+  var idle = lbl.textContent;
+
   function script(src){
     return new Promise(function(res, rej){
       var s = document.createElement('script');

@@ -951,6 +951,24 @@ div.kp2r{overflow-x:clip}
 .kp2r.kp2r .lookback:focus-visible{outline:3px solid var(--purple)!important;outline-offset:4px}
 @media (max-width:760px){.kp2r.kp2r .lookback{grid-template-columns:1fr;border-radius:28px;gap:22px}.kp2r.kp2r .lookback-t{padding:0 6px 10px}}
 @media (prefers-reduced-motion:reduce){.kp2r.kp2r .lookback:hover img,.kp2r.kp2r .lookback:hover b svg{transform:none}}
+/* "A year at KP2": two big look-backs, then the services that come round */
+.kp2r.kp2r .years{background:var(--mist)}
+.kp2r.kp2r .years .lead{margin-top:14px}
+.kp2r.kp2r .years .lookback{margin-top:clamp(32px,4.5vw,56px)}
+.kp2r.kp2r .years .lookback+.lookback{margin-top:clamp(16px,2.2vw,26px)}
+.kp2r.kp2r .lookback.alt{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.kp2r.kp2r .lookback.alt .lookback-i{order:2}
+.kp2r.kp2r .lookback.alt .lookback-t{padding-right:0;padding-left:clamp(8px,2vw,28px)}
+.kp2r.kp2r .years-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,30px);margin:clamp(44px,5.5vw,72px) 0 0;padding:0;list-style:none}
+.kp2r.kp2r .years-more li{display:flex;flex-direction:column;gap:14px}
+.kp2r.kp2r .years-more figure{margin:0;overflow:hidden;border-radius:22px;aspect-ratio:3/2;background:var(--lilac)}
+.kp2r.kp2r .years-more img{display:block;width:100%;height:100%;object-fit:cover}
+.kp2r.kp2r .years-more h3{margin:0;font:800 clamp(21px,2.1vw,27px)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.kp2r.kp2r .years-more h3 small{display:block;margin-top:8px;font:italic 500 16px/1.3 var(--serif);letter-spacing:0;color:var(--purple)}
+.kp2r.kp2r .years-more p{margin:0;font:400 16px/1.55 var(--text);color:var(--body)}
+.kp2r.kp2r .years-foot{margin-top:clamp(38px,4.6vw,56px)}
+@media (max-width:860px){.kp2r.kp2r .years-more{grid-template-columns:1fr;gap:clamp(26px,5vw,34px)}}
+@media (max-width:760px){.kp2r.kp2r .lookback.alt{grid-template-columns:1fr}.kp2r.kp2r .lookback.alt .lookback-i{order:0}.kp2r.kp2r .lookback.alt .lookback-t{padding:0 6px 10px}}
 @media (min-width:1025px){.kp2r.kp2r .fx-in:has(.fx-note){padding-bottom:22px;gap:clamp(32px,4vw,48px)}}
 .kp2r.kp2r .fx-facts .fx-note{margin-top:2px;font-weight:700;color:var(--gold)}
 @media (min-width:901px){.kp2r.kp2r .posters.wk:not(:has(.tall)){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1311,9 +1329,25 @@ div.kp2r{overflow-x:clip}
       <a href="/Gallery-Navigation.html"><img loading="lazy" src="/assets/home/guitarist.jpg" alt="A guitarist playing during the service"></a>
     </div>
   </div>
-  <!-- 🎨 CUSTOMIZE: past productions. The page itself is /hope-remains.html -->
+</section>
+<!-- ░░ A YEAR AT KP2 ░░ -->
+<!-- 🎨 CUSTOMIZE: the year's look-backs. Newest first; each big card wants its own page. -->
+<section class="sec years" id="look-back">
   <div class="wrap">
-    <a class="lookback" href="/hope-remains.html" data-r>
+    <h2 class="h2" data-r>A year at <em>KP2</em></h2>
+    <p class="lead" data-r>Some of it comes round every year, some of it only happened once. Here is what the last twelve months looked like — and you are invited to the next one.</p>
+
+    <a class="lookback" href="/New Year's Page/index.html" data-r>
+      <span class="lookback-i"><img loading="lazy" src="/assets/home/crossover-2026.jpg" width="1200" height="675" alt=""></span>
+      <span class="lookback-t">
+        <strong>Crossing <em>over</em></strong>
+        <span>New Year's Eve, Thursday 31 December 2026. Worship, the Word and the countdown — the night we crossed into 2027 together.</span>
+        <b>Look back at Crossover 2027
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>
+      </span>
+    </a>
+
+    <a class="lookback alt" href="/hope-remains.html" data-r>
       <span class="lookback-i"><img loading="lazy" src="/assets/home/production-2026.jpg" width="1200" height="675" alt=""></span>
       <span class="lookback-t">
         <strong>Yet Hope <em>Remains</em></strong>
@@ -1322,6 +1356,29 @@ div.kp2r{overflow-x:clip}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>
       </span>
     </a>
+
+    <ul class="years-more">
+      <li data-r style="--d:1">
+        <figure><img loading="lazy" src="/assets/home/bass-2026.jpg" width="1000" height="667" alt="The worship team singing at the Easter Bring A Soul Sunday"></figure>
+        <h3>Bring A Soul<small>Three Sundays in 2026</small></h3>
+        <p>Valentine's, Easter and November. The Sunday everybody brings someone with them.</p>
+      </li>
+      <li data-r style="--d:2">
+        <figure><img loading="lazy" src="/assets/home/baptism-2026.jpg" width="1000" height="667" alt="Two men in Newness of Life in Christ shirts worshipping at a baptism service"></figure>
+        <h3>Baptisms<small>Three times in 2026</small></h3>
+        <p>January, April and October. Newness of life in Christ, in front of the whole church.</p>
+      </li>
+      <li data-r style="--d:3">
+        <figure><img loading="lazy" src="/assets/home/jumper-2026.jpg" width="1000" height="667" alt="Members singing in Christmas jumpers at the midweek Christmas Jumper Service"></figure>
+        <h3>Christmas Jumper Service<small>Wednesday 16 December 2026</small></h3>
+        <p>Midweek, in full Christmas knitwear, with the carols turned all the way up.</p>
+      </li>
+    </ul>
+
+    <div class="years-foot" data-r>
+      <a class="btn btn-line" href="/Gallery-Selection/Events-selection.HTML">Browse every event service
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 </div>
