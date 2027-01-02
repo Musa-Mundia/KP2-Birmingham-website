@@ -119,7 +119,17 @@
 .cross .btn-line:hover{background:rgba(255,255,255,.14);border-color:#fff}
 .cross .btn-line svg{flex:none}
 
-.cross .hint{margin:14px 0 0;color:var(--c-dim);font-size:15px}
+/* the other downloads: the sister album, and both together. Quiet links, so the
+   yellow button stays the one primary action */
+.cross .dl-more{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 20px;
+  margin:16px 0 0;color:var(--c-dim);font-size:16px;line-height:1.35;
+}
+.cross .dl-more a{padding-block:12px;color:#fff;font-weight:700;text-underline-offset:4px}
+.cross .dl-more a:hover{color:var(--c-yellow)}
+.cross .dl-more span{font-weight:500;color:var(--c-dim);white-space:nowrap}
+
+.cross .hint{margin:8px 0 0;color:var(--c-dim);font-size:15px}
 
 /* ---- the verse: the seam between the night and the photographs ---------- */
 /* a real blockquote, so the quotation and its reference carry meaning to a reader
@@ -160,4 +170,5 @@
   /* keep "Download all photos  1.02 GB" on one line inside that cap */
   .cross .hero-cta .dl{padding:0 20px;font-size:17px;gap:8px;white-space:nowrap}
   .cross .dl-size{font-size:16px}
+  .cross .dl-more{flex-direction:column}
 }
